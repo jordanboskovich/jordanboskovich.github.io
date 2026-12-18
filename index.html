@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordan Boskovich</title>
+<meta name="description" content="Jordan Boskovich — electrical engineering student at Notre Dame. RF sensing research, startup engineering, robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --film: #EEF1F4;      /* drafting-film background */
+    --ink: #1B2433;       /* navy ink */
+    --ink-soft: #4A5568;
+    --grid: #CBD5E0;
+    --trace: #0E7C86;     /* instrument teal */
+    --marker: #D69E00;    /* caution amber, used sparingly */
+    --paper: #FFFFFF;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--film);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--trace); text-underline-offset: 0.18em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+
+  /* ---------- Hero ---------- */
+  header.hero { padding-top: 4.5rem; padding-bottom: 2rem; }
+  .name {
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    font-size: clamp(2.75rem, 8vw, 6.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .name span { display: block; font-variation-settings: "wdth" 62; font-weight: 300; letter-spacing: 0; }
+  .intro { max-width: 40ch; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.45; margin: 1.5rem 0 0.5rem; }
+  .facts { color: var(--ink-soft); margin: 0; font-size: 0.98rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-block; padding: 0.6rem 1.1rem; border: 1.5px solid var(--ink);
+    color: var(--ink); text-decoration: none; font-weight: 600; border-radius: 3px;
+  }
+  .btn.primary { background: var(--ink); color: var(--film); }
+  .btn:hover { background: var(--trace); border-color: var(--trace); color: #fff; }
+
+  /* ---------- Spectrum ---------- */
+  .spectrum { margin: 3rem 0 1rem; position: relative; }
+  .scope {
+    position: relative; background: var(--paper); border: 1.5px solid var(--ink);
+    border-radius: 4px; overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 300px; }
+  .peaks { position: absolute; inset: 0; pointer-events: none; }
+  .peak {
+    position: absolute; transform: translateX(-50%); pointer-events: auto;
+    background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink);
+    font: 600 0.82rem/1.2 "Archivo", sans-serif; padding: 0.3rem 0.55rem; border-radius: 3px;
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+  }
+  .peak::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px;
+    height: var(--stem, 40px); background: var(--ink); opacity: 0.35;
+  }
+  .peak.minor { border-style: dashed; font-weight: 500; }
+  .peak:hover, .peak:focus-visible, .peak.on { background: var(--marker); color: var(--ink); }
+  .caption { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.6rem; }
+
+  @media (max-width: 700px) {
+    canvas { height: 200px; }
+    .peaks { position: static; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .peak { position: static; transform: none; }
+    .peak::after { display: none; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding-top: 4.5rem; padding-bottom: 4.5rem; border-top: 1.5px solid var(--grid); }
+  h2 {
+    font-variation-settings: "wdth" 112; font-weight: 750;
+    font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.05; margin: 0 0 2.5rem; letter-spacing: -0.01em;
+  }
+  .work { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem; padding: 3rem 0; border-top: 1px dashed var(--grid); scroll-margin-top: 1.5rem; }
+  .work:first-of-type { border-top: 0; padding-top: 0; }
+  .meta h3 {
+    font-variation-settings: "wdth" 100; font-weight: 750; font-size: 1.6rem; line-height: 1.1; margin: 0 0 0.6rem;
+  }
+  .meta p { margin: 0.15rem 0; color: var(--ink-soft); font-size: 0.95rem; }
+  .meta .role { color: var(--ink); font-weight: 600; }
+  .stack { margin-top: 1rem !important; font-size: 0.88rem !important; }
+  .body > p:first-child { margin-top: 0; font-size: 1.15rem; line-height: 1.5; max-width: var(--measure); }
+  .body ul { padding-left: 1.1rem; max-width: var(--measure); }
+  .body li { margin: 0.45rem 0; }
+  .body li::marker { color: var(--trace); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .links a { font-weight: 600; }
+  .links .muted { color: var(--ink-soft); font-style: italic; }
+
+  .media { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 160px; gap: 0.75rem; margin-top: 1.75rem; }
+  .media .big { grid-row: span 2; }
+  .ph {
+    border: 1.5px dashed var(--ink-soft); border-radius: 3px; display: flex; align-items: flex-end;
+    padding: 0.7rem; color: var(--ink-soft); font-size: 0.85rem; background:
+      repeating-linear-gradient(0deg, transparent 0 19px, rgba(203,213,224,.55) 19px 20px),
+      repeating-linear-gradient(90deg, transparent 0 19px, rgba(203,213,224,.55) 19px 20px), var(--paper);
+  }
+  .media img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; border: 1.5px solid var(--ink); }
+
+  .also { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+  .also h3 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .also .when { color: var(--ink-soft); font-size: 0.9rem; margin: 0.1rem 0 0.4rem; }
+  .also p { margin: 0; max-width: 55ch; }
+
+  .honors p { max-width: var(--measure); margin: 0 0 0.75rem; }
+  .skills { display: grid; grid-template-columns: 10rem 1fr; gap: 0.5rem 1.5rem; margin-top: 2rem; max-width: 50rem; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: var(--ink-soft); }
+
+  .offclock { background: var(--ink); color: var(--film); border-top: 0; }
+  .offclock h2 { color: var(--film); }
+  .offclock .things { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .offclock h3 { font-variation-settings: "wdth" 62; font-weight: 300; font-size: 2.4rem; line-height: 1; margin: 0 0 0.5rem; color: var(--marker); }
+  .offclock p { margin: 0; color: #C9D3DE; max-width: 32ch; }
+
+  footer { padding-top: 3.5rem; padding-bottom: 4rem; }
+  footer p { margin: 0.3rem 0; }
+  footer .big { font-variation-settings: "wdth" 118; font-weight: 750; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; margin-bottom: 1rem; }
+
+  @media (max-width: 800px) {
+    .work { grid-template-columns: 1fr; gap: 1rem; }
+    .also, .offclock .things { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 0.1rem; }
+    .skills dd { margin-bottom: 0.75rem; }
+    .media { grid-template-columns: 1fr 1fr; grid-auto-rows: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <h1 class="name">Jordan<span>Boskovich</span></h1>
+  <p class="intro">Electrical engineering student at Notre Dame. I build RF sensing tools, robots, and the software that ties hardware to the people using it.</p>
+  <p class="facts">Class of 2029 · Business and Classical Civilizations minors · From Pasadena, CA</p>
+  <div class="actions">
+    <a class="btn primary" href="resume.pdf">Download résumé</a>
+    <a class="btn" href="mailto:jboskovi@nd.edu">Email me</a>
+    <a class="btn" href="https://linkedin.com/in/jordan-boskovich-9585b135b">LinkedIn</a>
+    <a class="btn" href="https://github.com/YOUR-USERNAME">GitHub</a>
+  </div>
+
+  <div class="spectrum" aria-label="Timeline of projects drawn as a signal spectrum">
+    <div class="scope">
+      <canvas id="scope" aria-hidden="true"></canvas>
+      <nav class="peaks" id="peaks" aria-label="Jump to a project"></nav>
+    </div>
+    <div class="caption">
+      <span>Each peak is something I started, placed on a timeline from 2024 to now. Pick one to jump to it.</span>
+      <span id="readout" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="work">
+    <h2>Selected work</h2>
+
+    <article class="work" id="radiohound">
+      <div class="meta">
+        <h3>RadioHound</h3>
+        <p class="role">Undergraduate researcher</p>
+        <p>Notre Dame Wireless Institute</p>
+        <p>Jan 2025 – present</p>
+        <p class="stack">Python, MQTT, FastAPI, WebSocket, React, Sionna</p>
+      </div>
+      <div class="body">
+        <p>RadioHound is the Wireless Institute's network of RF sensor nodes. I build the software layer that lets researchers run experiments on it without touching the hardware plumbing.</p>
+        <ul>
+          <li>Building a synchronous Python client library that hides the MQTT messaging behind a scriptable interface. I own the live API endpoint it calls and coordinate its interface with the FPGA, time-sync, LoRa, and Wi-Fi teams.</li>
+          <li>Built a key-fob frequency dashboard on top of the library for a competition demo, and designed the lab's icons and logos, now used on its posters and demos.</li>
+          <li>Set up a Sionna ray-tracing environment and used RF reciprocity to cut about 15.6 million pairwise simulations down to 2,048 runs, producing a sensor-placement dataset for a drone-detection model.</li>
+        </ul>
+        <div class="media">
+          <div class="ph big">Screenshot: key-fob dashboard</div>
+          <div class="ph">Lab logos you designed</div>
+          <div class="ph">Ray-tracing scene render</div>
+        </div>
+        <ul class="links">
+          <li><a href="#">Public demo</a></li>
+          <li><span class="muted">Technical write-up available on request</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="work" id="kickstart">
+      <div class="meta">
+        <h3>Kickstart Careers</h3>
+        <p class="role">Co-founder &amp; CTO</p>
+        <p>Early-stage startup, 4 people</p>
+        <p>Aug 2026 – present</p>
+        <p class="stack">React, TypeScript, Supabase (Postgres, Auth)</p>
+      </div>
+      <div class="body">
+        <p>Kickstart matches students with internships and mentors. I'm the only engineer, so I own the platform end to end, from the database to the interface.</p>
+        <ul>
+          <li>Hardened the platform's security, including fixing an insecure direct object reference (IDOR) and tightening access control, while shipping new features across the frontend, database, and API.</li>
+          <li>Leading a UI/UX overhaul and designing an adjustable-weight algorithm that matches students to opportunities.</li>
+          <li>Run requirements gathering with our business partners and turn it into a build plan.</li>
+        </ul>
+        <div class="media">
+          <div class="ph big">Photo: team at America Startup 250</div>
+          <div class="ph">Before / after of the UI overhaul</div>
+          <div class="ph">Early sketch or whiteboard</div>
+        </div>
+        <ul class="links">
+          <li><a href="https://kickstart-careers.com">Visit kickstart-careers.com</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="work" id="sibc">
+      <div class="meta">
+        <h3>Amazon Campus</h3>
+        <p class="role">Project leader, SIBC Tech</p>
+        <p>Student International Business Council</p>
+        <p>Fall 2026</p>
+        <p class="stack">AWS Amplify, Cognito, AppSync, DynamoDB, S3, Lambda</p>
+      </div>
+      <div class="body">
+        <p>A club-hub web app built for Amazon as a consulting project. I co-led a 5-person team and we presented the product, launch plan, and financials at Amazon in Seattle.</p>
+        <ul>
+          <li>Scoped features and interfaces, reviewed pull requests, and kept engineering and the business deliverables moving together.</li>
+          <li>Wrote the PR/FAQ, launch plan, and financial model with the team, in Amazon's own working-backwards format.</li>
+          <li>Now co-lead SIBC's Tech division. Earlier projects: an AWS travel-health app with retrieval-augmented generation (Amazon), a traffic plan for the Partnership for Miami (McKinsey), and an employee upskilling redesign (Bosch).</li>
+        </ul>
+        <div class="media">
+          <div class="ph big">Photo: team presenting in Seattle</div>
+          <div class="ph">Architecture diagram</div>
+          <div class="ph">Deck slide (once cleared)</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" id="robotics">
+      <div class="meta">
+        <h3>Robotic Football</h3>
+        <p class="role">Head of PR, manufacturing &amp; code</p>
+        <p>Notre Dame Robotic Football Club</p>
+        <p>Sep 2025 – present</p>
+        <p class="stack">Arduino (C++), Bluetooth, SolidWorks, soldering</p>
+      </div>
+      <div class="body">
+        <p>We design, build, and repair remote-controlled robots that play 7-on-7 football. We placed 2nd at the 2026 national competition.</p>
+        <ul>
+          <li>Redesigned the base plates that kept breaking in tournaments, added bumpers, and rewired circuits.</li>
+          <li>On code, prototyping automated receiver plays, modernizing the legacy codebase and Bluetooth logic, and designing a swerve drive.</li>
+        </ul>
+        <div class="media">
+          <div class="ph big">Photo: robot on the field</div>
+          <div class="ph">Redesigned base plate in CAD</div>
+          <div class="ph">Team at nationals</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap" id="more">
+    <h2>More experience</h2>
+    <div class="also">
+      <div id="odl">
+        <h3>Office of Digital Learning, Notre Dame</h3>
+        <p class="when">Project management fellow · Sep 2025 – present</p>
+        <p>Designed the impact tracker that runs the office's 215+ projects, synced daily from Asana with GitHub Actions, and a weekly Python capacity report for the team with an AI-written summary.</p>
+      </div>
+      <div id="caltech">
+        <h3>Bellan Plasma Physics Lab, Caltech</h3>
+        <p class="when">Research intern · Jul 2024 – May 2025</p>
+        <p>Designed and built a modified Langmuir probe to study plasma behavior, and soldered the interface circuits connecting it to voltage sources and data acquisition.</p>
+      </div>
+      <div id="ucsd">
+        <h3>Laboratory for Emerging Intelligence, UC San Diego</h3>
+        <p class="when">Research assistant · Jun – Aug 2024</p>
+        <p>Built a web interface for hosting new LLM benchmarks and a Python pipeline for collecting and preprocessing data for ML analysis.</p>
+      </div>
+      <div id="nlp">
+        <h3>Financial NLP Engine, ML &amp; AI Club</h3>
+        <p class="when">Team member · Fall 2025</p>
+        <p>Built the ingestion and parsing pipeline for an earnings-report sentiment engine. We placed 3rd at competition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap honors" id="honors">
+    <h2>Honors and skills</h2>
+    <p><strong>2025 U.S. Presidential Scholar.</strong> One of 161 high school seniors selected from 3.9 million.</p>
+    <p><strong>College of Engineering Dean's List,</strong> Fall 2025.</p>
+    <dl class="skills">
+      <dt>Hardware</dt><dd>SolidWorks, LabVIEW, DAQ systems, soldering and power tools, Arduino</dd>
+      <dt>Languages</dt><dd>C, Python, JavaScript/TypeScript, C++, SQL, Bash</dd>
+      <dt>Tools</dt><dd>AWS, Supabase, React, PyTorch, Palantir Foundry, Git, Linux</dd>
+    </dl>
+  </section>
+
+  <section class="offclock" id="off">
+    <div class="wrap">
+      <h2>Off the clock</h2>
+      <div class="things">
+        <div><h3>Crochet</h3><p>Placeholder: what you're making right now, or the project you're proudest of.</p></div>
+        <div><h3>Coffee</h3><p>Placeholder: your order, your favorite spot near campus, or how you brew it.</p></div>
+        <div><h3>Something else</h3><p>Placeholder: a third thing people wouldn't guess from the résumé.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="big">Want to talk? I reply fast.</p>
+  <p><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></p>
+  <p><a href="https://linkedin.com/in/jordan-boskovich-9585b135b">LinkedIn</a> · <a href="https://github.com/YOUR-USERNAME">GitHub</a> · <a href="resume.pdf">Résumé (PDF)</a></p>
+</footer>
+
+<script>
+(() => {
+  // Timeline: each entry becomes a peak at its start date. Tail length follows duration.
+  const now = new Date(2026, 11, 18);
+  const items = [
+    { id: "ucsd",       label: "UCSD lab",        start: [2024, 5], end: [2024, 7],  amp: 0.38, minor: true },
+    { id: "caltech",    label: "Caltech plasma",  start: [2024, 6], end: [2025, 4],  amp: 0.55, minor: true },
+    { id: "radiohound", label: "RadioHound",      start: [2025, 0], end: null,       amp: 0.92 },
+    { id: "sibc",       label: "SIBC / Amazon",   start: [2025, 8], end: null,       amp: 0.55 },
+    { id: "robotics",   label: "Robotic football",start: [2025, 8], end: null,       amp: 0.28, side: 1 },
+    { id: "odl",        label: "ODL",             start: [2025, 8], end: null,       amp: 0.14, minor: true, side: 2 },
+    { id: "kickstart",  label: "Kickstart",       start: [2026, 7], end: null,       amp: 0.86 }
+  ];
+  const t0 = new Date(2024, 3, 1).getTime();
+  const t1 = new Date(2027, 1, 1).getTime();
+  const toT = (ym) => ym ? new Date(ym[0], ym[1], 1).getTime() : now.getTime();
+  items.forEach(it => { it.t = toT(it.start); it.te = toT(it.end); it.boost = 0; });
+
+  const canvas = document.getElementById("scope");
+  const ctx = canvas.getContext("2d");
+  const peaksEl = document.getElementById("peaks");
+  const readout = document.getElementById("readout");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const css = getComputedStyle(document.documentElement);
+  const C = { grid: css.getPropertyValue("--grid").trim(), trace: css.getPropertyValue("--trace").trim(),
+              ink: css.getPropertyValue("--ink").trim(), marker: css.getPropertyValue("--marker").trim() };
+  let W = 0, H = 0, dpr = 1;
+  const fmt = (t) => new Date(t).toLocaleString("en-US", { month: "short", year: "numeric" });
+
+  // Build markers
+  items.forEach(it => {
+    const a = document.createElement("a");
+    a.className = "peak" + (it.minor ? " minor" : "");
+    a.href = "#" + it.id;
+    a.textContent = it.label;
+    const on = () => { it.target = 1; a.classList.add("on");
+      readout.textContent = it.label + ": " + fmt(it.t) + " – " + (it.end ? fmt(it.te) : "present"); };
+    const off = () => { it.target = 0; a.classList.remove("on"); readout.textContent = ""; };
+    a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+    a.addEventListener("mouseleave", off); a.addEventListener("blur", off);
+    it.el = a; it.target = 0;
+    peaksEl.appendChild(a);
+  });
+
+  const xOf = (t) => 40 + (W - 60) * (t - t0) / (t1 - t0);
+  const base = () => H - 34;
+  const span = () => base() - 30;
+
+  // Peak shape: fast rise, exponential tail sized by duration
+  function shape(x, it) {
+    const px = xOf(it.t);
+    const rise = 9;
+    const tail = Math.max(18, (xOf(it.te) - px) * 0.35);
+    const d = x - px;
+    const v = d < 0 ? Math.exp(-(d * d) / (2 * rise * rise)) : Math.exp(-d / tail) * 0.85 + Math.exp(-(d * d) / (2 * rise * rise)) * 0.15;
+    return v * it.amp * (1 + 0.18 * it.boost);
+  }
+
+  function layout() {
+    dpr = window.devicePixelRatio || 1;
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wide = window.innerWidth > 700;
+    items.forEach(it => {
+      if (!wide) { it.el.style.cssText = ""; return; }
+      const x = xOf(it.t);
+      let v = 0; for (const o of items) v += shape(x, o);
+      const peakY = base() - span() * (0.04 + Math.min(v, 1) * 0.92);
+      if (it.side) {
+        // Peaks that share a start date: list the extra labels beside the main one.
+        it.el.style.left = (x + 14) + "px";
+        it.el.style.transform = "none";
+        it.el.style.top = (Math.max(8, peakY - 38) + it.side * 32) + "px";
+        it.el.style.setProperty("--stem", "0px");
+        return;
+      }
+      const y = Math.max(8, peakY - 46);
+      it.el.style.left = x + "px";
+      it.el.style.transform = "";
+      it.el.style.top = y + "px";
+      it.el.style.setProperty("--stem", Math.max(6, peakY - y - 24) + "px");
+    });
+  }
+
+  let tick = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // Grid
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    for (let gy = base(); gy > 10; gy -= 30) { ctx.beginPath(); ctx.moveTo(40, gy + 0.5); ctx.lineTo(W - 20, gy + 0.5); ctx.stroke(); }
+    // Year ticks
+    ctx.fillStyle = C.ink; ctx.font = "500 12px Archivo, sans-serif"; ctx.textAlign = "center";
+    for (let y = 2024; y <= 2027; y++) {
+      const x = xOf(new Date(y, 0, 1).getTime());
+      if (x < 40 || x > W - 20) continue;
+      ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(x + 0.5, 10); ctx.lineTo(x + 0.5, base()); ctx.stroke();
+      ctx.fillText(String(y), x, base() + 20);
+    }
+    // "Now" marker
+    const nx = xOf(now.getTime());
+    ctx.strokeStyle = C.marker; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(nx + 0.5, 10); ctx.lineTo(nx + 0.5, base()); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.ink; ctx.textAlign = "left"; ctx.fillText("now", nx + 6, 22);
+
+    // Trace
+    ctx.beginPath();
+    for (let x = 40; x <= W - 20; x += 2) {
+      let v = 0;
+      for (const it of items) v += shape(x, it);
+      v = Math.min(v, 1.05);
+      const noise = reduce ? 0 : (Math.sin(x * 0.9 + tick * 0.31) * Math.sin(x * 0.23 - tick * 0.17)) * 0.012 + (Math.random() - 0.5) * 0.01;
+      const y = base() - span() * (0.04 + v * 0.92 + noise);
+      x === 40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = C.trace; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.stroke();
+    // Fill under trace
+    ctx.lineTo(W - 20, base()); ctx.lineTo(40, base()); ctx.closePath();
+    ctx.fillStyle = "rgba(14,124,134,0.08)"; ctx.fill();
+
+    // Highlight hovered peak
+    for (const it of items) {
+      if (it.boost < 0.02) continue;
+      const x = xOf(it.t);
+      ctx.strokeStyle = C.marker; ctx.lineWidth = 2; ctx.globalAlpha = it.boost;
+      ctx.beginPath(); ctx.moveTo(x + 0.5, base()); ctx.lineTo(x + 0.5, base() - span() * it.amp * 1.1); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  let last = 0;
+  function loop(ts) {
+    let moving = false;
+    for (const it of items) {
+      const d = it.target - it.boost;
+      if (Math.abs(d) > 0.01) { it.boost += d * 0.18; moving = true; } else it.boost = it.target;
+    }
+    if (!reduce || moving) {
+      if (ts - last > 60 || moving) { tick++; draw(); last = ts; }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", () => { layout(); draw(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); draw(); });
+  layout(); draw(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
