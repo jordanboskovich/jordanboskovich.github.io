@@ -18,7 +18,6 @@
   // and the cut is invisible. Their audio crossfades over the same moment.
   const SEAM_S = 0.08;         // start the next clip this long before the end
   const SEAM_FADE = 0.06;      // audio crossfade at the seam (just enough to avoid a click)
-  const GAP_AFTER_USER_MS = 7000; // longer pause after a visitor's pick, so they can read
   const STATE_KEY = "hero-state"; // LOOP and the last project, for this tab
 
   const machine = document.querySelector(".machine");
@@ -548,11 +547,10 @@
   // was already started at the seam must not start another
   const clipToken = [0, 0];
 
-  // a seamless start needs LOOP on, nobody holding, a clip to go to, and
-  // the last clip to have been an autoplay one (a visitor's pick keeps its
-  // reading pause)
+  // a seamless start needs LOOP on, the machine in view, and nobody holding
+  // (a visitor's own pick flows straight on into the loop too)
   function canSeam() {
-    return autoOn && !offstage() && !holding() && !!current && !current.user && !fakeRunning;
+    return autoOn && !offstage() && !holding() && !!current && !fakeRunning;
   }
 
   videos.forEach((v, i) => {
@@ -589,7 +587,7 @@
 
   function clipDone(wait) {
     if (!autoOn || offstage()) return;
-    if (wait === undefined) wait = current && current.user ? GAP_AFTER_USER_MS : 0;
+    if (wait === undefined) wait = 0;
     const t = token;
     clearTimeout(gapTimer);
     gapTimer = setTimeout(() => {
