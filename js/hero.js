@@ -15,6 +15,8 @@
   const T = { scan: 4.5, name: 5.6, holdFrom: 3.4, holdTo: 7.2 };
   const GAP_AUTO_MS = 900;     // pause on the rest frame between autoplay clips
   const GAP_AFTER_USER_MS = 7000; // longer pause after a visitor's pick, so they can read
+  const TOUCH_HOLD_MS = 20000;    // a touch on the machine holds autoplay this long
+  const STATE_KEY = "hero-state"; // AUTO and the last project, for this tab
 
   const machine = document.querySelector(".machine");
   const videos = Array.from(document.querySelectorAll(".clip"));
@@ -40,8 +42,18 @@
   // the visitor presses a button (they can still flip AUTO on)
   const conn = navigator.connection;
   const lowData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")));
-  // reduced motion: no autoplay unless the visitor flips AUTO on
-  let autoOn = !reduceMotion.matches && !lowData;
+  // Remembered for the tab (sessionStorage): the visitor's own AUTO choice,
+  // and the last project shown, so Back from a project page returns them to it.
+  const saved = (() => {
+    try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch (e) { return {}; }
+  })();
+  function saveState(patch) {
+    Object.assign(saved, patch);
+    try { sessionStorage.setItem(STATE_KEY, JSON.stringify(saved)); } catch (e) { /* storage blocked */ }
+  }
+  // AUTO set by the visitor wins; otherwise reduced motion and low data start it off
+  const autoChosen = typeof saved.auto === "boolean";
+  let autoOn = autoChosen ? saved.auto : !reduceMotion.matches && !lowData;
   let gapTimer = null;
   let fakeTimers = [];
   let raf = 0;
@@ -252,37 +264,19 @@
     keys.forEach((btn, gid) => btn.setAttribute("aria-pressed", String(gid === id)));
   }
 
+  // VIEW PROJECT and the description follow the group from the first frame
+  // of its clip (the link is the group's page, so there is nothing to wait
+  // for); the scan only names the item on the LCD
   function showOnDeck(group, item, user) {
     setPlaying(group.id);
     if (held) held.href = group.page;
-    if (user) {
-      // the visitor asked for it: describe it and light VIEW PROJECT now
-      markScanned(group, item);
-      if (status) status.textContent = group.label + ". " + item.description;
-    } else {
-      // autoplay: never show one group's link while another group is lit
-      markFetching(group);
-    }
+    showResult(group, item);
+    // announce only the visitor's own picks, not every autoplay step
+    if (user && status) status.textContent = group.label + ". " + item.description;
   }
 
-  function markFetching(group) {
-    scannedItem = null;
-    description.textContent = "Fetching: " + group.label + "\u2026";
-    description.classList.add("is-pending");
-    goLabel.textContent = group.linkText || "View project";
-    goBtn.removeAttribute("href");
-    goBtn.removeAttribute("aria-label");
-    goBtn.setAttribute("aria-disabled", "true");
-    goBtn.classList.remove("is-lit");
-  }
-
-  // VIEW PROJECT stays dim until an item has been scanned, then points at it
-  let scannedItem = null;
-  function markScanned(group, item) {
-    if (scannedItem === item && goBtn.hasAttribute("href")) return;
-    scannedItem = item;
+  function showResult(group, item) {
     description.textContent = item.description;
-    description.classList.remove("is-pending");
     const text = group.linkText || "View project";
     goLabel.textContent = text;
     goBtn.href = group.page;
@@ -300,6 +294,7 @@
   //   name   the item's two lines, kept until the next fetch
   //   hold   autoplay is waiting because the visitor is at the machine
   let phase = "";
+  let namedItem = null;  // the item whose lines the LCD has shown
   function setMonitor(next, item) {
     const key = next + ":" + (item ? item.name : "") + ":" + (current ? current.group.id : "");
     if (key === phase) return;
@@ -314,7 +309,7 @@
     } else if (next === "name" && item) {
       a = item.monitor[0] || "";
       b = item.monitor[1] || "";
-      if (current && current.item === item) markScanned(current.group, item);
+      namedItem = item;
     } else if (next === "hold" && item) {
       a = "HOLDING FOR YOU";
       b = item.monitor.filter(Boolean).join(" ");
@@ -328,7 +323,7 @@
 
   // after a hold or AUTO off, go back to the last item read out
   function restoreReadout() {
-    if (current && scannedItem === current.item) setMonitor("name", current.item);
+    if (current && namedItem === current.item) setMonitor("name", current.item);
     else setMonitor("idle");
   }
 
@@ -369,6 +364,7 @@
 
     const item = chooseItem(group, user);
     current = { group, item, user };
+    saveState({ group: group.id, item: item.name });
     pendingAdvance = false;
     fakeRunning = false;
     showOnDeck(group, item, user);
@@ -390,7 +386,7 @@
     const at = (ms, fn) => fakeTimers.push(setTimeout(() => { if (t === token) fn(); }, ms));
     at(500, () => setMonitor("scan", item));
     at(1700, () => setMonitor("name", item));
-    at(4600, () => { fakeRunning = false; setPlaying(null); clipDone(); });
+    at(4600, () => { fakeRunning = false; clipDone(); });
   }
 
   // ---------- video (two elements, so the next clip can buffer) ----------
@@ -453,6 +449,9 @@
       });
       v.classList.add("is-active");
       active = idx;
+      // the machine left the screen (or the tab was hidden) while the clip
+      // was starting: hold it on this frame until it is back in view
+      if (offstage()) { pauseActive(); return; }
       sound.fadeIn(v);
       startTicker(t);
       // buffer the next clip only once the old one has faded out:
@@ -478,7 +477,7 @@
   }
 
   function preloadNext(playingIdx) {
-    if (!autoOn) return; // no autoplay, so nothing to buffer
+    if (!autoOn || offstage()) return; // no autoplay (or nobody watching), so nothing to buffer
     const nextId = nextAutoplayId();
     const g = nextId && byId.get(nextId);
     const it = g && g.items.find((x) => x.src && !failed.has(srcFor(x)));
@@ -519,7 +518,7 @@
       if (i !== active) return;
       stopTicker();
       setHeld(false);
-      setPlaying(null);
+      // the LED stays on with the readout and VIEW PROJECT until the next fetch
       clipDone();
     });
     // a file that fails mid-play (or while buffering as the next clip)
@@ -531,7 +530,6 @@
       hideVideo();
       setHeld(false);
       restoreReadout();
-      setPlaying(null);
       clipDone();
     });
   });
@@ -548,7 +546,7 @@
   }
 
   function clipDone(wait) {
-    if (!autoOn || document.hidden) return;
+    if (!autoOn || offstage()) return;
     if (wait === undefined) wait = current && current.user ? GAP_AFTER_USER_MS : GAP_AUTO_MS;
     const t = token;
     clearTimeout(gapTimer);
@@ -570,8 +568,10 @@
   // next one, so nothing changes under the visitor's hand.
   let holdPointer = false;
   let holdFocus = false;
+  let holdTouch = false;  // a finger or pen touched the machine in the last 20 s
+  let touchTimer = 0;
   let pendingAdvance = false;
-  function holding() { return holdPointer || holdFocus; }
+  function holding() { return holdPointer || holdFocus || holdTouch; }
   function releaseHold() {
     if (holding() || !pendingAdvance) return;
     pendingAdvance = false;
@@ -579,6 +579,13 @@
     clipDone(GAP_AUTO_MS);
   }
   machine.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") holdPointer = true; });
+  // touch has no hover: each touch on the machine holds autoplay for a while
+  machine.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    holdTouch = true;
+    clearTimeout(touchTimer);
+    touchTimer = setTimeout(() => { holdTouch = false; releaseHold(); }, TOUCH_HOLD_MS);
+  });
   machine.addEventListener("pointerleave", (e) => {
     if (e.pointerType !== "mouse") return;
     holdPointer = false;
@@ -633,6 +640,7 @@
 
   // first autoplay pick: straight away, so the LCD names a project at once
   function start() {
+    if (offstage()) return; // starts when the machine comes into view
     const first = ORDER.find(hasClip);
     const firstItem = first && byId.get(first).items.find((x) => x.src);
     if (firstItem && !srcOf(videos[0])) { videos[0].preload = "auto"; videos[0].setAttribute("src", srcFor(firstItem)); }
@@ -640,7 +648,19 @@
     if (first) gapTimer = setTimeout(() => pick(first, false), 0);
   }
 
-  if (autoBtn) autoBtn.addEventListener("click", () => setAuto(!autoOn));
+  if (autoBtn) autoBtn.addEventListener("click", () => {
+    setAuto(!autoOn);
+    saveState({ auto: autoOn });
+  });
+
+  // Off stage: the tab is hidden, or the machine is scrolled mostly out of
+  // view. Nothing plays or downloads where nobody can see it.
+  let inView = (() => {
+    const r = machine.getBoundingClientRect();
+    const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+    return r.height > 0 && seen / r.height >= 0.25;
+  })();
+  function offstage() { return document.hidden || !inView; }
 
   function onHidden() {
     clearTimeout(gapTimer);
@@ -653,15 +673,26 @@
     if (v && v.paused && !v.ended && v.currentTime > 0) playActive().catch(() => {});
     else if (autoOn) resume();
   }
-  document.addEventListener("visibilitychange", () => (document.hidden ? onHidden() : onVisible()));
+  document.addEventListener("visibilitychange", () => (document.hidden ? onHidden() : inView && onVisible()));
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      const now = e.isIntersecting && e.intersectionRatio >= 0.25;
+      if (now === inView) return;
+      inView = now;
+      if (document.hidden) return;
+      if (inView) onVisible(); else onHidden();
+    }, { threshold: [0, 0.25, 0.5] }).observe(machine);
+  }
   // back button from a project page restores this page from the cache
-  window.addEventListener("pageshow", (e) => { if (e.persisted && !document.hidden) onVisible(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted && !offstage()) onVisible(); });
 
   // Reduced motion: stop, and leave AUTO off. A press on a group button
   // still plays the clip the visitor asked for, and flipping AUTO on is an
   // explicit opt-in to the loop.
+  // (a visitor who switched AUTO on themselves keeps it on)
   function applyMotionPreference() {
-    if (reduceMotion.matches) {
+    if (reduceMotion.matches && !(autoChosen && saved.auto)) {
       token += 1;
       autoOn = false;
       renderAuto();
@@ -669,16 +700,27 @@
       fakeTimers.forEach(clearTimeout);
       hideVideo();
       setHeld(false);
-      setPlaying(null);
-      setMonitor("idle");
+      restoreReadout();
     } else if (autoOn) {
       if (current) clipDone();
       else start();
     }
   }
 
+  // Back from a project page (or any return in this tab): show the project
+  // the visitor last saw, already scanned, and carry on from there
+  function restorePlace() {
+    const group = saved.group && byId.get(saved.group);
+    if (!group) return;
+    const item = group.items.find((it) => it.name === saved.item) || group.items[0];
+    current = { group, item, user: true };
+    showOnDeck(group, item, false);
+    setMonitor("name", item);
+  }
+
   renderAuto();
   setMonitor("idle");
+  restorePlace();
   reduceMotion.addEventListener("change", applyMotionPreference);
   applyMotionPreference();
 })();

@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="images/hero-rest-1600.webp" type="image/webp">
 <link rel="stylesheet" href="css/styles.css">
 <!-- without JavaScript the deck is a plain list of links; hide the controls that need script -->
-<noscript><style>.lcd, .controls, .description { display: none; }</style></noscript>
+<noscript><style>.readout, .switches, .description { display: none; }</style></noscript>
 <script src="js/clips.js" defer></script>
 <script src="js/hero.js" defer></script>
 </head>
@@ -28,7 +28,7 @@
   <a class="brand" href="./">Jordan Boskovich</a>
   <nav aria-label="Main">
     <ul class="menu">
-      <li><a href="#machine">Work</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="resume.pdf">Résumé</a></li>
       <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
@@ -55,9 +55,22 @@
       <span class="screw screw-bl" aria-hidden="true"></span>
       <span class="screw screw-br" aria-hidden="true"></span>
 
-      <div class="cabinet-top" aria-hidden="true">
-        <span class="power-led"></span>
-        <span class="vent"></span>
+      <!-- top strip: power lamp, the AUTO and SOUND switches, vent grille -->
+      <div class="cabinet-top">
+        <span class="power-led" aria-hidden="true"></span>
+        <div class="switches">
+          <button class="toggle" id="auto-switch" type="button" aria-pressed="true">
+            <span class="led" aria-hidden="true"></span>
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+            <span class="engrave">Auto</span><span class="visually-hidden">: cycle through the projects</span>
+          </button>
+          <button class="rocker" id="sound-switch" type="button" aria-pressed="false">
+            <span class="led" aria-hidden="true"></span>
+            <span class="rocker-well" aria-hidden="true"><span class="rocker-face"><span class="rocker-on">I</span><span class="rocker-off">O</span></span></span>
+            <span class="engrave">Sound</span>
+          </button>
+        </div>
+        <span class="vent" aria-hidden="true"></span>
       </div>
 
       <div class="bezel">
@@ -73,11 +86,19 @@
         </div>
       </div>
 
-      <div class="lcd" aria-hidden="true">
-        <p class="lcd-text"><span class="lcd-l1"></span><span class="lcd-l2"></span></p>
+      <!-- readout row: the LCD names what was fetched; VIEW PROJECT opens it -->
+      <div class="readout">
+        <div class="lcd" aria-hidden="true">
+          <p class="lcd-text"><span class="lcd-l1"></span><span class="lcd-l2"></span></p>
+        </div>
+        <a class="go" aria-disabled="true">
+          <span class="go-cap" aria-hidden="true"></span>
+          <span class="go-label">View project</span>
+          <svg class="go-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
       </div>
 
-      <nav class="deck" aria-label="Projects">
+      <nav class="deck" aria-label="Project buttons">
         <ul class="buttons"></ul>
         <noscript>
           <ul class="noscript-links">
@@ -89,34 +110,76 @@
             <li><a href="about.html">Personal</a></li>
           </ul>
         </noscript>
-
-        <div class="controls">
-          <div class="switch-unit">
-            <button class="toggle" id="auto-switch" type="button" aria-pressed="true">
-              <span class="led" aria-hidden="true"></span>
-              <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
-              <span class="engrave">Auto</span>
-            </button>
-          </div>
-          <div class="switch-unit">
-            <button class="rocker" id="sound-switch" type="button" aria-pressed="false">
-              <span class="led" aria-hidden="true"></span>
-              <span class="rocker-well" aria-hidden="true"><span class="rocker-face"><span class="rocker-on">I</span><span class="rocker-off">O</span></span></span>
-              <span class="engrave">Sound</span>
-            </button>
-          </div>
-          <a class="go" aria-disabled="true">
-            <span class="go-cap" aria-hidden="true"></span>
-            <span class="go-label">View project</span>
-            <svg class="go-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
-          </a>
-        </div>
       </nav>
 
-      <p class="visually-hidden" id="hero-status" role="status"></p>
       <p class="description">Press a button and the claw fetches that project.</p>
+
+      <p class="visually-hidden" id="hero-status" role="status"></p>
     </section>
   </section>
+
+  <!-- every project in one plain list, in the deck's order and colours -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <ul class="work-list">
+      <li>
+        <a class="work-row" href="work/research.html" data-group="research">
+          <span class="work-cap" aria-hidden="true"></span>
+          <span class="work-name">Wireless Institute Research</span>
+          <span class="work-desc">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</span>
+          <svg class="work-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="work-row" href="work/kickstart.html" data-group="kickstart">
+          <span class="work-cap" aria-hidden="true"></span>
+          <span class="work-name">Kickstart Careers</span>
+          <span class="work-desc">CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.</span>
+          <svg class="work-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="work-row" href="work/sibc.html" data-group="sibc">
+          <span class="work-cap" aria-hidden="true"></span>
+          <span class="work-name">Student International Business Council</span>
+          <span class="work-desc">Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.</span>
+          <svg class="work-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="work-row" href="work/technical.html" data-group="technical">
+          <span class="work-cap" aria-hidden="true"></span>
+          <span class="work-name">Technical Projects</span>
+          <span class="work-desc">Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals. Caltech: plasma physics research intern, building probes and the circuits behind them.</span>
+          <svg class="work-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="work-row" href="work/odl.html" data-group="odl">
+          <span class="work-cap" aria-hidden="true"></span>
+          <span class="work-name">Project Management @ ODL</span>
+          <span class="work-desc">An impact tracker for 215+ projects, an Asana sync, and a team capacity report.</span>
+          <svg class="work-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="work-row" href="about.html" data-group="personal">
+          <span class="work-cap" aria-hidden="true"></span>
+          <span class="work-name">Personal</span>
+          <span class="work-desc">Iced coffee, crochet, and volleyball, for when the workshop closes.</span>
+          <svg class="work-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
 </main>
+
+<footer class="site-foot">
+  <p class="foot-name">Jordan Boskovich</p>
+  <ul class="foot-links">
+    <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
+    <li><a href="resume.pdf">Résumé</a></li>
+  </ul>
+</footer>
 </body>
 </html>
