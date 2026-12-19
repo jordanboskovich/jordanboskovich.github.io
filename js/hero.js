@@ -13,12 +13,15 @@
   // Readout timing in seconds into a clip.
   // (the item's lines then stay up until the next fetch)
   const T = { scan: 4.5, name: 5.6, holdFrom: 3.4, holdTo: 7.2 };
-  const GAP_AUTO_MS = 900;     // pause on the rest frame between autoplay clips
+  // Looping clips run back to back: every clip starts and ends on the same
+  // rest frame, so the next one starts this close to the end of the last
+  // and the cut is invisible. Their audio crossfades over the same moment.
+  const SEAM_S = 0.08;         // start the next clip this long before the end
+  const SEAM_FADE = 0.06;      // audio crossfade at the seam (just enough to avoid a click)
   const GAP_AFTER_USER_MS = 7000; // longer pause after a visitor's pick, so they can read
-  const STATE_KEY = "hero-state"; // AUTO and the last project, for this tab
+  const STATE_KEY = "hero-state"; // LOOP and the last project, for this tab
 
   const machine = document.querySelector(".machine");
-  const screen = document.querySelector(".screen");
   const videos = Array.from(document.querySelectorAll(".clip"));
   const lcd = document.querySelector(".lcd");
   const l1 = document.querySelector(".lcd-l1");
@@ -29,7 +32,7 @@
   const goBtn = document.querySelector(".go");
   const goLabel = goBtn && goBtn.querySelector(".go-label");
   const status = document.getElementById("hero-status");
-  const autoBtn = document.getElementById("auto-switch");
+  const autoBtn = document.getElementById("loop-switch");
   const soundBtn = document.getElementById("sound-switch");
   if (!machine || !list || !lcd) return;
 
@@ -39,10 +42,10 @@
   let token = 0;           // bumps on every new pick, so stale callbacks are ignored
   let current = null;      // { group, item, user }
   // Save-Data or a 2G connection: no autoplay, so nothing downloads until
-  // the visitor presses a button (they can still flip AUTO on)
+  // the visitor presses a button (they can still flip LOOP on)
   const conn = navigator.connection;
   const lowData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")));
-  // Remembered for the tab (sessionStorage): the visitor's own AUTO choice,
+  // Remembered for the tab (sessionStorage): the visitor's own LOOP choice,
   // and the last project shown, so Back from a project page returns them to it.
   const saved = (() => {
     try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch (e) { return {}; }
@@ -51,7 +54,7 @@
     Object.assign(saved, patch);
     try { sessionStorage.setItem(STATE_KEY, JSON.stringify(saved)); } catch (e) { /* storage blocked */ }
   }
-  // AUTO set by the visitor wins; otherwise reduced motion and low data start it off
+  // LOOP set by the visitor wins; otherwise reduced motion and low data start it off
   const autoChosen = typeof saved.auto === "boolean";
   let autoOn = autoChosen ? saved.auto : !reduceMotion.matches && !lowData;
   let gapTimer = null;
@@ -105,25 +108,26 @@
     }
 
     // ramp one element's level; resolves when the fade is done
-    function fade(v, to) {
+    function fade(v, to, dur) {
+      const len = dur || FADE;
       return new Promise((done) => {
         const g = gains.get(v);
         if (g && ctx) {
           const now = ctx.currentTime;
           g.gain.cancelScheduledValues(now);
           g.gain.setValueAtTime(g.gain.value, now);
-          g.gain.linearRampToValueAtTime(to, now + FADE);
+          g.gain.linearRampToValueAtTime(to, now + len);
         } else {
           // no Web Audio: step video.volume instead
           const from = v.volume, t0 = performance.now();
           const step = (t) => {
-            const k = Math.min(1, (t - t0) / (FADE * 1000));
+            const k = Math.min(1, (t - t0) / (len * 1000));
             try { v.volume = from + (to - from) * k; } catch (e) { /* read-only on iOS */ }
             if (k < 1) requestAnimationFrame(step);
           };
           requestAnimationFrame(step);
         }
-        setTimeout(done, FADE * 1000 + 20);
+        setTimeout(done, len * 1000 + 20);
       });
     }
 
@@ -198,9 +202,9 @@
       v.dataset.fadedOut = "";
     }
 
-    function fadeIn(v) { if (audible() && !v.muted) fade(v, 1); }
+    function fadeIn(v, dur) { if (audible() && !v.muted) fade(v, 1, dur); }
 
-    // fade out, then pause (for switches, Auto off, hidden tab)
+    // fade out, then pause (for switches, LOOP off, hidden tab)
     function quietPause(v) {
       if (!audible() || v.muted || v.paused) { v.pause(); return Promise.resolve(); }
       return fade(v, 0).then(() => { if (!v.classList.contains("is-active") || v.dataset.fadedOut === "pause") v.pause(); });
@@ -327,7 +331,7 @@
     l2.textContent = b;
   }
 
-  // after a hold or AUTO off, go back to the last item read out
+  // after a hold or LOOP off, go back to the last item read out
   function restoreReadout() {
     if (current && namedItem === current.item) setMonitor("name", current.item);
     else setMonitor("idle");
@@ -368,7 +372,9 @@
     fakeTimers.forEach(clearTimeout);
     fakeTimers = [];
 
-    const item = chooseItem(group, user);
+    // a looping pick plays the item already buffered for it
+    const item = !user && queued && queued.id === id ? queued.item : chooseItem(group, user);
+    queued = null;
     current = { group, item, user };
     saveState({ group: group.id, item: item.name });
     pendingAdvance = false;
@@ -382,7 +388,7 @@
     // still plays the clip they asked for)
     const src = item.src && srcFor(item);
     if (src && user) failed.delete(src);
-    if (src && (user || (!autoplayBlocked && !failed.has(src)))) playClip(src, token, user);
+    if (src && (user || (!autoplayBlocked && !failed.has(src)))) playClip(src, token, user, !user && seamless);
     else fakeReadout(item, token);
   }
 
@@ -421,7 +427,7 @@
     return v.getAttribute("src") || "";
   }
 
-  function playClip(src, t, user) {
+  function playClip(src, t, user, seam) {
     // reuse an element that already holds this clip, else load into the hidden one
     let idx = videos.findIndex((v) => srcOf(v) === src && v.readyState >= 2 && v !== videos[active]);
     if (idx === -1) idx = active === 0 ? 1 : 0;
@@ -430,7 +436,8 @@
       v.preload = "auto";
       v.setAttribute("src", src);
     }
-    try { v.currentTime = 0; } catch (e) { /* not loaded yet */ }
+    // (a buffered clip is already at 0; seeking again would only delay it)
+    if (v.currentTime !== 0) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } }
     sound.prepare(v);
 
     const start = () => v.play().catch((err) => {
@@ -452,14 +459,20 @@
       if (user) autoplayBlocked = false;
       const fading = [];
       videos.forEach((o, i) => {
-        if (i !== idx) { o.classList.remove("is-active"); fading.push(sound.quietPause(o)); }
+        if (i !== idx) {
+          o.classList.remove("is-active");
+          // at a seam the old clip is in its last frames: let it fade out quickly and end
+          if (seam) fading.push(sound.fade(o, 0, SEAM_FADE).then(() => o.pause()));
+          else fading.push(sound.quietPause(o));
+        }
       });
       v.classList.add("is-active");
       active = idx;
-      // the machine left the screen (or the tab was hidden, or the pointer
-      // is on the screen) while the clip was starting: hold it on this frame
+      clipToken[idx] = t;
+      // the machine left the screen (or the tab was hidden) while the clip
+      // was starting: hold it on this frame
       if (!shouldPlay()) { pauseActive(); return; }
-      sound.fadeIn(v);
+      sound.fadeIn(v, seam ? SEAM_FADE : undefined);
       startTicker(t);
       // buffer the next clip only once the old one has faded out:
       // swapping its source mid-fade would cut the sound with a pop
@@ -487,9 +500,10 @@
     if (!autoOn || offstage()) return; // no autoplay (or nobody watching), so nothing to buffer
     const nextId = nextAutoplayId();
     const g = nextId && byId.get(nextId);
-    const it = g && g.items.find((x) => x.src && !failed.has(srcFor(x)));
+    const it = g && chooseItem(g, false);
+    queued = it ? { id: nextId, item: it } : null;
     const spare = videos[playingIdx === 0 ? 1 : 0];
-    if (it && srcOf(spare) !== srcFor(it)) {
+    if (it && it.src && srcOf(spare) !== srcFor(it)) {
       spare.preload = "auto";
       spare.setAttribute("src", srcFor(it));
     }
@@ -505,8 +519,18 @@
       else if (s < T.name) setMonitor("scan", current.item);
       else setMonitor("name", current.item);
       setHeld(s >= T.holdFrom && s < T.holdTo);
-      // fade out just before the end so the cut to the next clip has no pop
-      if (v.duration && v.duration - s < 0.25 && !v.dataset.fadedOut) {
+      const left = v.duration ? v.duration - s : Infinity;
+      // looping: start the next clip in the last frames, so there is no gap
+      const nextId = left < 0.5 && canSeam() ? nextAutoplayId() : null;
+      if (nextId && left < SEAM_S) {
+        v.dataset.fadedOut = "seam";
+        seamless = true;
+        pick(nextId, false);
+        seamless = false;
+        return;
+      }
+      // not looping: fade out just before the end so the stop has no pop
+      if (!nextId && left < 0.25 && !v.dataset.fadedOut) {
         v.dataset.fadedOut = "end";
         if (sound.audible()) sound.fade(v, 0);
       }
@@ -520,9 +544,20 @@
     raf = 0;
   }
 
+  // which pick each element is playing; a clip that ends after the next one
+  // was already started at the seam must not start another
+  const clipToken = [0, 0];
+
+  // a seamless start needs LOOP on, nobody holding, a clip to go to, and
+  // the last clip to have been an autoplay one (a visitor's pick keeps its
+  // reading pause)
+  function canSeam() {
+    return autoOn && !offstage() && !holding() && !!current && !current.user && !fakeRunning;
+  }
+
   videos.forEach((v, i) => {
     v.addEventListener("ended", () => {
-      if (i !== active) return;
+      if (i !== active || clipToken[i] !== token) return;
       stopTicker();
       setHeld(false);
       // the LED stays on with the readout and VIEW PROJECT until the next fetch
@@ -554,7 +589,7 @@
 
   function clipDone(wait) {
     if (!autoOn || offstage()) return;
-    if (wait === undefined) wait = current && current.user ? GAP_AFTER_USER_MS : GAP_AUTO_MS;
+    if (wait === undefined) wait = current && current.user ? GAP_AFTER_USER_MS : 0;
     const t = token;
     clearTimeout(gapTimer);
     gapTimer = setTimeout(() => {
@@ -572,11 +607,11 @@
 
   // A clip in progress plays only while nothing asks it to wait:
   //   offstage    the tab is hidden or the machine is scrolled away
-  //   hoverPause  a mouse pointer is on the screen (not the rest of the machine)
-  //   autoPaused  AUTO was switched off mid-clip (a group press clears it)
-  let hoverPause = false;
+  //   autoPaused  LOOP was switched off mid-clip (a group press clears it)
   let autoPaused = false;
-  function shouldPlay() { return !offstage() && !hoverPause && !autoPaused; }
+  let queued = null;      // { id, item } buffered for the next looping pick
+  let seamless = false;   // the pick in progress starts at a seam
+  function shouldPlay() { return !offstage() && !autoPaused; }
 
   function inProgress() {
     const v = videos[active];
@@ -594,30 +629,17 @@
     }
   }
 
-  // Hold: between clips, autoplay waits while the pointer is on the screen
-  // or keyboard focus is inside the machine, so nothing changes under the
-  // visitor's hand.
+  // Hold: while keyboard focus is inside the machine, autoplay finishes the
+  // current clip but does not start the next one, so VIEW PROJECT does not
+  // change under the visitor.
   let holdFocus = false;
   let pendingAdvance = false;
-  function holding() { return hoverPause || holdFocus; }
+  function holding() { return holdFocus; }
   function releaseHold() {
     if (holding() || !pendingAdvance) return;
     pendingAdvance = false;
     restoreReadout();
-    clipDone(GAP_AUTO_MS);
-  }
-  if (screen) {
-    screen.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse") return;
-      hoverPause = true;
-      syncPlayback();
-    });
-    screen.addEventListener("pointerleave", (e) => {
-      if (e.pointerType !== "mouse") return;
-      hoverPause = false;
-      syncPlayback();
-      releaseHold();
-    });
+    clipDone(0);
   }
   machine.addEventListener("focusin", (e) => {
     // only keyboard focus holds; a mouse click leaves focus on the button
@@ -636,8 +658,8 @@
     if (autoBtn) autoBtn.setAttribute("aria-pressed", String(autoOn));
   }
 
-  // AUTO off stops the cycle and pauses the clip where it is;
-  // AUTO on resumes it from that frame
+  // LOOP off stops the cycle and pauses the clip where it is;
+  // LOOP on resumes it from that frame
   function setAuto(on) {
     autoOn = on;
     renderAuto();
@@ -658,7 +680,7 @@
 
   function resume() {
     if (inProgress()) {
-      syncPlayback();   // paused by AUTO, a hidden tab or the pointer
+      syncPlayback();   // paused by LOOP or a hidden tab
     } else if (clipInProgress()) {
       // still playing: its "ended" handler starts the next one
     } else if (!current) {
@@ -698,7 +720,7 @@
     stopTicker();
   }
   function onVisible() {
-    // finish a clip the hidden tab paused, unless AUTO or the pointer holds it
+    // finish a clip the hidden tab paused, unless LOOP paused it
     if (inProgress()) syncPlayback();
     else if (autoOn) resume();
   }
@@ -716,10 +738,10 @@
   // back button from a project page restores this page from the cache
   window.addEventListener("pageshow", (e) => { if (e.persisted && !offstage()) onVisible(); });
 
-  // Reduced motion: stop, and leave AUTO off. A press on a group button
-  // still plays the clip the visitor asked for, and flipping AUTO on is an
+  // Reduced motion: stop, and leave LOOP off. A press on a group button
+  // still plays the clip the visitor asked for, and flipping LOOP on is an
   // explicit opt-in to the loop.
-  // (a visitor who switched AUTO on themselves keeps it on)
+  // (a visitor who switched LOOP on themselves keeps it on)
   function applyMotionPreference() {
     if (reduceMotion.matches && !(autoChosen && saved.auto)) {
       token += 1;

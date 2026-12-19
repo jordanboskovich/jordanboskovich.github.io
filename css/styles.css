@@ -268,7 +268,7 @@ a { color: inherit; }
 .screw-br { right: 12px; bottom: 12px; }
 .screw-tr::after, .screw-bl::after { transform: rotate(-20deg); }
 
-/* top strip: power lamp, the AUTO and SOUND switches, vent grille */
+/* top strip: power lamp, the LOOP and SOUND switches, vent grille */
 .cabinet-top {
   display: flex;
   align-items: center;
@@ -486,7 +486,7 @@ a { color: inherit; }
   -webkit-tap-highlight-color: transparent;
 }
 
-/* status LED: one signal for "on" across the deck (groups, AUTO, SOUND).
+/* status LED: one signal for "on" across the deck (groups, LOOP, SOUND).
    A dark bezel ring lets the lit amber glow against dark, not cream. */
 .led {
   flex: none;
@@ -615,7 +615,7 @@ a { color: inherit; }
 }
 .switches .led { width: 8px; height: 8px; }
 
-/* AUTO: slide toggle */
+/* LOOP: slide toggle */
 .toggle-track {
   position: relative;
   width: 2.5rem;
