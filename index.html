@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jordan Boskovich</title>
 <meta name="description" content="Jordan Boskovich: engineer at Notre Dame working across hardware and software. RF sensor networks, startup engineering, robotics.">
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap">
+<!-- One request per family: Fontshare's CDN returns the wrong families for a combined request -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="images/hero-rest-1600.webp" type="image/webp">
 <link rel="stylesheet" href="css/styles.css">
+<!-- without JavaScript the deck is a plain list of links; hide the controls that need script -->
+<noscript><style>.lcd, .controls, .description { display: none; }</style></noscript>
 <script src="js/clips.js" defer></script>
 <script src="js/hero.js" defer></script>
 </head>
@@ -43,7 +49,7 @@
 
     <!-- The machine: a cream-plastic cabinet with a screen, an LCD readout,
          and a control deck. The deck is the site's project navigation. -->
-    <section class="machine" id="machine" aria-label="Project scanner">
+    <section class="machine" id="machine" tabindex="-1" aria-label="Project scanner">
       <span class="screw screw-tl" aria-hidden="true"></span>
       <span class="screw screw-tr" aria-hidden="true"></span>
       <span class="screw screw-bl" aria-hidden="true"></span>
@@ -76,10 +82,10 @@
         <noscript>
           <ul class="noscript-links">
             <li><a href="work/research.html">Wireless Institute Research</a></li>
-            <li><a href="work/odl.html">Project Management @ ODL</a></li>
-            <li><a href="work/sibc.html">Student International Business Council</a></li>
             <li><a href="work/kickstart.html">Kickstart Careers</a></li>
+            <li><a href="work/sibc.html">Student International Business Council</a></li>
             <li><a href="work/technical.html">Technical Projects</a></li>
+            <li><a href="work/odl.html">Project Management @ ODL</a></li>
             <li><a href="about.html">Personal</a></li>
           </ul>
         </noscript>
@@ -87,12 +93,14 @@
         <div class="controls">
           <div class="switch-unit">
             <button class="toggle" id="auto-switch" type="button" aria-pressed="true">
+              <span class="led" aria-hidden="true"></span>
               <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
               <span class="engrave">Auto</span>
             </button>
           </div>
           <div class="switch-unit">
             <button class="rocker" id="sound-switch" type="button" aria-pressed="false">
+              <span class="led" aria-hidden="true"></span>
               <span class="rocker-well" aria-hidden="true"><span class="rocker-face"><span class="rocker-on">I</span><span class="rocker-off">O</span></span></span>
               <span class="engrave">Sound</span>
             </button>
@@ -100,6 +108,7 @@
           <a class="go" aria-disabled="true">
             <span class="go-cap" aria-hidden="true"></span>
             <span class="go-label">View project</span>
+            <svg class="go-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
           </a>
         </div>
       </nav>

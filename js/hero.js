@@ -11,7 +11,8 @@
   const byId = new Map(GROUPS.map((g) => [g.id, g]));
 
   // Readout timing in seconds into a clip.
-  const T = { scan: 4.5, name: 5.6, clear: 7.0, holdFrom: 3.4, holdTo: 7.2 };
+  // (the item's lines then stay up until the next fetch)
+  const T = { scan: 4.5, name: 5.6, holdFrom: 3.4, holdTo: 7.2 };
   const GAP_AUTO_MS = 900;     // pause on the rest frame between autoplay clips
   const GAP_AFTER_USER_MS = 7000; // longer pause after a visitor's pick, so they can read
 
@@ -35,11 +36,19 @@
   let active = -1;         // index into videos of the visible clip, or -1 for the rest image
   let token = 0;           // bumps on every new pick, so stale callbacks are ignored
   let current = null;      // { group, item, user }
-  let autoOn = !reduceMotion.matches; // reduced motion: no autoplay unless the visitor flips AUTO on
+  // Save-Data or a 2G connection: no autoplay, so nothing downloads until
+  // the visitor presses a button (they can still flip AUTO on)
+  const conn = navigator.connection;
+  const lowData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")));
+  // reduced motion: no autoplay unless the visitor flips AUTO on
+  let autoOn = !reduceMotion.matches && !lowData;
   let gapTimer = null;
   let fakeTimers = [];
   let raf = 0;
-  let videoFailed = false;
+  let fakeRunning = false;   // a readout over the still image is in progress
+  const failed = new Set();  // clip sources that failed to load, decode, or start in time
+  let autoplayBlocked = false; // the browser refused to start a clip without a gesture
+  const START_TIMEOUT_MS = 8000; // a clip that has not started by then counts as failed
 
   // ---------- sound ----------
   // Clips always start muted (browsers block autoplay with sound). Turning
@@ -195,7 +204,11 @@
   // ---------- control deck ----------
 
   const keys = new Map();
-  GROUPS.forEach((group) => {
+  // the deck reads in the order the machine cycles, so the lit LED walks
+  // left to right instead of hopping around
+  const deckOrder = ORDER.map((id) => byId.get(id)).filter(Boolean)
+    .concat(GROUPS.filter((g) => !ORDER.includes(g.id)));
+  deckOrder.forEach((group) => {
     const li = document.createElement("li");
     const btn = document.createElement("button");
     btn.type = "button";
@@ -246,7 +259,21 @@
       // the visitor asked for it: describe it and light VIEW PROJECT now
       markScanned(group, item);
       if (status) status.textContent = group.label + ". " + item.description;
+    } else {
+      // autoplay: never show one group's link while another group is lit
+      markFetching(group);
     }
+  }
+
+  function markFetching(group) {
+    scannedItem = null;
+    description.textContent = "Fetching: " + group.label + "\u2026";
+    description.classList.add("is-pending");
+    goLabel.textContent = group.linkText || "View project";
+    goBtn.removeAttribute("href");
+    goBtn.removeAttribute("aria-label");
+    goBtn.setAttribute("aria-disabled", "true");
+    goBtn.classList.remove("is-lit");
   }
 
   // VIEW PROJECT stays dim until an item has been scanned, then points at it
@@ -255,6 +282,7 @@
     if (scannedItem === item && goBtn.hasAttribute("href")) return;
     scannedItem = item;
     description.textContent = item.description;
+    description.classList.remove("is-pending");
     const text = group.linkText || "View project";
     goLabel.textContent = text;
     goBtn.href = group.page;
@@ -265,19 +293,43 @@
 
   // ---------- LCD readout ----------
 
+  // The LCD always says something:
+  //   idle   nothing fetched yet (or autoplay off): how to start
+  //   fetch  from the first frame of a clip: which group is coming
+  //   scan   while the beam sweeps the item
+  //   name   the item's two lines, kept until the next fetch
+  //   hold   autoplay is waiting because the visitor is at the machine
   let phase = "";
   function setMonitor(next, item) {
-    if (next === phase) return;
-    phase = next;
-    lcd.classList.toggle("is-on", next !== "blank");
+    const key = next + ":" + (item ? item.name : "") + ":" + (current ? current.group.id : "");
+    if (key === phase) return;
+    phase = key;
     lcd.classList.toggle("is-scanning", next === "scan");
-    if (next === "scan") { l1.textContent = "SCANNING\u2026"; l2.textContent = ""; }
-    else if (next === "name") {
-      l1.textContent = item.monitor[0] || "";
-      l2.textContent = item.monitor[1] || "";
+    let a = "", b = "";
+    if (next === "fetch" && current) {
+      a = "FETCHING\u2026";
+      b = (current.group.engrave || current.group.label).toUpperCase();
+    } else if (next === "scan") {
+      a = "SCANNING\u2026";
+    } else if (next === "name" && item) {
+      a = item.monitor[0] || "";
+      b = item.monitor[1] || "";
       if (current && current.item === item) markScanned(current.group, item);
+    } else if (next === "hold" && item) {
+      a = "HOLDING FOR YOU";
+      b = item.monitor.filter(Boolean).join(" ");
+    } else if (next === "idle") {
+      a = "READY";
+      b = "PRESS A BUTTON BELOW";
     }
-    else { l1.textContent = ""; l2.textContent = ""; }
+    l1.textContent = a;
+    l2.textContent = b;
+  }
+
+  // after a hold or AUTO off, go back to the last item read out
+  function restoreReadout() {
+    if (current && scannedItem === current.item) setMonitor("name", current.item);
+    else setMonitor("idle");
   }
 
   function setHeld(on) {
@@ -286,9 +338,10 @@
 
   // ---------- picking an item ----------
 
-  function chooseItem(group) {
-    const withClip = group.items.filter((it) => it.src);
-    const pool = withClip.length && !videoFailed ? withClip : group.items;
+  // autoplay skips clips that failed; a visitor's press tries them again
+  function chooseItem(group, user) {
+    const withClip = group.items.filter((it) => it.src && (user || !failed.has(srcFor(it))));
+    const pool = withClip.length ? withClip : group.items;
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -314,25 +367,30 @@
     fakeTimers.forEach(clearTimeout);
     fakeTimers = [];
 
-    const item = chooseItem(group);
+    const item = chooseItem(group, user);
     current = { group, item, user };
+    pendingAdvance = false;
+    fakeRunning = false;
     showOnDeck(group, item, user);
     setHeld(false);
-    setMonitor("blank");
+    setMonitor("fetch");
 
     // (with reduced motion there is no autoplay, but a visitor's own press
     // still plays the clip they asked for)
-    if (item.src && !videoFailed) playClip(srcFor(item), token);
+    const src = item.src && srcFor(item);
+    if (src && user) failed.delete(src);
+    if (src && (user || (!autoplayBlocked && !failed.has(src)))) playClip(src, token, user);
     else fakeReadout(item, token);
   }
 
   // Groups without a clip yet: the readout runs over the rest image.
   function fakeReadout(item, t) {
     hideVideo();
+    fakeRunning = true;
     const at = (ms, fn) => fakeTimers.push(setTimeout(() => { if (t === token) fn(); }, ms));
     at(500, () => setMonitor("scan", item));
     at(1700, () => setMonitor("name", item));
-    at(4600, () => { setMonitor("blank"); setPlaying(null); clipDone(); });
+    at(4600, () => { fakeRunning = false; setPlaying(null); clipDone(); });
   }
 
   // ---------- video (two elements, so the next clip can buffer) ----------
@@ -360,7 +418,7 @@
     return v.getAttribute("src") || "";
   }
 
-  function playClip(src, t) {
+  function playClip(src, t, user) {
     // reuse an element that already holds this clip, else load into the hidden one
     let idx = videos.findIndex((v) => srcOf(v) === src && v.readyState >= 2 && v !== videos[active]);
     if (idx === -1) idx = active === 0 ? 1 : 0;
@@ -378,8 +436,17 @@
       throw err;
     });
 
-    start().then(() => {
+    // a clip that has not started in time (slow network) is abandoned, and
+    // its download stopped, so it cannot start later out of sight
+    let timer = 0;
+    const slow = new Promise((resolve, reject) => {
+      timer = setTimeout(() => reject(Object.assign(new Error("clip start timed out"), { name: "TimeoutError" })), START_TIMEOUT_MS);
+    });
+
+    Promise.race([start(), slow]).then(() => {
+      clearTimeout(timer);
       if (t !== token) { v.pause(); return; }
+      if (user) autoplayBlocked = false;
       const fading = [];
       videos.forEach((o, i) => {
         if (i !== idx) { o.classList.remove("is-active"); fading.push(sound.quietPause(o)); }
@@ -391,19 +458,30 @@
       // buffer the next clip only once the old one has faded out:
       // swapping its source mid-fade would cut the sound with a pop
       Promise.all(fading).then(() => { if (t === token) preloadNext(idx); });
-    }).catch(() => {
+    }).catch((err) => {
+      clearTimeout(timer);
+      if (err && err.name === "TimeoutError") unload(v);
       if (t !== token) return;
-      // autoplay blocked or the file failed: fall back to the rest image
-      videoFailed = true;
+      // autoplay refused (no gesture yet, Low Power Mode): later autoplay
+      // picks use the still image until a press starts a clip. Anything
+      // else (missing file, decode error, timeout) only rules out this clip.
+      if (err && err.name === "NotAllowedError" && !user) autoplayBlocked = true;
+      else failed.add(src);
       fakeReadout(current.item, t);
     });
+  }
+
+  function unload(v) {
+    v.pause();
+    v.removeAttribute("src");
+    try { v.load(); } catch (e) { /* ignore */ }
   }
 
   function preloadNext(playingIdx) {
     if (!autoOn) return; // no autoplay, so nothing to buffer
     const nextId = nextAutoplayId();
     const g = nextId && byId.get(nextId);
-    const it = g && g.items.find((x) => x.src);
+    const it = g && g.items.find((x) => x.src && !failed.has(srcFor(x)));
     const spare = videos[playingIdx === 0 ? 1 : 0];
     if (it && srcOf(spare) !== srcFor(it)) {
       spare.preload = "auto";
@@ -417,9 +495,9 @@
     const tick = () => {
       if (t !== token || !v) return;
       const s = v.currentTime;
-      if (s >= T.scan && s < T.name) setMonitor("scan", current.item);
-      else if (s >= T.name && s < T.clear) setMonitor("name", current.item);
-      else setMonitor("blank");
+      if (s < T.scan) setMonitor("fetch");
+      else if (s < T.name) setMonitor("scan", current.item);
+      else setMonitor("name", current.item);
       setHeld(s >= T.holdFrom && s < T.holdTo);
       // fade out just before the end so the cut to the next clip has no pop
       if (v.duration && v.duration - s < 0.25 && !v.dataset.fadedOut) {
@@ -440,8 +518,19 @@
     v.addEventListener("ended", () => {
       if (i !== active) return;
       stopTicker();
-      setMonitor("blank");
       setHeld(false);
+      setPlaying(null);
+      clipDone();
+    });
+    // a file that fails mid-play (or while buffering as the next clip)
+    v.addEventListener("error", () => {
+      const src = srcOf(v);
+      if (!src) return;
+      failed.add(src);
+      if (i !== active) return;
+      hideVideo();
+      setHeld(false);
+      restoreReadout();
       setPlaying(null);
       clipDone();
     });
@@ -458,39 +547,83 @@
     return null;
   }
 
-  function clipDone() {
+  function clipDone(wait) {
     if (!autoOn || document.hidden) return;
-    const wait = current && current.user ? GAP_AFTER_USER_MS : GAP_AUTO_MS;
+    if (wait === undefined) wait = current && current.user ? GAP_AFTER_USER_MS : GAP_AUTO_MS;
     const t = token;
     clearTimeout(gapTimer);
     gapTimer = setTimeout(() => {
       if (t !== token) return;
+      if (holding()) {
+        // the visitor is at the machine: keep VIEW PROJECT where it is
+        pendingAdvance = true;
+        if (current) setMonitor("hold", current.item);
+        return;
+      }
       const id = nextAutoplayId();
       if (id) pick(id, false);
     }, wait);
   }
 
+  // Hold: while a mouse pointer is over the machine, or keyboard focus is
+  // inside it, autoplay finishes the current clip but does not start the
+  // next one, so nothing changes under the visitor's hand.
+  let holdPointer = false;
+  let holdFocus = false;
+  let pendingAdvance = false;
+  function holding() { return holdPointer || holdFocus; }
+  function releaseHold() {
+    if (holding() || !pendingAdvance) return;
+    pendingAdvance = false;
+    restoreReadout();
+    clipDone(GAP_AUTO_MS);
+  }
+  machine.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") holdPointer = true; });
+  machine.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    holdPointer = false;
+    releaseHold();
+  });
+  machine.addEventListener("focusin", (e) => {
+    // only keyboard focus holds; a mouse click leaves focus on the button
+    let kb = false;
+    try { kb = e.target.matches(":focus-visible"); } catch (err) { kb = true; }
+    holdFocus = kb;
+    if (!kb) releaseHold();
+  });
+  machine.addEventListener("focusout", (e) => {
+    if (machine.contains(e.relatedTarget)) return;
+    holdFocus = false;
+    releaseHold();
+  });
+
   function renderAuto() {
     if (autoBtn) autoBtn.setAttribute("aria-pressed", String(autoOn));
   }
 
+  // AUTO off stops the cycle, not the clip: the current one plays out
   function setAuto(on) {
     autoOn = on;
     renderAuto();
     if (!on) {
       clearTimeout(gapTimer);
-      fakeTimers.forEach(clearTimeout);
-      pauseActive();
-      stopTicker();
+      if (pendingAdvance) { pendingAdvance = false; restoreReadout(); }
     } else {
       resume();
     }
   }
 
+  function clipInProgress() {
+    const v = videos[active];
+    return fakeRunning || (!!v && !v.ended && v.currentTime > 0);
+  }
+
   function resume() {
     const v = videos[active];
     if (v && v.paused && !v.ended && v.currentTime > 0) {
-      playActive().catch(() => {});
+      playActive().catch(() => {});   // paused by a hidden tab
+    } else if (clipInProgress()) {
+      // still playing: its "ended" handler starts the next one
     } else if (!current) {
       start();
     } else {
@@ -498,26 +631,31 @@
     }
   }
 
-  // first autoplay pick, a moment after load
+  // first autoplay pick: straight away, so the LCD names a project at once
   function start() {
     const first = ORDER.find(hasClip);
     const firstItem = first && byId.get(first).items.find((x) => x.src);
     if (firstItem && !srcOf(videos[0])) { videos[0].preload = "auto"; videos[0].setAttribute("src", srcFor(firstItem)); }
     clearTimeout(gapTimer);
-    if (first) gapTimer = setTimeout(() => pick(first, false), 1200);
+    if (first) gapTimer = setTimeout(() => pick(first, false), 0);
   }
 
   if (autoBtn) autoBtn.addEventListener("click", () => setAuto(!autoOn));
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      clearTimeout(gapTimer);
-      pauseActive();
-      stopTicker();
-    } else if (autoOn) {
-      resume();
-    }
-  });
+  function onHidden() {
+    clearTimeout(gapTimer);
+    pauseActive();
+    stopTicker();
+  }
+  function onVisible() {
+    const v = videos[active];
+    // finish a clip the hidden tab paused, whatever AUTO says
+    if (v && v.paused && !v.ended && v.currentTime > 0) playActive().catch(() => {});
+    else if (autoOn) resume();
+  }
+  document.addEventListener("visibilitychange", () => (document.hidden ? onHidden() : onVisible()));
+  // back button from a project page restores this page from the cache
+  window.addEventListener("pageshow", (e) => { if (e.persisted && !document.hidden) onVisible(); });
 
   // Reduced motion: stop, and leave AUTO off. A press on a group button
   // still plays the clip the visitor asked for, and flipping AUTO on is an
@@ -532,7 +670,7 @@
       hideVideo();
       setHeld(false);
       setPlaying(null);
-      setMonitor("blank");
+      setMonitor("idle");
     } else if (autoOn) {
       if (current) clipDone();
       else start();
@@ -540,6 +678,7 @@
   }
 
   renderAuto();
+  setMonitor("idle");
   reduceMotion.addEventListener("change", applyMotionPreference);
   applyMotionPreference();
 })();

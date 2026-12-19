@@ -2,7 +2,8 @@
    Jordan Boskovich: portfolio
    Warm cream page; the hero is a physical machine: a cream-plastic
    cabinet with a screen, an amber LCD, and an arcade control deck.
-   Type: General Sans (headlines, body), IBM Plex Mono (labels).
+   Type: Gambetta (serif display: headlines), Satoshi (sans: body and UI),
+   IBM Plex Mono only on the machine (LCD readout, engraved labels).
    ========================================================== */
 
 :root {
@@ -21,27 +22,64 @@
   --plastic-edge: #c9b28a;
   --engrave: #6a5331;
 
-  --sans: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Gambetta", "Gambetta Fallback", Georgia, serif;
+  --sans: "Satoshi", "Satoshi Fallback", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --radius: 18px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Metric-matched fallbacks: Georgia and Arial scaled to Gambetta's and
+   Satoshi's widths and line metrics (measured in Chrome), so the headline
+   and body keep their line breaks when the web fonts swap in. */
+@font-face {
+  font-family: "Gambetta Fallback";
+  src: local("Georgia");
+  size-adjust: 98.7%;
+  ascent-override: 94.2%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Satoshi Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 97.4%;
+  ascent-override: 103.7%;
+  descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* only the loaded weights render; no faux bold or italic */
+  font-synthesis: none;
+}
 
 body {
   margin: 0;
   font-family: var(--sans);
   font-weight: 400;
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
   background:
     radial-gradient(ellipse 70% 60% at 75% 45%, rgba(255, 226, 170, 0.45), transparent 70%),
     var(--page);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
+/* display headings: Gambetta, never below ~22px */
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+h2 { font-weight: 600; }
+
 img { display: block; max-width: 100%; }
+
+::selection { background: #ffd98a; color: var(--ink); }
 h1, h2, p { margin: 0; }
 a { color: inherit; }
 
@@ -85,7 +123,7 @@ a { color: inherit; }
 }
 
 .brand {
-  font-weight: 500;
+  font-weight: 700;
   font-size: 1.05rem;
   text-decoration: none;
 }
@@ -121,18 +159,19 @@ a { color: inherit; }
 
 /* ---------- Intro: tagline, proof line, buttons ---------- */
 
-.intro { max-width: 36rem; }
+.intro { max-width: 40rem; }
 
 .intro h1 {
-  font-size: clamp(1.7rem, 0.9rem + 1.8vw, 2.9rem);
-  line-height: 1.16;
+  font-size: clamp(1.85rem, 0.95rem + 2vw, 3.1rem);
+  line-height: 1.1;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .proof {
   margin-top: 1.1rem;
+  line-height: 1.6;
   font-size: clamp(1rem, 0.92rem + 0.3vw, 1.18rem);
   color: var(--ink-soft);
   text-wrap: pretty;
@@ -151,7 +190,7 @@ a { color: inherit; }
   min-height: 2.8rem;
   padding: 0 1.35rem;
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: 700;
   text-decoration: none;
   transition: transform 160ms var(--ease), background-color 160ms;
 }
@@ -161,6 +200,7 @@ a { color: inherit; }
 .btn-primary:hover { background: #45321f; }
 
 .btn-ghost {
+  color: var(--ink);
   background: rgba(255, 252, 245, 0.9);
   border: 1.5px solid var(--ink);
 }
@@ -174,6 +214,7 @@ a { color: inherit; }
   --pad: clamp(0.9rem, 1.8vw, 1.6rem);
 
   position: relative;
+  container-type: inline-size;
   justify-self: end;
   width: 100%;
   /* ~900px at most, and narrow enough on short laptop screens that the
@@ -360,12 +401,19 @@ a { color: inherit; }
 .lcd-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
+}
+/* an over-long line ends in an ellipsis instead of being cut mid-letter */
+.lcd-l1,
+.lcd-l2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .lcd-l1:empty::before,
 .lcd-l2:empty::before { content: "\00a0"; }
 
-.lcd.is-on { background-color: #2e1b07; }
 .lcd.is-scanning .lcd-l1::after {
   content: "_";
   margin-left: 0.15em;
@@ -412,18 +460,28 @@ a { color: inherit; }
   -webkit-tap-highlight-color: transparent;
 }
 
-/* status LED above each button */
+/* status LED: one signal for "on" across the deck (groups, AUTO, SOUND).
+   A dark bezel ring lets the lit amber glow against dark, not cream. */
 .led {
-  width: 8px;
-  height: 8px;
+  flex: none;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #a08466, #6e553d);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: radial-gradient(circle at 40% 35%, #8c6f52, #5a4430);
+  box-shadow:
+    0 0 0 2px #3a2b1d,
+    0 1px 0 2px rgba(255, 255, 255, 0.65),
+    inset 0 1px 1px rgba(0, 0, 0, 0.4);
   transition: background 200ms, box-shadow 200ms;
 }
-.key[aria-pressed="true"] .led {
-  background: radial-gradient(circle at 40% 35%, #fff6cf, #ffc23d 55%, #f39a1c);
-  box-shadow: 0 0 6px 1px rgba(255, 178, 50, 0.9), 0 0 14px rgba(255, 178, 50, 0.5);
+.key[aria-pressed="true"] .led,
+.toggle[aria-pressed="true"] .led,
+.rocker[aria-pressed="true"] .led {
+  background: radial-gradient(circle at 40% 35%, #fffbe6, #ffc23d 50%, #f08c12);
+  box-shadow:
+    0 0 0 2px #3a2b1d,
+    0 1px 0 2px rgba(255, 255, 255, 0.65),
+    0 0 8px 2px rgba(255, 170, 40, 0.85);
 }
 
 /* the round housing the cap sits in */
@@ -474,14 +532,18 @@ a { color: inherit; }
   transition-duration: 40ms;
 }
 
-.key .engrave { min-height: 2.5em; }
+.key .engrave {
+  min-height: 2.5em;
+  max-width: 100%;
+  overflow-wrap: anywhere; /* a long word wraps inside its own cell */
+}
 
 .engrave {
   font-family: var(--mono);
-  font-size: clamp(0.6rem, 0.52rem + 0.22vw, 0.7rem);
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
   color: var(--engrave);
@@ -491,6 +553,7 @@ a { color: inherit; }
 }
 
 .key:focus-visible { outline-offset: 0; }
+
 
 /* muted versions of the group colours */
 .key[data-group="research"]  { --cap: #93b6c6; --edge: #5f8496; }
@@ -558,7 +621,7 @@ a { color: inherit; }
 /* SOUND: rocker switch, I (on) at the top, O (off) at the bottom */
 .rocker-well {
   display: block;
-  width: 2.1rem;
+  width: 2.4rem;
   height: 2.7rem;
   padding: 3px;
   border-radius: 7px;
@@ -575,10 +638,10 @@ a { color: inherit; }
   padding: 0.12rem 0;
   border-radius: 4px;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
-  color: #6e5a43;
+  color: #3a2b1d;
   /* off: bottom half pressed in, so the top catches the light */
   background: linear-gradient(to bottom, #f3e8d2 0%, #e4d4b5 48%, #b8a37f 52%, #cdb994 100%);
   transform: rotateX(-14deg);
@@ -588,10 +651,7 @@ a { color: inherit; }
   background: linear-gradient(to bottom, #b8a37f 0%, #cdb994 48%, #f3e8d2 52%, #e4d4b5 100%);
   transform: rotateX(14deg);
 }
-.rocker.is-on .rocker-on {
-  color: #b86d00;
-  text-shadow: 0 0 4px rgba(255, 170, 50, 0.8);
-}
+
 
 /* VIEW PROJECT: one big push button, dim until an item is scanned */
 .go {
@@ -606,13 +666,12 @@ a { color: inherit; }
   margin-left: auto;
   padding: 0 1.4rem;
   border-radius: 16px;
-  font-family: var(--mono);
-  font-size: clamp(0.8rem, 0.72rem + 0.25vw, 0.92rem);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  color: #8a7658;
+  color: #5f4b35;
   background: linear-gradient(to bottom, #e7dcc6, #d6c8ab);
   box-shadow:
     0 5px 0 #b29d77,
@@ -644,7 +703,12 @@ a { color: inherit; }
   background: radial-gradient(circle at 40% 35%, #fff8e0, #ff8a1f 70%);
   box-shadow: 0 0 6px rgba(255, 120, 20, 0.8);
 }
-.go.is-lit::after { content: "\2192"; font-family: var(--sans); font-size: 1.1em; }
+.go-arrow {
+  display: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+.go.is-lit .go-arrow { display: block; }
 .go.is-lit:hover { filter: brightness(1.04); }
 .go.is-lit:active {
   transform: translateY(1px);
@@ -655,14 +719,18 @@ a { color: inherit; }
 /* ---------- Description under the deck ---------- */
 
 .description {
-  min-height: 2.9em;
+  min-height: 3.2em; /* two lines, so a short description doesn't jolt the cabinet */
+  max-width: 34em; /* ~70 characters of Satoshi */
   margin-top: calc(var(--pad) * 0.6);
   padding: 0 0.5rem;
-  font-size: clamp(0.95rem, 0.9rem + 0.15vw, 1.05rem);
-  line-height: 1.45;
+  font-size: clamp(1rem, 0.96rem + 0.1vw, 1.05rem);
+  line-height: 1.6;
   color: var(--ink-soft);
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
+/* autoplay is fetching the next item: a quieter line until it is scanned */
+.description.is-pending { color: #6e5a43; }
 
 /* ---------- Tablets and narrow laptops: stack ---------- */
 
@@ -689,7 +757,7 @@ a { color: inherit; }
     gap: 1.6rem;
   }
   .intro { padding: 0 0.5rem; }
-  .intro h1 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2rem); }
+  .intro h1 { font-size: clamp(1.65rem, 1.15rem + 2.6vw, 2.2rem); }
   .proof { font-size: 1rem; margin-top: 0.8rem; }
   .actions { margin-top: 1.1rem; }
 
@@ -704,7 +772,7 @@ a { color: inherit; }
   /* cap on the left, LED and engraving beside it */
   .key {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 0.75rem;
@@ -717,8 +785,29 @@ a { color: inherit; }
   .key .engrave { grid-row: 2; grid-column: 2; align-self: start; min-height: 0; text-align: left; }
 
   .controls { gap: 0.6rem; padding: 0.6rem; }
-  .go { padding: 0 0.9rem; min-height: 3.1rem; letter-spacing: 0.06em; }
+  .go { padding: 0 0.9rem; min-height: 3.1rem; }
   .description { min-height: 4.4em; }
+}
+
+/* ---------- Narrow cabinets (container queries on .machine; after the
+   media queries so they win at equal specificity) ---------- */
+
+/* a narrow cabinet (the two-column layout on small laptops): keep the
+   12px labels and whole words by tightening tracking and padding */
+@media (min-width: 601px) {
+  /* six buttons in a row */
+  @container (max-width: 600px) {
+    .buttons { gap: 0.15rem; }
+    .key { padding-left: 0; padding-right: 0; }
+    .key .engrave { letter-spacing: 0; }
+  }
+}
+
+/* the smallest phones (320px): smaller caps leave the labels room */
+@container (max-width: 320px) {
+  .key { --size: 2.7rem; column-gap: 0.45rem; padding-left: 0.2rem; padding-right: 0.2rem; }
+  .key .housing { margin: 3px 2px; }
+  .key .engrave { letter-spacing: 0; }
 }
 
 /* ---------- Reduced motion: no autoplay (see hero.js), no press animation ---------- */
@@ -746,16 +835,18 @@ a { color: inherit; }
   background: linear-gradient(160deg, #fff8ec, #f3e6d0);
 }
 .page-card {
-  max-width: 32rem;
+  max-width: 36rem;
   padding: 2rem 2.25rem;
   background: #fffdf8;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: 0 10px 40px rgba(92, 56, 20, 0.1);
 }
-.page-card h1 { font-size: 2rem; font-weight: 500; line-height: 1.2; }
+.page-card h1 { font-size: 2.2rem; text-wrap: balance; }
 .page-card p { margin-top: 0.6rem; color: var(--ink-soft); }
-.page-card .back { display: inline-block; margin-top: 1.4rem; font-weight: 500; }
+.page-card .page-summary { margin-top: 0.9rem; font-size: 1.08rem; color: var(--ink); text-wrap: pretty; }
+.page-card .page-note { margin-top: 1rem; text-wrap: pretty; }
+.page-card .back { display: inline-block; margin-top: 1.4rem; font-weight: 700; }
 
 .noscript-links {
   display: flex;
@@ -764,5 +855,17 @@ a { color: inherit; }
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.page-card .page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 600px) {
+  .page { padding: 1rem; }
+  .page-card { padding: 1.6rem 1.35rem; }
 }

@@ -21,3 +21,6 @@ node_modules/
 # Video working files: 480p sources and upscale frame dumps stay local
 video/source/
 video/**/frames*/
+
+# Impeccable critique snapshots and live-server state (quote private planning notes)
+.impeccable/
