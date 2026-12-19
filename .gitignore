@@ -1,6 +1,7 @@
 # Private planning docs: kept local, never published (this repo is public)
 DESIGN.md
 CLAUDE.md
+PRODUCT.md
 .claude/
 
 # OS and editor
@@ -12,3 +13,7 @@ CLAUDE.md
 node_modules/
 .env
 .env.*
+
+# Agent tooling installed locally (Impeccable etc.)
+.agents/
+.cursor/
