@@ -88,12 +88,13 @@
 
     function audible() { return on && unlocked; }
 
-    function buildGraph() {
+    // (existing: an AudioContext already known to be running)
+    function buildGraph(existing) {
       if (ctx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       try {
-        ctx = new AC();
+        ctx = existing || new AC();
         videos.forEach((v) => {
           const g = ctx.createGain();
           g.gain.value = 0;
@@ -154,14 +155,22 @@
       });
     }
 
+    // sound comes on now, mid-clip if one is playing
+    function unmuteActive() {
+      const v = videos[active];
+      if (v && !v.paused) { v.muted = false; fade(v, 1); }
+    }
+
     function armFirstGesture() {
-      const go = () => {
+      const go = (e) => {
+        // a press on SOUND itself is handled by toggle(), which keeps it on;
+        // unlocking here first would make that press switch it off
+        if (soundBtn && e && soundBtn.contains(e.target)) return;
         window.removeEventListener("pointerdown", go, true);
         window.removeEventListener("keydown", go, true);
         if (!on || unlocked) return;
         unlock();
-        const v = videos[active];
-        if (v && !v.paused) { v.muted = false; fade(v, 1); }
+        unmuteActive();
       };
       window.addEventListener("pointerdown", go, true);
       window.addEventListener("keydown", go, true);
@@ -201,7 +210,12 @@
       v.dataset.fadedOut = "";
     }
 
-    function fadeIn(v, dur) { if (audible() && !v.muted) fade(v, 1, dur); }
+    // (unmutes too: sound may have been allowed while the clip was starting)
+    function fadeIn(v, dur) {
+      if (!audible()) return;
+      v.muted = false;
+      fade(v, 1, dur);
+    }
 
     // fade out, then pause (for switches, LOOP off, hidden tab)
     function quietPause(v) {
@@ -215,9 +229,34 @@
       armFirstGesture();
     }
 
-    if (on) armFirstGesture();
+    // Sound remembered "on" from an earlier page in this tab. Chrome and Edge
+    // carry the visitor's click on the previous page over to this one, so
+    // audio may already be allowed: a fresh AudioContext that runs says so.
+    // Safari and Firefox keep it suspended until a click or key press here.
+    function tryResume() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      let probe;
+      try { probe = new AC(); } catch (e) { return; }
+      const waited = new Promise((done) => setTimeout(done, 300));
+      Promise.race([probe.resume().catch(() => {}), waited]).then(() => {
+        if (probe.state !== "running" || unlocked || !on) { probe.close().catch(() => {}); return; }
+        buildGraph(probe);
+        if (ctx !== probe) { probe.close().catch(() => {}); return; }
+        unlocked = true;
+        unmuteActive();
+      });
+    }
+
+    if (on) { armFirstGesture(); tryResume(); }
+
+    // Back to a page restored from the browser's cache: the visitor already
+    // started audio here, so wake the context if the browser suspended it
+    function wake() {
+      if (ctx && audible() && ctx.state === "suspended") ctx.resume().catch(() => {});
+    }
     render();
-    return { toggle, prepare, fadeIn, fade, quietPause, relock, audible };
+    return { toggle, prepare, fadeIn, fade, quietPause, relock, audible, wake };
   })();
 
   if (soundBtn) soundBtn.addEventListener("click", sound.toggle);
@@ -734,7 +773,11 @@
     }, { threshold: [0, 0.25, 0.5] }).observe(machine);
   }
   // back button from a project page restores this page from the cache
-  window.addEventListener("pageshow", (e) => { if (e.persisted && !offstage()) onVisible(); });
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    sound.wake();
+    if (!offstage()) onVisible();
+  });
 
   // Reduced motion: stop, and leave LOOP off. A press on a group button
   // still plays the clip the visitor asked for, and flipping LOOP on is an
