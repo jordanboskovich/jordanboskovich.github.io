@@ -15,10 +15,10 @@
   const T = { scan: 4.5, name: 5.6, holdFrom: 3.4, holdTo: 7.2 };
   const GAP_AUTO_MS = 900;     // pause on the rest frame between autoplay clips
   const GAP_AFTER_USER_MS = 7000; // longer pause after a visitor's pick, so they can read
-  const TOUCH_HOLD_MS = 20000;    // a touch on the machine holds autoplay this long
   const STATE_KEY = "hero-state"; // AUTO and the last project, for this tab
 
   const machine = document.querySelector(".machine");
+  const screen = document.querySelector(".screen");
   const videos = Array.from(document.querySelectorAll(".clip"));
   const lcd = document.querySelector(".lcd");
   const l1 = document.querySelector(".lcd-l1");
@@ -97,6 +97,9 @@
           g.gain.value = 0;
           ctx.createMediaElementSource(v).connect(g).connect(ctx.destination);
           gains.set(v, g);
+          // the gain node is now the only level control: an element left at
+          // volume 0 would feed silence into it
+          try { v.volume = 1; } catch (e) { /* read-only on iOS */ }
         });
       } catch (e) { ctx = null; gains.clear(); }
     }
@@ -124,10 +127,13 @@
       });
     }
 
+    // (before the graph exists the clip is muted anyway; video.volume is
+    // only the fallback where Web Audio is missing altogether)
+    const hasWebAudio = !!(window.AudioContext || window.webkitAudioContext);
     function silence(v) {
       const g = gains.get(v);
       if (g && ctx) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.value = 0; }
-      else { try { v.volume = 0; } catch (e) { /* iOS */ } }
+      else if (!hasWebAudio) { try { v.volume = 0; } catch (e) { /* iOS */ } }
     }
 
     // call inside a click or key handler
@@ -366,6 +372,7 @@
     current = { group, item, user };
     saveState({ group: group.id, item: item.name });
     pendingAdvance = false;
+    autoPaused = false;
     fakeRunning = false;
     showOnDeck(group, item, user);
     setHeld(false);
@@ -449,9 +456,9 @@
       });
       v.classList.add("is-active");
       active = idx;
-      // the machine left the screen (or the tab was hidden) while the clip
-      // was starting: hold it on this frame until it is back in view
-      if (offstage()) { pauseActive(); return; }
+      // the machine left the screen (or the tab was hidden, or the pointer
+      // is on the screen) while the clip was starting: hold it on this frame
+      if (!shouldPlay()) { pauseActive(); return; }
       sound.fadeIn(v);
       startTicker(t);
       // buffer the next clip only once the old one has faded out:
@@ -563,34 +570,55 @@
     }, wait);
   }
 
-  // Hold: while a mouse pointer is over the machine, or keyboard focus is
-  // inside it, autoplay finishes the current clip but does not start the
-  // next one, so nothing changes under the visitor's hand.
-  let holdPointer = false;
+  // A clip in progress plays only while nothing asks it to wait:
+  //   offstage    the tab is hidden or the machine is scrolled away
+  //   hoverPause  a mouse pointer is on the screen (not the rest of the machine)
+  //   autoPaused  AUTO was switched off mid-clip (a group press clears it)
+  let hoverPause = false;
+  let autoPaused = false;
+  function shouldPlay() { return !offstage() && !hoverPause && !autoPaused; }
+
+  function inProgress() {
+    const v = videos[active];
+    return !!v && !v.ended && v.currentTime > 0;
+  }
+
+  // pause or resume the current clip to match shouldPlay()
+  function syncPlayback() {
+    if (!inProgress()) return;
+    const v = videos[active];
+    if (shouldPlay()) {
+      if (v.paused || v.dataset.fadedOut === "pause") playActive().catch(() => {});
+    } else if (!v.paused) {
+      pauseActive();
+    }
+  }
+
+  // Hold: between clips, autoplay waits while the pointer is on the screen
+  // or keyboard focus is inside the machine, so nothing changes under the
+  // visitor's hand.
   let holdFocus = false;
-  let holdTouch = false;  // a finger or pen touched the machine in the last 20 s
-  let touchTimer = 0;
   let pendingAdvance = false;
-  function holding() { return holdPointer || holdFocus || holdTouch; }
+  function holding() { return hoverPause || holdFocus; }
   function releaseHold() {
     if (holding() || !pendingAdvance) return;
     pendingAdvance = false;
     restoreReadout();
     clipDone(GAP_AUTO_MS);
   }
-  machine.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") holdPointer = true; });
-  // touch has no hover: each touch on the machine holds autoplay for a while
-  machine.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse") return;
-    holdTouch = true;
-    clearTimeout(touchTimer);
-    touchTimer = setTimeout(() => { holdTouch = false; releaseHold(); }, TOUCH_HOLD_MS);
-  });
-  machine.addEventListener("pointerleave", (e) => {
-    if (e.pointerType !== "mouse") return;
-    holdPointer = false;
-    releaseHold();
-  });
+  if (screen) {
+    screen.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hoverPause = true;
+      syncPlayback();
+    });
+    screen.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hoverPause = false;
+      syncPlayback();
+      releaseHold();
+    });
+  }
   machine.addEventListener("focusin", (e) => {
     // only keyboard focus holds; a mouse click leaves focus on the button
     let kb = false;
@@ -608,14 +636,17 @@
     if (autoBtn) autoBtn.setAttribute("aria-pressed", String(autoOn));
   }
 
-  // AUTO off stops the cycle, not the clip: the current one plays out
+  // AUTO off stops the cycle and pauses the clip where it is;
+  // AUTO on resumes it from that frame
   function setAuto(on) {
     autoOn = on;
     renderAuto();
     if (!on) {
       clearTimeout(gapTimer);
       if (pendingAdvance) { pendingAdvance = false; restoreReadout(); }
+      if (inProgress()) { autoPaused = true; syncPlayback(); }
     } else {
+      autoPaused = false;
       resume();
     }
   }
@@ -626,9 +657,8 @@
   }
 
   function resume() {
-    const v = videos[active];
-    if (v && v.paused && !v.ended && v.currentTime > 0) {
-      playActive().catch(() => {});   // paused by a hidden tab
+    if (inProgress()) {
+      syncPlayback();   // paused by AUTO, a hidden tab or the pointer
     } else if (clipInProgress()) {
       // still playing: its "ended" handler starts the next one
     } else if (!current) {
@@ -668,9 +698,8 @@
     stopTicker();
   }
   function onVisible() {
-    const v = videos[active];
-    // finish a clip the hidden tab paused, whatever AUTO says
-    if (v && v.paused && !v.ended && v.currentTime > 0) playActive().catch(() => {});
+    // finish a clip the hidden tab paused, unless AUTO or the pointer holds it
+    if (inProgress()) syncPlayback();
     else if (autoOn) resume();
   }
   document.addEventListener("visibilitychange", () => (document.hidden ? onHidden() : inView && onVisible()));
