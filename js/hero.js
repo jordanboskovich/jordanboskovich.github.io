@@ -1,7 +1,7 @@
-// Home hero: the claw machine.
-// Plays one clip per item (every clip starts and ends on the same rest
-// frame), keeps the CRT readout in time with the clip, and drives the
-// control panel. Data lives in js/clips.js.
+// Home hero: the machine.
+// Plays one clip per item on the machine's screen (every clip starts and
+// ends on the same rest frame), keeps the LCD readout in time with the
+// clip, and drives the control deck. Data lives in js/clips.js.
 
 (function () {
   "use strict";
@@ -15,32 +15,184 @@
   const GAP_AUTO_MS = 900;     // pause on the rest frame between autoplay clips
   const GAP_AFTER_USER_MS = 7000; // longer pause after a visitor's pick, so they can read
 
-  const view = document.querySelector(".view");
+  const machine = document.querySelector(".machine");
   const videos = Array.from(document.querySelectorAll(".clip"));
-  const monitor = document.querySelector(".monitor");
-  const l1 = document.querySelector(".monitor-l1");
-  const l2 = document.querySelector(".monitor-l2");
+  const lcd = document.querySelector(".lcd");
+  const l1 = document.querySelector(".lcd-l1");
+  const l2 = document.querySelector(".lcd-l2");
   const held = document.querySelector(".held-item");
   const list = document.querySelector(".buttons");
-  const readoutText = document.querySelector(".readout-text");
-  const viewLink = document.querySelector(".view-link");
+  const description = document.querySelector(".description");
+  const goBtn = document.querySelector(".go");
+  const goLabel = goBtn && goBtn.querySelector(".go-label");
   const status = document.getElementById("hero-status");
-  const autoBtn = document.querySelector(".auto-toggle");
-  const autoText = autoBtn && autoBtn.querySelector(".auto-text");
-  if (!view || !list || !monitor) return;
+  const autoBtn = document.getElementById("auto-switch");
+  const soundBtn = document.getElementById("sound-switch");
+  if (!machine || !list || !lcd) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let active = -1;         // index into videos of the visible clip, or -1 for the rest image
   let token = 0;           // bumps on every new pick, so stale callbacks are ignored
   let current = null;      // { group, item, user }
-  let autoOn = true;
+  let autoOn = !reduceMotion.matches; // reduced motion: no autoplay unless the visitor flips AUTO on
   let gapTimer = null;
   let fakeTimers = [];
   let raf = 0;
   let videoFailed = false;
 
-  // ---------- panel ----------
+  // ---------- sound ----------
+  // Clips always start muted (browsers block autoplay with sound). Turning
+  // sound on routes both video elements through Web Audio gain nodes, so
+  // every change fades over ~200 ms (iOS ignores video.volume, so gain
+  // nodes are the only fade that works everywhere). The choice persists for
+  // the session. Audio can only start after a click or key press on this
+  // page, so a remembered "on" waits for the visitor's first interaction.
+
+  const sound = (function () {
+    const KEY = "hero-sound";
+    const FADE = 0.2;
+    let on = false;
+    let unlocked = false;   // audio started by a user gesture on this page
+    let ctx = null;
+    const gains = new Map();
+
+    try { on = sessionStorage.getItem(KEY) === "on"; } catch (e) { /* storage blocked */ }
+
+    function save() {
+      try { sessionStorage.setItem(KEY, on ? "on" : "off"); } catch (e) { /* storage blocked */ }
+    }
+
+    function audible() { return on && unlocked; }
+
+    function buildGraph() {
+      if (ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        ctx = new AC();
+        videos.forEach((v) => {
+          const g = ctx.createGain();
+          g.gain.value = 0;
+          ctx.createMediaElementSource(v).connect(g).connect(ctx.destination);
+          gains.set(v, g);
+        });
+      } catch (e) { ctx = null; gains.clear(); }
+    }
+
+    // ramp one element's level; resolves when the fade is done
+    function fade(v, to) {
+      return new Promise((done) => {
+        const g = gains.get(v);
+        if (g && ctx) {
+          const now = ctx.currentTime;
+          g.gain.cancelScheduledValues(now);
+          g.gain.setValueAtTime(g.gain.value, now);
+          g.gain.linearRampToValueAtTime(to, now + FADE);
+        } else {
+          // no Web Audio: step video.volume instead
+          const from = v.volume, t0 = performance.now();
+          const step = (t) => {
+            const k = Math.min(1, (t - t0) / (FADE * 1000));
+            try { v.volume = from + (to - from) * k; } catch (e) { /* read-only on iOS */ }
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        setTimeout(done, FADE * 1000 + 20);
+      });
+    }
+
+    function silence(v) {
+      const g = gains.get(v);
+      if (g && ctx) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.value = 0; }
+      else { try { v.volume = 0; } catch (e) { /* iOS */ } }
+    }
+
+    // call inside a click or key handler
+    function unlock() {
+      if (unlocked) return;
+      buildGraph();
+      if (ctx && ctx.state === "suspended") ctx.resume();
+      unlocked = true;
+      // let Safari treat both elements as started by the visitor
+      if (gains.size) videos.forEach((v) => {
+        if (v.paused && srcOf(v) && !v.classList.contains("is-active")) {
+          v.muted = false;
+          v.play().then(() => { if (!v.classList.contains("is-active")) { v.pause(); v.currentTime = 0; } }).catch(() => {});
+        }
+      });
+    }
+
+    function armFirstGesture() {
+      const go = () => {
+        window.removeEventListener("pointerdown", go, true);
+        window.removeEventListener("keydown", go, true);
+        if (!on || unlocked) return;
+        unlock();
+        const v = videos[active];
+        if (v && !v.paused) { v.muted = false; fade(v, 1); }
+      };
+      window.addEventListener("pointerdown", go, true);
+      window.addEventListener("keydown", go, true);
+    }
+
+    function render() {
+      if (!soundBtn) return;
+      soundBtn.classList.toggle("is-on", on);
+      soundBtn.setAttribute("aria-pressed", String(on));
+    }
+
+    function toggle() {
+      if (on && !unlocked) {
+        // "on" was remembered from another page but never started here:
+        // this click is the gesture that starts it
+        unlock();
+      } else {
+        on = !on;
+        save();
+        if (on) unlock();
+      }
+      render();
+      const v = videos[active];
+      if (!v) return;
+      if (audible()) {
+        v.muted = false;
+        if (!v.paused) fade(v, 1);
+      } else {
+        fade(v, 0).then(() => { if (!audible()) v.muted = true; });
+      }
+    }
+
+    // before a clip starts: silent, unmuted only if sound is on
+    function prepare(v) {
+      silence(v);
+      v.muted = !audible();
+      v.dataset.fadedOut = "";
+    }
+
+    function fadeIn(v) { if (audible() && !v.muted) fade(v, 1); }
+
+    // fade out, then pause (for switches, Auto off, hidden tab)
+    function quietPause(v) {
+      if (!audible() || v.muted || v.paused) { v.pause(); return Promise.resolve(); }
+      return fade(v, 0).then(() => { if (!v.classList.contains("is-active") || v.dataset.fadedOut === "pause") v.pause(); });
+    }
+
+    // the browser refused to play with sound: go muted until the next gesture
+    function relock() {
+      unlocked = false;
+      armFirstGesture();
+    }
+
+    if (on) armFirstGesture();
+    render();
+    return { toggle, prepare, fadeIn, fade, quietPause, relock, audible };
+  })();
+
+  if (soundBtn) soundBtn.addEventListener("click", sound.toggle);
+
+  // ---------- control deck ----------
 
   const keys = new Map();
   GROUPS.forEach((group) => {
@@ -49,10 +201,32 @@
     btn.type = "button";
     btn.className = "key";
     btn.dataset.group = group.id;
-    btn.textContent = group.label;
+    btn.setAttribute("aria-pressed", "false");
+
+    const led = document.createElement("span");
+    led.className = "led";
+    led.setAttribute("aria-hidden", "true");
+    const housing = document.createElement("span");
+    housing.className = "housing";
+    housing.setAttribute("aria-hidden", "true");
+    const cap = document.createElement("span");
+    cap.className = "cap";
+    housing.appendChild(cap);
+    const name = document.createElement("span");
+    name.className = "engrave";
+    name.textContent = group.engrave || group.label;
+    btn.append(led, housing, name);
+    // the engraving is a short name; the full group name stays in the accessible name
+    if (group.engrave && group.engrave !== group.label) {
+      const full = document.createElement("span");
+      full.className = "visually-hidden";
+      full.textContent = ": " + group.label;
+      btn.appendChild(full);
+    }
+
     btn.addEventListener("click", () => {
       btn.classList.add("is-pressing");
-      setTimeout(() => btn.classList.remove("is-pressing"), 140);
+      setTimeout(() => btn.classList.remove("is-pressing"), 160);
       pick(group.id, true);
     });
     li.appendChild(btn);
@@ -60,34 +234,50 @@
     keys.set(group.id, btn);
   });
 
-  function showOnPanel(group, item, user) {
-    keys.forEach((btn, id) => {
-      if (id === group.id) btn.setAttribute("aria-current", "true");
-      else btn.removeAttribute("aria-current");
-    });
-    readoutText.textContent = item.description;
-    viewLink.href = group.page;
-    viewLink.firstChild.textContent = (group.linkText || "View project") + " ";
-    viewLink.setAttribute("aria-label", (group.linkText || "View project") + ": " + group.label);
-    viewLink.hidden = false;
-    if (held) held.href = group.page;
-    if (user && status) status.textContent = group.label + ". " + item.description;
+  // the LED and the latched cap show which group is playing
+  function setPlaying(id) {
+    keys.forEach((btn, gid) => btn.setAttribute("aria-pressed", String(gid === id)));
   }
 
-  // ---------- monitor ----------
+  function showOnDeck(group, item, user) {
+    setPlaying(group.id);
+    if (held) held.href = group.page;
+    if (user) {
+      // the visitor asked for it: describe it and light VIEW PROJECT now
+      markScanned(group, item);
+      if (status) status.textContent = group.label + ". " + item.description;
+    }
+  }
+
+  // VIEW PROJECT stays dim until an item has been scanned, then points at it
+  let scannedItem = null;
+  function markScanned(group, item) {
+    if (scannedItem === item && goBtn.hasAttribute("href")) return;
+    scannedItem = item;
+    description.textContent = item.description;
+    const text = group.linkText || "View project";
+    goLabel.textContent = text;
+    goBtn.href = group.page;
+    goBtn.removeAttribute("aria-disabled");
+    goBtn.setAttribute("aria-label", text + ": " + group.label);
+    goBtn.classList.add("is-lit");
+  }
+
+  // ---------- LCD readout ----------
 
   let phase = "";
   function setMonitor(next, item) {
     if (next === phase) return;
     phase = next;
-    monitor.classList.toggle("is-on", next !== "blank");
-    monitor.classList.toggle("is-scanning", next === "scan");
-    if (next === "scan") { l1.textContent = "SCANNING..."; l2.textContent = ""; }
-    else if (next === "name") { l1.textContent = item.monitor[0] || ""; l2.textContent = item.monitor[1] || ""; }
+    lcd.classList.toggle("is-on", next !== "blank");
+    lcd.classList.toggle("is-scanning", next === "scan");
+    if (next === "scan") { l1.textContent = "SCANNING\u2026"; l2.textContent = ""; }
+    else if (next === "name") {
+      l1.textContent = item.monitor[0] || "";
+      l2.textContent = item.monitor[1] || "";
+      if (current && current.item === item) markScanned(current.group, item);
+    }
     else { l1.textContent = ""; l2.textContent = ""; }
-    // the screen fits about 10 mono characters; shrink longer lines to fit
-    const longest = Math.max(l1.textContent.length, l2.textContent.length);
-    monitor.style.setProperty("--fit", longest > 10 ? (10.5 / longest).toFixed(3) : "1");
   }
 
   function setHeld(on) {
@@ -98,8 +288,17 @@
 
   function chooseItem(group) {
     const withClip = group.items.filter((it) => it.src);
-    const pool = withClip.length && !reduceMotion.matches && !videoFailed ? withClip : group.items;
+    const pool = withClip.length && !videoFailed ? withClip : group.items;
     return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // prefer the WebM copy where the browser is sure it can play VP9 + Opus
+  const canWebm = (() => {
+    try { return document.createElement("video").canPlayType('video/webm; codecs="vp9, opus"') === "probably"; }
+    catch (e) { return false; }
+  })();
+  function srcFor(item) {
+    return item.webm && canWebm ? item.webm : item.src;
   }
 
   function hasClip(id) {
@@ -117,17 +316,13 @@
 
     const item = chooseItem(group);
     current = { group, item, user };
-    showOnPanel(group, item, user);
+    showOnDeck(group, item, user);
     setHeld(false);
     setMonitor("blank");
 
-    if (reduceMotion.matches) {
-      // static: no clip, the name sits on the monitor
-      hideVideo();
-      setMonitor("name", item);
-      return;
-    }
-    if (item.src && !videoFailed) playClip(item.src, token);
+    // (with reduced motion there is no autoplay, but a visitor's own press
+    // still plays the clip they asked for)
+    if (item.src && !videoFailed) playClip(srcFor(item), token);
     else fakeReadout(item, token);
   }
 
@@ -137,15 +332,28 @@
     const at = (ms, fn) => fakeTimers.push(setTimeout(() => { if (t === token) fn(); }, ms));
     at(500, () => setMonitor("scan", item));
     at(1700, () => setMonitor("name", item));
-    at(4600, () => { setMonitor("blank"); clipDone(); });
+    at(4600, () => { setMonitor("blank"); setPlaying(null); clipDone(); });
   }
 
   // ---------- video (two elements, so the next clip can buffer) ----------
 
   function hideVideo() {
     stopTicker();
-    videos.forEach((v) => { v.pause(); v.classList.remove("is-active"); });
+    videos.forEach((v) => { v.classList.remove("is-active"); sound.quietPause(v); });
     active = -1;
+  }
+
+  function pauseActive() {
+    const v = videos[active];
+    if (!v) return;
+    v.dataset.fadedOut = "pause";
+    sound.quietPause(v);
+  }
+
+  function playActive() {
+    const v = videos[active];
+    v.dataset.fadedOut = "";
+    return v.play().then(() => { sound.fadeIn(v); startTicker(token); });
   }
 
   function srcOf(v) {
@@ -162,16 +370,27 @@
       v.setAttribute("src", src);
     }
     try { v.currentTime = 0; } catch (e) { /* not loaded yet */ }
+    sound.prepare(v);
 
-    v.play().then(() => {
+    const start = () => v.play().catch((err) => {
+      // refused with sound: play muted and wait for the next click
+      if (!v.muted) { v.muted = true; sound.relock(); return v.play(); }
+      throw err;
+    });
+
+    start().then(() => {
       if (t !== token) { v.pause(); return; }
+      const fading = [];
       videos.forEach((o, i) => {
-        if (i !== idx) { o.pause(); o.classList.remove("is-active"); }
+        if (i !== idx) { o.classList.remove("is-active"); fading.push(sound.quietPause(o)); }
       });
       v.classList.add("is-active");
       active = idx;
+      sound.fadeIn(v);
       startTicker(t);
-      preloadNext(idx);
+      // buffer the next clip only once the old one has faded out:
+      // swapping its source mid-fade would cut the sound with a pop
+      Promise.all(fading).then(() => { if (t === token) preloadNext(idx); });
     }).catch(() => {
       if (t !== token) return;
       // autoplay blocked or the file failed: fall back to the rest image
@@ -181,13 +400,14 @@
   }
 
   function preloadNext(playingIdx) {
+    if (!autoOn) return; // no autoplay, so nothing to buffer
     const nextId = nextAutoplayId();
     const g = nextId && byId.get(nextId);
     const it = g && g.items.find((x) => x.src);
     const spare = videos[playingIdx === 0 ? 1 : 0];
-    if (it && srcOf(spare) !== it.src) {
+    if (it && srcOf(spare) !== srcFor(it)) {
       spare.preload = "auto";
-      spare.setAttribute("src", it.src);
+      spare.setAttribute("src", srcFor(it));
     }
   }
 
@@ -201,6 +421,11 @@
       else if (s >= T.name && s < T.clear) setMonitor("name", current.item);
       else setMonitor("blank");
       setHeld(s >= T.holdFrom && s < T.holdTo);
+      // fade out just before the end so the cut to the next clip has no pop
+      if (v.duration && v.duration - s < 0.25 && !v.dataset.fadedOut) {
+        v.dataset.fadedOut = "end";
+        if (sound.audible()) sound.fade(v, 0);
+      }
       if (!v.ended) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -217,6 +442,7 @@
       stopTicker();
       setMonitor("blank");
       setHeld(false);
+      setPlaying(null);
       clipDone();
     });
   });
@@ -233,7 +459,7 @@
   }
 
   function clipDone() {
-    if (!autoOn || reduceMotion.matches || document.hidden) return;
+    if (!autoOn || document.hidden) return;
     const wait = current && current.user ? GAP_AFTER_USER_MS : GAP_AUTO_MS;
     const t = token;
     clearTimeout(gapTimer);
@@ -244,16 +470,17 @@
     }, wait);
   }
 
+  function renderAuto() {
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", String(autoOn));
+  }
+
   function setAuto(on) {
     autoOn = on;
-    if (autoBtn) {
-      autoBtn.setAttribute("aria-pressed", String(on));
-      autoText.textContent = on ? "Auto: on" : "Auto: off";
-    }
+    renderAuto();
     if (!on) {
       clearTimeout(gapTimer);
       fakeTimers.forEach(clearTimeout);
-      if (active >= 0) videos[active].pause();
+      pauseActive();
       stopTicker();
     } else {
       resume();
@@ -261,13 +488,23 @@
   }
 
   function resume() {
-    if (reduceMotion.matches) return;
     const v = videos[active];
     if (v && v.paused && !v.ended && v.currentTime > 0) {
-      v.play().then(() => startTicker(token)).catch(() => {});
+      playActive().catch(() => {});
+    } else if (!current) {
+      start();
     } else {
       clipDone();
     }
+  }
+
+  // first autoplay pick, a moment after load
+  function start() {
+    const first = ORDER.find(hasClip);
+    const firstItem = first && byId.get(first).items.find((x) => x.src);
+    if (firstItem && !srcOf(videos[0])) { videos[0].preload = "auto"; videos[0].setAttribute("src", srcFor(firstItem)); }
+    clearTimeout(gapTimer);
+    if (first) gapTimer = setTimeout(() => pick(first, false), 1200);
   }
 
   if (autoBtn) autoBtn.addEventListener("click", () => setAuto(!autoOn));
@@ -275,33 +512,34 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       clearTimeout(gapTimer);
-      if (active >= 0) videos[active].pause();
+      pauseActive();
       stopTicker();
     } else if (autoOn) {
       resume();
     }
   });
 
+  // Reduced motion: stop, and leave AUTO off. A press on a group button
+  // still plays the clip the visitor asked for, and flipping AUTO on is an
+  // explicit opt-in to the loop.
   function applyMotionPreference() {
-    if (autoBtn) autoBtn.hidden = reduceMotion.matches;
     if (reduceMotion.matches) {
       token += 1;
+      autoOn = false;
+      renderAuto();
       clearTimeout(gapTimer);
       fakeTimers.forEach(clearTimeout);
       hideVideo();
       setHeld(false);
-      if (current) setMonitor("name", current.item); else setMonitor("blank");
+      setPlaying(null);
+      setMonitor("blank");
     } else if (autoOn) {
       if (current) clipDone();
-      else {
-        const first = ORDER.find(hasClip);
-        const firstItem = first && byId.get(first).items.find((x) => x.src);
-        if (firstItem && !srcOf(videos[0])) { videos[0].preload = "auto"; videos[0].setAttribute("src", firstItem.src); }
-        if (first) gapTimer = setTimeout(() => pick(first, false), 1200);
-      }
+      else start();
     }
   }
 
+  renderAuto();
   reduceMotion.addEventListener("change", applyMotionPreference);
   applyMotionPreference();
 })();

@@ -16,13 +16,13 @@
 <script src="js/hero.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#panel">Skip to projects</a>
+<a class="skip" href="#machine">Skip to projects</a>
 
 <header class="topbar">
   <a class="brand" href="./">Jordan Boskovich</a>
   <nav aria-label="Main">
     <ul class="menu">
-      <li><a href="#panel">Work</a></li>
+      <li><a href="#machine">Work</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="resume.pdf">Résumé</a></li>
       <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
@@ -41,34 +41,37 @@
       </p>
     </div>
 
-    <!-- The view is the visible frame. The stage inside it keeps the
-         painting's aspect ratio and covers the view, so overlays placed in
-         % of the stage (the monitor readout) stay pinned to the painting. -->
-    <div class="view">
-      <div class="stage">
-        <picture>
-          <source type="image/webp" srcset="images/hero-rest-1600.webp 1600w, images/hero-rest.webp 2720w" sizes="(max-width: 760px) 260vw, 100vw">
-          <img class="rest" src="images/hero-rest.jpg" width="2720" height="1536" alt="A cozy workshop seen through a window at golden hour: an empty claw on a ceiling rail above a conveyor belt, beside a scanner tower with a small retro monitor.">
-        </picture>
-        <video class="clip" muted playsinline preload="none" poster="images/hero-rest-1600.webp" aria-hidden="true" tabindex="-1"></video>
-        <video class="clip" muted playsinline preload="none" poster="images/hero-rest-1600.webp" aria-hidden="true" tabindex="-1"></video>
+    <!-- The machine: a cream-plastic cabinet with a screen, an LCD readout,
+         and a control deck. The deck is the site's project navigation. -->
+    <section class="machine" id="machine" aria-label="Project scanner">
+      <span class="screw screw-tl" aria-hidden="true"></span>
+      <span class="screw screw-tr" aria-hidden="true"></span>
+      <span class="screw screw-bl" aria-hidden="true"></span>
+      <span class="screw screw-br" aria-hidden="true"></span>
 
-        <div class="monitor" aria-hidden="true">
-          <p class="monitor-text"><span class="monitor-l1"></span><span class="monitor-l2"></span></p>
-        </div>
-
-        <a class="held-item" href="#" tabindex="-1" aria-hidden="true"></a>
+      <div class="cabinet-top" aria-hidden="true">
+        <span class="power-led"></span>
+        <span class="vent"></span>
       </div>
-    </div>
 
-    <nav class="panel" id="panel" aria-label="Projects">
-      <div class="plate">
-        <div class="panel-head">
-          <h2 class="panel-title">Pick an item to scan</h2>
-          <button class="auto-toggle" type="button" aria-pressed="true">
-            <span class="auto-led" aria-hidden="true"></span><span class="auto-text">Auto: on</span>
-          </button>
+      <div class="bezel">
+        <div class="screen">
+          <picture>
+            <source type="image/webp" srcset="images/hero-rest-1600.webp 1600w, images/hero-rest.webp 2720w" sizes="(max-width: 860px) 100vw, 55vw">
+            <img class="rest" src="images/hero-rest.jpg" width="2720" height="1536" alt="A cozy workshop seen through a window at golden hour: an empty claw on a ceiling rail above a conveyor belt, beside a scanner tower with a small retro monitor.">
+          </picture>
+          <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <video class="clip" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <a class="held-item" href="#" tabindex="-1" aria-hidden="true"></a>
+          <span class="glass" aria-hidden="true"></span>
         </div>
+      </div>
+
+      <div class="lcd" aria-hidden="true">
+        <p class="lcd-text"><span class="lcd-l1"></span><span class="lcd-l2"></span></p>
+      </div>
+
+      <nav class="deck" aria-label="Projects">
         <ul class="buttons"></ul>
         <noscript>
           <ul class="noscript-links">
@@ -80,13 +83,30 @@
             <li><a href="about.html">Personal</a></li>
           </ul>
         </noscript>
-        <p class="visually-hidden" id="hero-status" role="status"></p>
-        <p class="readout">
-          <span class="readout-text">Press a button and the claw fetches that project.</span>
-          <a class="view-link" href="work/research.html" hidden>View project <span aria-hidden="true">→</span></a>
-        </p>
-      </div>
-    </nav>
+
+        <div class="controls">
+          <div class="switch-unit">
+            <button class="toggle" id="auto-switch" type="button" aria-pressed="true">
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+              <span class="engrave">Auto</span>
+            </button>
+          </div>
+          <div class="switch-unit">
+            <button class="rocker" id="sound-switch" type="button" aria-pressed="false">
+              <span class="rocker-well" aria-hidden="true"><span class="rocker-face"><span class="rocker-on">I</span><span class="rocker-off">O</span></span></span>
+              <span class="engrave">Sound</span>
+            </button>
+          </div>
+          <a class="go" aria-disabled="true">
+            <span class="go-cap" aria-hidden="true"></span>
+            <span class="go-label">View project</span>
+          </a>
+        </div>
+      </nav>
+
+      <p class="visually-hidden" id="hero-status" role="status"></p>
+      <p class="description">Press a button and the claw fetches that project.</p>
+    </section>
   </section>
 </main>
 </body>

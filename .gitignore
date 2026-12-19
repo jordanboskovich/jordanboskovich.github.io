@@ -17,3 +17,7 @@ node_modules/
 # Agent tooling installed locally (Impeccable etc.)
 .agents/
 .cursor/
+
+# Video working files: 480p sources and upscale frame dumps stay local
+video/source/
+video/**/frames*/
