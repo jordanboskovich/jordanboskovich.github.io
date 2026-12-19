@@ -1,0 +1,14 @@
+# Private planning docs: kept local, never published (this repo is public)
+DESIGN.md
+CLAUDE.md
+.claude/
+
+# OS and editor
+.DS_Store
+.vscode/
+*.swp
+
+# Tooling
+node_modules/
+.env
+.env.*
