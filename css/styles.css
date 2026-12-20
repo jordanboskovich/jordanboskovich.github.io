@@ -1307,12 +1307,28 @@ html.badge-grabbing * { cursor: grabbing !important; }
   }
   .reel { left: calc(50% - var(--reel) / 2); }
 }
+/* phones: the badge comes first. It sits in its own row between the
+   intro and the machine, right of centre; the reel clips to the cabinet's
+   TOP edge over the vent grille, to the badge's right (clear of the LOOP
+   and SOUND switches), and js/badge.js routes the cable up the badge's
+   right side and over to the clip */
 @media (max-width: 600px) {
+  .hero > .intro { order: 0; }
+  .hero > .operator { order: 1; }
+  .hero > .machine { order: 2; }
   .operator {
     --bw: 136px;
-    --tuck: 6.5rem;
-    margin-top: calc(var(--ring) + var(--cable) - 4px - 1.6rem);
-    margin-right: 1.75rem;
+    --drop: 1.4rem;              /* badge foot to the cabinet's top edge */
+    --reel-x: 58px;              /* reel centre, in from the cabinet's right edge (over the vent) */
+    --reel-gap: 1.9rem;          /* reel centre, right of the badge's right edge */
+    --tab-turn: 90deg;           /* the clip points down, over the lip */
+    justify-self: end;
+    margin: calc(var(--ring) + 1.5rem) calc(var(--reel-x) + var(--reel-gap)) calc(var(--drop) - 1.6rem) 0;
+  }
+  .reel {
+    left: calc(100% + var(--reel-gap) - var(--reel) / 2);
+    /* centre 4px below the cabinet's top edge */
+    top: calc(100% + var(--drop) + 4px - var(--reel) / 2);
   }
   .badge-face { padding-inline: 0.55rem; }
   .badge-strip { margin-inline: -0.55rem; padding-inline: 0.55rem; }

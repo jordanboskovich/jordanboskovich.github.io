@@ -8,6 +8,8 @@
      under a second) while the reel reels the cable back in.
    - The cable is an SVG path from the reel to the badge's clip, redrawn
      every frame: slightly slack at rest, taut once pulled past its slack.
+     On phones the reel is below the clip, so the cable is routed up the
+     badge's side and over to the clip instead.
    - At rest it hangs slanted by --rest-tilt (CSS), as if set down that way.
    - A mouse passing over it gives a small swing in the direction of travel,
      so it reads as movable (not under reduced motion).
@@ -79,6 +81,30 @@
       badge.offsetTop - RING - ry
     );
     restLen = restD * SLACK;
+
+    // phones: the reel sits BELOW the clip (the badge rests above the
+    // machine). The cable climbs beside the badge and comes over to the
+    // clip from above, so it never runs behind the card. Pulled away
+    // from rest, it eases toward a straight line.
+    const restCy = badge.offsetTop - RING;
+    if (ry > restCy + 40) {
+      const side = rx < cx ? -1 : 1;
+      const hw = badge.offsetWidth / 2;
+      const u = clamp(1 - (d - restD) / (0.6 * restD), 0, 1); // 1 = at rest
+      const lerp = (p, q) => p + (q - p) * u;
+      // straight-line thirds, and the routed control points
+      const s1x = rx + dx / 3, s1y = ry + dy / 3;
+      const s2x = rx + dx * 2 / 3, s2y = ry + dy * 2 / 3;
+      const r1x = rx + side * 6, r1y = cy + (ry - cy) * 0.35;
+      const r2x = cx + side * (hw + 26), r2y = cy - 46;
+      const f = (v) => v.toFixed(1);
+      const path = `M${f(rx)} ${f(ry)} C${f(lerp(s1x, r1x))} ${f(lerp(s1y, r1y))} ` +
+        `${f(lerp(s2x, r2x))} ${f(lerp(s2y, r2y))} ${f(cx)} ${f(cy)}`;
+      line.setAttribute("d", path);
+      shine.setAttribute("d", path);
+      return;
+    }
+
     // slack hangs as a gentle sag; once pulled past it the cable runs straight
     const sag = d < restLen ? Math.sqrt(restLen * restLen - d * d) / 2 : 0;
     // bow downward (perpendicular to the cable, on the lower side)
