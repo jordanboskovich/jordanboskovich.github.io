@@ -1,0 +1,184 @@
+/* ==========================================================
+   Personal / About (station 6): a real window with little curtains,
+   sunset-pink accent, faint knit stitches, a note-to-self readout,
+   photos held with washi tape. Everything else comes from
+   css/project.css.
+   ========================================================== */
+
+/* ---------- Accent and texture ---------- */
+
+[data-scene="personal"] {
+  --accent: #a3405e;          /* the sunset, darkened to read on cream */
+  --accent-glow: #f28aa5;
+  --accent-wash: rgba(242, 138, 165, 0.14);
+  /* knit stitches: rows of little Vs, like the bear's yarn */
+  --head-texture:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cpath d='M2 2.5 7 9.5 12 2.5' fill='none' stroke='%23a3405e' stroke-opacity='.1' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 14px 12px;
+}
+
+/* ---------- Readout: a note to self on lined paper ---------- */
+
+[data-scene="personal"] .readout {
+  padding: 0.8rem 1.2rem 0.75rem 1.6rem;
+  border-radius: 2px;
+  background:
+    linear-gradient(to right, transparent 0.9rem, rgba(163, 64, 94, 0.35) 0.9rem calc(0.9rem + 1px), transparent calc(0.9rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 1.45rem, rgba(110, 140, 190, 0.18) 1.45rem calc(1.45rem + 1px)),
+    #fffaf4;
+  box-shadow: 0 1px 1px rgba(90, 50, 40, 0.15), 0 10px 18px -12px rgba(90, 50, 40, 0.4);
+  transform: rotate(0.8deg);
+}
+[data-scene="personal"] .readout-label {
+  font-weight: 700;
+  color: var(--accent);
+}
+/* Gambetta stands in for handwriting (the site keeps to two families);
+   at 22px+ it stays a display face */
+[data-scene="personal"] .readout-value {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 1.25rem + 0.4vw, 1.6rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+[data-scene="personal"] .readout-note { color: var(--ink-soft); }
+
+/* ---------- Frame: a real window with little tied-back curtains ---------- */
+
+.frame-casing {
+  position: relative;
+  padding: clamp(1.1rem, 4cqi, 1.6rem) clamp(0.7rem, 2.6cqi, 1.1rem) clamp(0.7rem, 2.6cqi, 1.1rem);
+  border-radius: 4px 4px 0 0;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55), transparent 30%),
+    linear-gradient(to right, #eadfce, #f6efe3 50%, #eadfce);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 0 1px #b9a98f;
+}
+[data-frame="curtain-window"] .frame-screen {
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #a89a82;
+}
+/* warm late light on the glass */
+[data-frame="curtain-window"] .frame-glass {
+  background:
+    linear-gradient(120deg, rgba(255, 214, 170, 0.16), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.08) 60% 66%, transparent 66%);
+}
+
+/* the rod, with round finials, just above the glass */
+.curtain-rod {
+  position: absolute;
+  left: -0.6rem;
+  right: -0.6rem;
+  top: clamp(0.3rem, 1.2cqi, 0.5rem);
+  z-index: 3;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #c99868, #8a5f38);
+  box-shadow: 0 2px 3px rgba(60, 35, 15, 0.3);
+}
+.curtain-rod::before,
+.curtain-rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: -0.45rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0b688, #8a5f38 70%);
+}
+.curtain-rod::before { left: -0.3rem; }
+.curtain-rod::after { right: -0.3rem; }
+
+/* the curtains: gathered fabric with a tiny dot print, tied back */
+.curtain {
+  position: absolute;
+  top: clamp(0.45rem, 1.6cqi, 0.65rem);
+  bottom: clamp(0.4rem, 1.6cqi, 0.7rem);
+  z-index: 2;
+  width: 14%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0.9px, transparent 1.4px) 0 0 / 9px 9px,
+    repeating-linear-gradient(to right, rgba(120, 30, 60, 0.12) 0 2px, transparent 2px 7px, rgba(255, 255, 255, 0.18) 7px 9px, transparent 9px 13px),
+    linear-gradient(to bottom, #f6a9bb, #ec8ea6);
+  filter: drop-shadow(0 3px 4px rgba(90, 30, 50, 0.3));
+}
+/* full at the rod, pinched at the tie, flaring to the sill */
+.curtain:nth-of-type(1) {
+  left: clamp(0.15rem, 0.8cqi, 0.35rem);
+  clip-path: polygon(0 0, 100% 0, 78% 22%, 30% 56%, 26% 62%, 52% 82%, 64% 100%, 0 100%);
+}
+.curtain:nth-of-type(2) {
+  right: clamp(0.15rem, 0.8cqi, 0.35rem);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 36% 100%, 48% 82%, 74% 62%, 70% 56%, 22% 22%);
+}
+
+/* the sill: a deep painted ledge in the sunset */
+.frame-sill {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 -3%;
+  padding: 0.35rem 0.6rem 0.4rem;
+  border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(to bottom, #fbf4e8 0 4px, #e6d8c2 4px, #d4c2a6);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 0 0 1px #b9a98f,
+    0 14px 26px -14px rgba(90, 50, 40, 0.45);
+}
+/* Hold: a crocheted tag, stitched round the edge */
+[data-frame="curtain-window"] .frame-hold {
+  position: relative;
+  gap: 0.45rem;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  background: #f7c3cf;
+  box-shadow: 0 2px 3px rgba(120, 40, 70, 0.25);
+  color: #5c1f33;
+  transition: transform 160ms var(--ease);
+}
+[data-frame="curtain-window"] .frame-hold::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed rgba(163, 64, 94, 0.7);
+  border-radius: 5px;
+  pointer-events: none;
+}
+[data-frame="curtain-window"] .frame-hold:hover { transform: translateY(-1px); }
+[data-frame="curtain-window"] .frame-hold[aria-pressed="true"] { background: #f2aebf; transform: rotate(-3deg); }
+[data-frame="curtain-window"] .hold-led {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #fff6f8;
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+[data-frame="curtain-window"] .frame-hold[aria-pressed="true"] .hold-led { background: var(--accent); }
+
+/* ---------- Photos on this page: pink washi tape ---------- */
+
+[data-scene="personal"] .print-clip,
+[data-scene="personal"] .print::before { display: none; }
+[data-scene="personal"] .print::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.8rem;
+  width: 5rem;
+  height: 1.5rem;
+  margin-left: -2.5rem;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.45) 0 4px, transparent 4px 9px),
+    rgba(242, 138, 165, 0.78);
+  box-shadow: 0 1px 2px rgba(90, 40, 50, 0.15);
+  transform: rotate(3deg);
+  clip-path: polygon(3% 0, 97% 5%, 100% 32%, 96% 64%, 100% 100%, 2% 95%, 0 66%, 3% 35%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-frame="curtain-window"] .frame-hold { transition: none; }
+}
