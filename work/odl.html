@@ -4,25 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Management @ ODL · Jordan Boskovich</title>
+<meta name="description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- One request per family: Fontshare's CDN returns the wrong families for a combined request -->
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/project.css">
+<link rel="stylesheet" href="../css/scenes/odl.css">
+<script src="../js/scene.js" defer></script>
 </head>
-<body>
-<main class="page">
-  <div class="page-card">
-    <h1>Project Management @ ODL</h1>
-    <p class="page-summary">An impact tracker for 215+ projects, an Asana sync, and a team capacity report.</p>
-    <p class="page-note">The full write-up is on its way. Until then, I’m glad to walk you through it.</p>
-    <p class="page-actions">
-      <a class="btn btn-primary" href="mailto:jboskovi@nd.edu">Email me</a>
-      <a class="btn btn-ghost" href="../">Back home</a>
-    </p>
+<body class="project" data-scene="odl">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../">Jordan Boskovich</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="../#work" aria-current="true">Work</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.pdf">Résumé</a></li>
+      <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+  <!-- Shared template (all six project pages): two columns from 1100px, the
+       story on the left; the scene in its frame and the spec tag on the
+       right, sticky. Below 1100px one column: frame, title, tag, body.
+       Per page, only css/scenes/<page>.css and the frame markup change. -->
+  <div class="project-layout">
+    <div class="project-main">
+      <header class="project-intro">
+        <h1>Project Management @ ODL</h1>
+        <p class="project-summary">An impact tracker for 215+ projects, an Asana sync, and a team capacity report.</p>
+        <!-- the outcome, above the fold, set like this page's object -->
+        <p class="readout">
+          <span class="readout-label">Done · PM-01</span>
+          <span class="readout-value">215+ projects tracked · ## h saved a week</span>
+          <span class="readout-note">filler: the one result that matters</span>
+        </p>
+      </header>
+
+      <div class="project-body">
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>Filler. Two or three sentences on the mess before: 215+ projects, updates in different places, and no clear view of who had time for what.</p>
+          <p>Filler. One sentence on what you were asked to fix, and what you decided to fix as well.</p>
+        </section>
+
+        <section aria-labelledby="built">
+          <h2 id="built">What I built</h2>
+          <p>Filler. One sentence on the impact tracker, and the two tools that keep it honest.</p>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Asana sync</h3>
+              <p>Filler. What it moves between Asana and the tracker, how often, and what happens when they disagree.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>The sync running on a Monday (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 01</span>
+            </figure>
+          </div>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Capacity reporting</h3>
+              <p>Filler. What the report shows each week, who reads it, and one decision it changed.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>One week of the capacity report (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 02</span>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <p>Filler. Two or three concrete outcomes with numbers: projects tracked, hours saved, faster status meetings, who still uses it.</p>
+        </section>
+
+        <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+             email with the document's name in the subject. Public: swap the
+             link for the file and the label for "Download". -->
+        <section class="documents" aria-labelledby="docs-title">
+          <h2 id="docs-title">Attached documents</h2>
+          <div class="folder">
+            <p class="folder-tab">Work order <span>PM-01</span></p>
+            <ul class="doc-list">
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Impact tracker: field guide</span>
+                  <span class="doc-meta">PDF · 5 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Impact%20tracker%20field%20guide">Ask me for it<span class="visually-hidden">: Impact tracker field guide</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Asana sync: setup notes</span>
+                  <span class="doc-meta">PDF · 4 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Asana%20sync%20setup%20notes">Ask me for it<span class="visually-hidden">: Asana sync setup notes</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Capacity report: sample week</span>
+                  <span class="doc-meta">PDF · 2 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Capacity%20report%20sample%20week">Ask me for it<span class="visually-hidden">: Capacity report sample week</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <nav class="line-nav" aria-label="More projects">
+          <a class="prev-link" href="technical.html"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H3M8 1L3 6l5 5"/></svg> Previous: Technical Projects</a>
+          <a class="next-card" href="../about.html" data-group="personal">
+            <span class="next-thumb"><img src="../images/scenes/personal-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
+            <span class="next-text">
+              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title">Personal</span>
+              <span class="next-line">Iced coffee, crochet, and volleyball, for when the workshop closes.</span>
+            </span>
+            <span class="next-belt" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="project-aside">
+      <figure class="scene-frame" data-frame="kanban">
+        <div class="frame-body">
+          <div class="board-heads" aria-hidden="true"><span>To do</span><span>Doing</span><span>Done</span></div>
+          <div class="frame-card">
+            <span class="card-tape" aria-hidden="true"></span><span class="card-tape" aria-hidden="true"></span>
+            <div class="frame-screen">
+            <img src="../images/scenes/odl-1440.webp"
+                 srcset="../images/scenes/odl-720.webp 720w, ../images/scenes/odl-1440.webp 1440w"
+                 sizes="(max-width: 1099px) 100vw, 40vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="A painted scene on a rainy day: Jordan moving a sticky note across a large kanban whiteboard, with rain streaking the tall windows and a clipboard of notes on the table.">
+            <video data-src="../video/scenes/odl.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- the marker tray: a sticky note in it is the Hold control (js/scene.js shows it) -->
+          <div class="board-tray">
+            <span class="tray-marker" aria-hidden="true"></span>
+            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
+            </button>
+          </div>
+        </div>
+      </figure>
+
+      <section class="spec-tag" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Project manager (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: team size and who used the tools</dd></div>
+          <div><dt>Tools</dt><dd>Asana · spreadsheets · scripting (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Templates on request</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 5 of 6</span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" aria-current="page" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="Personal"><span class="visually-hidden">6: Personal</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
+
+<footer class="site-foot">
+  <p class="foot-name">Jordan Boskovich</p>
+  <ul class="foot-links">
+    <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
+    <li><a href="../resume.pdf">Résumé</a></li>
+  </ul>
+</footer>
 </body>
 </html>

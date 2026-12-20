@@ -1,8 +1,9 @@
 /* ==========================================================
    Project pages: "shared skeleton, per-page frame".
    SAME on every page: grid, fonts, spec tag, body, prints, folder, stations.
-   CHANGES per page (set on <body data-scene>): an accent colour, a header
-   texture, and the frame around the scene (<figure data-frame>).
+   CHANGES per page, and only in css/scenes/<page>.css: the frame around the
+   scene (<figure data-frame>), the accent colour and header texture (set on
+   <body data-scene>), and the look of the readout.
    ========================================================== */
 
 .project {
@@ -84,7 +85,9 @@
   text-wrap: pretty;
 }
 
-/* the outcome on an instrument readout: one line, dark glass, lit digits */
+/* the outcome, above the fold: one line set like the page's object
+   (an LCD, a terminal, a slide footer...). Layout here; the look lives in
+   css/scenes/<page>.css */
 .readout {
   display: inline-grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -93,39 +96,14 @@
   max-width: 100%;
   margin-top: 1.5rem;
   padding: 0.75rem 1.1rem 0.7rem;
-  border-radius: 9px;
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06), transparent 45%),
-    linear-gradient(to right, rgba(120, 255, 180, 0.07) 1px, transparent 1px) 0 0 / 14px 100%,
-    #16241c;
-  box-shadow:
-    inset 0 1px 5px rgba(0, 0, 0, 0.6),
-    0 0 0 3px #3b3a30,
-    0 0 0 5px #d3ccb6,
-    0 0 0 6px #aea58b;
-  font-family: var(--mono);
-  font-weight: 500;
 }
-.readout-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--accent-glow) 70%, #16241c);
-}
+.readout-label { font-size: 0.75rem; }
 .readout-value {
   font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
-  letter-spacing: 0.02em;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-glow);
-  text-shadow: 0 0 6px color-mix(in srgb, var(--accent-glow) 45%, transparent);
 }
-.readout-note {
-  grid-column: 2;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: #a9bfb1;
-}
+.readout-note { grid-column: 2; font-size: 0.75rem; }
 
 /* ==========================================================
    Spec tag: the inventory tag from the home page, opened up
@@ -249,8 +227,9 @@
 .stations a[aria-current]::before {
   width: 0.85rem;
   height: 0.85rem;
-  background: radial-gradient(circle at 38% 32%, #fff 0 12%, var(--cap) 55%);
-  box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px var(--edge), 0 1px 3px rgba(40, 28, 12, 0.3);
+  /* this page's dot is lit in the page's accent */
+  background: radial-gradient(circle at 38% 32%, #fff 0 12%, var(--accent-glow) 55%);
+  box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px var(--accent), 0 1px 3px rgba(40, 28, 12, 0.3);
 }
 
 /* ==========================================================
@@ -288,210 +267,24 @@
   pointer-events: none;
 }
 
-/* ---------- Frame: monitor (lab instrument / oscilloscope) ---------- */
-
-[data-frame="monitor"] {
-  --case-hi: #f3f0e5;
-  --case: #e6e1d1;
-  --case-lo: #d3ccb6;
-  --case-edge: #aea58b;
-}
-[data-frame="monitor"] .frame-body {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(4.25rem, 14cqi, 5.5rem);
-  gap: clamp(0.6rem, 2cqi, 0.9rem);
-  padding: clamp(0.6rem, 2.4cqi, 1rem);
-  border-radius: 18px;
-  background:
-    linear-gradient(180deg, var(--case-hi), var(--case) 45%, var(--case-lo));
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -2px 0 rgba(120, 104, 70, 0.25),
-    0 0 0 1px var(--case-edge),
-    0 2px 0 var(--case-edge),
-    0 18px 34px -12px rgba(70, 56, 30, 0.35);
-}
-/* rubber feet */
-[data-frame="monitor"] .frame-body::before,
-[data-frame="monitor"] .frame-body::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  width: 2.2rem;
-  height: 7px;
-  border-radius: 0 0 6px 6px;
-  background: #6d6450;
-}
-[data-frame="monitor"] .frame-body::before { left: 12%; }
-[data-frame="monitor"] .frame-body::after { right: 12%; }
-
-[data-frame="monitor"] .frame-screen {
-  border-radius: 10px;
-  /* the inset bezel: a dark lip and a shadow cast onto the glass */
-  box-shadow:
-    0 0 0 3px #3b3a30,
-    0 0 0 5px color-mix(in srgb, var(--case-lo) 70%, #8d8470);
-}
-/* glass: inner shadow, faint graticule, sheen */
-[data-frame="monitor"] .frame-glass {
-  border-radius: inherit;
-  background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%),
-    linear-gradient(to right, rgba(170, 255, 205, 0.09) 1px, transparent 1px) 0 0 / 10% 12.5%,
-    linear-gradient(to bottom, rgba(170, 255, 205, 0.09) 1px, transparent 1px) 0 0 / 10% 12.5%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 2px 12px rgba(0, 0, 0, 0.4);
-}
-
-/* the control column: a small trace window, two knobs, the Hold key */
-[data-frame="monitor"] .frame-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.1rem 0;
-}
-.frame-trace {
-  flex: none;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  border-radius: 5px;
-  background:
-    linear-gradient(to right, rgba(120, 255, 180, 0.12) 1px, transparent 1px) 0 0 / 25% 50%,
-    linear-gradient(to bottom, rgba(120, 255, 180, 0.12) 1px, transparent 1px) 0 0 / 25% 50%,
-    #16241c;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 2px #3b3a30;
-}
-.frame-trace path {
-  fill: none;
-  stroke: var(--accent-glow);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 2px var(--accent-glow));
-}
-
-.knob {
-  --turn: -40deg;
-  position: relative;
-  display: grid;
-  justify-items: center;
-  width: clamp(1.5rem, 5.5cqi, 2rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 38% 32%, #7b7461, #4a4537 55%, #2f2c23);
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--case-lo) 80%, #fff),
-    0 0 0 4px var(--case-edge),
-    0 3px 4px rgba(40, 30, 10, 0.35);
-}
-/* the pointer line on the cap */
-.knob::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 12%;
-  width: 2px;
-  height: 34%;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: #f3efe2;
-  transform: rotate(var(--turn));
-  transform-origin: 50% 112%;
-}
-.knob-b { --turn: 25deg; }
-.knob-c { --turn: 70deg; }
-/* knob and engraved legend, stacked; the column spaces them evenly */
-.control {
-  display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-}
-.knob-label {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--engrave);
-}
-
-/* Hold: a real key on the panel. LED green while the loop runs, amber held. */
+/* Hold: every frame carries one real control that pauses the loop
+   (js/scene.js shows it). Each frame styles it as part of its object. */
 .frame-hold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  width: 100%;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 0.35rem;
+  padding: 0 0.6rem;
   border: 0;
-  border-radius: 8px;
-  background: linear-gradient(to bottom, #fbf8ef, #ddd6c3);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 0 0 1px var(--case-edge),
-    0 2px 0 var(--case-edge),
-    0 3px 5px rgba(40, 30, 10, 0.25);
-  color: var(--ink);
   font: 500 0.75rem/1 var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
 }
 .frame-hold[hidden] { display: none; }
-.frame-hold:hover { background: linear-gradient(to bottom, #fffdf6, #e6dfcd); }
-.frame-hold:active,
-.frame-hold[aria-pressed="true"] {
-  transform: translateY(1.5px);
-  box-shadow:
-    inset 0 1px 3px rgba(40, 30, 10, 0.3),
-    0 0 0 1px var(--case-edge),
-    0 0.5px 0 var(--case-edge);
-}
-.hold-led {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--accent-glow);
-  box-shadow: 0 0 0 1px rgba(30, 40, 20, 0.45), 0 0 5px var(--accent-glow);
-}
-.frame-hold[aria-pressed="true"] .hold-led {
-  background: #ffb547;
-  box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.45), 0 0 5px #ffb547;
-}
-
-/* a narrow frame (phones): the controls become a strip under the screen */
-@container (max-width: 26rem) {
-  [data-frame="monitor"] .frame-body { grid-template-columns: minmax(0, 1fr); }
-  [data-frame="monitor"] .frame-panel {
-    flex-direction: row;
-    padding: 0 0.25rem 0.85rem;
-  }
-  .frame-trace { width: 4.5rem; }
-  .knob { width: 1.8rem; }
-  .frame-hold { width: auto; padding: 0 0.9rem; }
-}
-
-/* ---------- Per-scene accent and texture ---------- */
-
-/* research: green spectrum trace, faint graph paper */
-[data-scene="research"] {
-  --accent: #2c6e4c;
-  --accent-glow: #5fe3a0;
-  --accent-wash: rgba(76, 170, 118, 0.12);
-  --head-texture:
-    linear-gradient(to right, rgba(56, 130, 90, 0.13) 1px, transparent 1px) 0 0 / 60px 60px,
-    linear-gradient(to bottom, rgba(56, 130, 90, 0.13) 1px, transparent 1px) 0 0 / 60px 60px,
-    linear-gradient(to right, rgba(56, 130, 90, 0.06) 1px, transparent 1px) 0 0 / 12px 12px,
-    linear-gradient(to bottom, rgba(56, 130, 90, 0.06) 1px, transparent 1px) 0 0 / 12px 12px;
-}
+.hold-led { flex: none; }
 
 /* ==========================================================
    Body: reading width, under the title
@@ -728,9 +521,20 @@
   align-items: center;
   min-height: 44px;
   font-weight: 500;
+  gap: 0.5rem;
   color: var(--ink-soft);
   text-underline-offset: 0.2em;
 }
+.prev-link svg {
+  width: 1.15rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.prev-link:hover { color: var(--ink); }
 .next-card {
   position: relative;
   display: grid;
@@ -846,9 +650,6 @@
     border-bottom: 0;
   }
   .project .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
-
-  /* the phone frame: trace and Hold only; knobs would just push the title down */
-  .control { display: none; }
 
   .readout { grid-template-columns: minmax(0, 1fr); }
   .readout-note { grid-column: 1; }

@@ -4,25 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kickstart Careers · Jordan Boskovich</title>
+<meta name="description" content="Kickstart Careers: CTO of a startup. Platform work, security hardening, and a job-matching algorithm in React and Supabase.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- One request per family: Fontshare's CDN returns the wrong families for a combined request -->
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/project.css">
+<link rel="stylesheet" href="../css/scenes/kickstart.css">
+<script src="../js/scene.js" defer></script>
 </head>
-<body>
-<main class="page">
-  <div class="page-card">
-    <h1>Kickstart Careers</h1>
-    <p class="page-summary">CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.</p>
-    <p class="page-note">The full write-up is on its way. Until then, I’m glad to walk you through it.</p>
-    <p class="page-actions">
-      <a class="btn btn-primary" href="mailto:jboskovi@nd.edu">Email me</a>
-      <a class="btn btn-ghost" href="../">Back home</a>
-    </p>
+<body class="project" data-scene="kickstart">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../">Jordan Boskovich</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="../#work" aria-current="true">Work</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.pdf">Résumé</a></li>
+      <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+  <!-- Shared template (all six project pages): two columns from 1100px, the
+       story on the left; the scene in its frame and the spec tag on the
+       right, sticky. Below 1100px one column: frame, title, tag, body.
+       Per page, only css/scenes/<page>.css and the frame markup change. -->
+  <div class="project-layout">
+    <div class="project-main">
+      <header class="project-intro">
+        <h1>Kickstart Careers</h1>
+        <p class="project-summary">CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.</p>
+        <!-- the outcome, above the fold, set like this page's object -->
+        <p class="readout">
+          <span class="readout-label">~/kickstart $</span>
+          <span class="readout-value">## matches made · ## % to interview</span>
+          <span class="readout-note"># filler: the one result that matters</span>
+        </p>
+      </header>
+
+      <div class="project-body">
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>Filler. Two or three sentences on who Kickstart Careers serves, what is broken about how they find work today, and why a small team could fix it.</p>
+          <p>Filler. One sentence on joining as CTO: what existed when you arrived, and what was yours to build.</p>
+        </section>
+
+        <section aria-labelledby="built">
+          <h2 id="built">What I built</h2>
+          <p>Filler. One sentence on how the platform, the security work and the matching fit together.</p>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Platform</h3>
+              <p>Filler. The stack, the shape of the data, and one architecture call you would make again.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>The platform's main screen (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 01</span>
+            </figure>
+          </div>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Security hardening</h3>
+              <p>Filler. What you audited, the riskiest hole you closed, and how you keep it closed.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>A security review in progress (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 02</span>
+            </figure>
+          </div>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Job-matching algorithm</h3>
+              <p>Filler. What it scores, how you tested it against real placements, and where it still gets it wrong.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>Match results for one candidate (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 03</span>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <p>Filler. Two or three concrete outcomes with numbers: users, matches, time saved, America Startup 250, what the co-founders rely on you for now.</p>
+        </section>
+
+        <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+             email with the document's name in the subject. Public: swap the
+             link for the file and the label for "Download". -->
+        <section class="documents" aria-labelledby="docs-title">
+          <h2 id="docs-title">Attached documents</h2>
+          <div class="folder">
+            <p class="folder-tab">Work order <span>KC-01</span></p>
+            <ul class="doc-list">
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Platform architecture overview</span>
+                  <span class="doc-meta">PDF · 6 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Platform%20architecture%20overview">Ask me for it<span class="visually-hidden">: Platform architecture overview</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Security hardening checklist</span>
+                  <span class="doc-meta">PDF · 4 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Security%20hardening%20checklist">Ask me for it<span class="visually-hidden">: Security hardening checklist</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Job-matching algorithm: design notes</span>
+                  <span class="doc-meta">PDF · 10 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Job-matching%20algorithm%20design%20notes">Ask me for it<span class="visually-hidden">: Job-matching algorithm design notes</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <nav class="line-nav" aria-label="More projects">
+          <a class="prev-link" href="research.html"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H3M8 1L3 6l5 5"/></svg> Previous: Wireless Institute Research</a>
+          <a class="next-card" href="sibc.html" data-group="sibc">
+            <span class="next-thumb"><img src="../images/scenes/sibc-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
+            <span class="next-text">
+              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title">Student International Business Council</span>
+              <span class="next-line">Project lead on an AWS app and launch plan for Amazon Campus.</span>
+            </span>
+            <span class="next-belt" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="project-aside">
+      <figure class="scene-frame" data-frame="laptop">
+        <div class="frame-body">
+          <!-- browser chrome: three dots and an address are decoration; Hold
+               is a real control (pauses the loop; js/scene.js shows it) -->
+          <div class="frame-chrome">
+            <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="chrome-url" aria-hidden="true">localhost:3000/<span>match</span></span>
+            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
+            </button>
+          </div>
+          <div class="frame-screen">
+            <img src="../images/scenes/kickstart-1440.webp"
+                 srcset="../images/scenes/kickstart-720.webp 720w, ../images/scenes/kickstart-1440.webp 1440w"
+                 sizes="(max-width: 1099px) 100vw, 40vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="A painted scene through a workshop window: Jordan at her desk on a video call with two co-founders, her laptop open to code and a sticky-note flowchart on the wall behind her.">
+            <video data-src="../video/scenes/kickstart.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span class="frame-base" aria-hidden="true"></span>
+      </figure>
+
+      <section class="spec-tag" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>CTO (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: co-founders and who built what</dd></div>
+          <div><dt>Tools</dt><dd>React · Supabase · (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Site posted soon</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 2 of 6</span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" aria-current="page" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="Personal"><span class="visually-hidden">6: Personal</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
+
+<footer class="site-foot">
+  <p class="foot-name">Jordan Boskovich</p>
+  <ul class="foot-links">
+    <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
+    <li><a href="../resume.pdf">Résumé</a></li>
+  </ul>
+</footer>
 </body>
 </html>

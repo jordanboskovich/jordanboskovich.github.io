@@ -1,0 +1,131 @@
+/* ==========================================================
+   SIBC (station 3): a pull-down projector screen with a pull cord,
+   navy accent, faint slide-deck edges, slide-footer readout.
+   Everything else comes from css/project.css.
+   ========================================================== */
+
+/* ---------- Accent and texture ---------- */
+
+[data-scene="sibc"] {
+  --accent: #23407a;          /* the suit and the deck: navy */
+  --accent-glow: #5b86d6;
+  --accent-wash: rgba(70, 110, 190, 0.12);
+  /* a slide sorter: stacked 16:9 slides, edges only */
+  --head-texture:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='232' height='150'%3E%3Cg fill='none' stroke='%2323407a' stroke-opacity='.07'%3E%3Crect x='30' y='30' width='168' height='94.5' rx='3'/%3E%3Cpath d='M25 119V25h168M20 114V20h168' stroke-opacity='.045'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 232px 150px;
+}
+
+/* ---------- Readout: the footer strip of a consulting slide ---------- */
+
+[data-scene="sibc"] .readout {
+  padding: 0.7rem 1.1rem 0.65rem;
+  border-radius: 3px;
+  background: #fffefb;
+  box-shadow:
+    inset 0 3px 0 var(--accent),
+    0 0 0 1px rgba(35, 64, 122, 0.16),
+    0 10px 20px -14px rgba(35, 64, 122, 0.45);
+}
+[data-scene="sibc"] .readout-label {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4d5d7c;
+}
+[data-scene="sibc"] .readout-value {
+  font-weight: 700;
+  color: var(--accent);
+}
+[data-scene="sibc"] .readout-note { color: #5b6680; }
+
+/* ---------- Frame: pull-down projector screen ---------- */
+
+[data-frame="projector"] .frame-body {
+  display: grid;
+  justify-items: center;
+}
+/* the roller case across the top, with end caps */
+.frame-roller {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(0.95rem, 3.2cqi, 1.3rem);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #f3f4f6, #cdd1d8 40%, #8e949e);
+  box-shadow: 0 0 0 1px #7c828c, 0 4px 6px -2px rgba(30, 40, 70, 0.35);
+}
+.frame-roller::before,
+.frame-roller::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: clamp(0.9rem, 3cqi, 1.25rem);
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #3d4a66, #1c2538);
+}
+.frame-roller::before { left: 0; }
+.frame-roller::after { right: 0; }
+
+/* the fabric: matte white, a black masking edge around the picture */
+.frame-sheet {
+  width: 93%;
+  margin-top: -3px;
+  padding: clamp(0.8rem, 2.8cqi, 1.2rem) clamp(0.55rem, 2cqi, 0.85rem) clamp(0.65rem, 2.2cqi, 0.95rem);
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05), transparent 8%, transparent 92%, rgba(0, 0, 0, 0.05)),
+    linear-gradient(to bottom, #f1f0ea, #f8f7f2 30%, #eeede6);
+  box-shadow: 0 14px 26px -16px rgba(30, 40, 70, 0.45);
+}
+[data-frame="projector"] .frame-screen {
+  box-shadow: 0 0 0 3px #1d1f24;
+}
+[data-frame="projector"] .frame-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 30%);
+}
+/* the weighted bottom slat */
+.frame-slat {
+  width: 96%;
+  height: clamp(0.45rem, 1.6cqi, 0.6rem);
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #5b6170, #2f3440);
+  box-shadow: 0 3px 5px -1px rgba(30, 40, 70, 0.35);
+}
+
+/* the pull cord hangs from the slat; its ring is Hold */
+.frame-cord {
+  display: grid;
+  justify-items: center;
+}
+.frame-cord::before {
+  content: "";
+  width: 2px;
+  height: clamp(0.9rem, 3cqi, 1.3rem);
+  background: linear-gradient(to bottom, #4b505b, #8a8f99);
+}
+[data-frame="projector"] .frame-hold {
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: -0.1rem;
+  padding: 0 0.5rem 0.2rem;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+[data-frame="projector"] .hold-led {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 3px #2f3440, 0 1px 2px rgba(30, 40, 70, 0.3);
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+}
+[data-frame="projector"] .frame-hold:hover .hold-led { transform: translateY(2px); }
+[data-frame="projector"] .frame-hold:hover { color: var(--ink); }
+[data-frame="projector"] .frame-hold[aria-pressed="true"] { color: var(--accent); }
+[data-frame="projector"] .frame-hold[aria-pressed="true"] .hold-led {
+  transform: translateY(3px);
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 3px var(--accent), 0 1px 2px rgba(30, 40, 70, 0.3);
+}

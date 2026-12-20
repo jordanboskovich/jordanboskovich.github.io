@@ -4,26 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical Projects · Jordan Boskovich</title>
+<meta name="description" content="Technical projects: Robotic Football (mechanical redesigns, rewiring, automated plays, 2nd at nationals) and plasma physics research at Caltech.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- One request per family: Fontshare's CDN returns the wrong families for a combined request -->
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/project.css">
+<link rel="stylesheet" href="../css/scenes/technical.css">
+<script src="../js/scene.js" defer></script>
 </head>
-<body>
-<main class="page">
-  <div class="page-card">
-    <h1>Technical Projects</h1>
-    <p class="page-summary">Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals.</p>
-    <p class="page-summary">Caltech: plasma physics research intern, building probes and the circuits behind them.</p>
-    <p class="page-note">The full write-up is on its way. Until then, I’m glad to walk you through it.</p>
-    <p class="page-actions">
-      <a class="btn btn-primary" href="mailto:jboskovi@nd.edu">Email me</a>
-      <a class="btn btn-ghost" href="../">Back home</a>
-    </p>
+<body class="project" data-scene="technical">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../">Jordan Boskovich</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="../#work" aria-current="true">Work</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.pdf">Résumé</a></li>
+      <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+  <!-- Shared template (all six project pages): two columns from 1100px, the
+       story on the left; the scene in its frame and the spec tag on the
+       right, sticky. Below 1100px one column: frame, title, tag, body.
+       Per page, only css/scenes/<page>.css and the frame markup change. -->
+  <div class="project-layout">
+    <div class="project-main">
+      <header class="project-intro">
+        <h1>Technical Projects</h1>
+        <p class="project-summary">Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals. Caltech: plasma probes and the circuits behind them.</p>
+        <!-- the outcome, above the fold, set like this page's object -->
+        <p class="readout">
+          <span class="readout-label">Dwg TP-01 · Rev B</span>
+          <span class="readout-value">2nd at nationals · ## probes built</span>
+          <span class="readout-note">filler: the one result that matters</span>
+        </p>
+      </header>
+
+      <div class="project-body">
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>Filler. Two or three sentences on what tied these projects together: hardware that had to work under pressure, on a field or in a vacuum chamber.</p>
+          <p>Filler. One sentence on why you went looking for hands-on work outside class.</p>
+        </section>
+
+        <section aria-labelledby="built">
+          <h2 id="built">What I built</h2>
+          <p>Filler. One sentence on building with your hands in two very different places.</p>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Robotic Football</h3>
+              <p>Filler. The mechanical redesign, the rewiring, and the automated play you are proudest of.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>The robot on the bench before nationals (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 01</span>
+            </figure>
+          </div>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Caltech plasma lab</h3>
+              <p>Filler. The probes you built, the circuits behind them, and what the measurements showed.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>A probe ready for the chamber (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 02</span>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <p>Filler. Two or three concrete outcomes with numbers: 2nd at nationals, plays automated, probes built, data the lab still uses.</p>
+        </section>
+
+        <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+             email with the document's name in the subject. Public: swap the
+             link for the file and the label for "Download". -->
+        <section class="documents" aria-labelledby="docs-title">
+          <h2 id="docs-title">Attached documents</h2>
+          <div class="folder">
+            <p class="folder-tab">Work order <span>TP-01</span></p>
+            <ul class="doc-list">
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Robotic Football: drivetrain redesign notes</span>
+                  <span class="doc-meta">PDF · 6 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Robotic%20Football%20drivetrain%20redesign%20notes">Ask me for it<span class="visually-hidden">: Robotic Football drivetrain redesign notes</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Automated plays: code walkthrough</span>
+                  <span class="doc-meta">PDF · 9 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Automated%20plays%20code%20walkthrough">Ask me for it<span class="visually-hidden">: Automated plays code walkthrough</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Caltech plasma probes: summer talk</span>
+                  <span class="doc-meta">PDF · 16 slides (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Caltech%20plasma%20probes%20summer%20talk">Ask me for it<span class="visually-hidden">: Caltech plasma probes summer talk</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <nav class="line-nav" aria-label="More projects">
+          <a class="prev-link" href="sibc.html"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H3M8 1L3 6l5 5"/></svg> Previous: Student International Business Council</a>
+          <a class="next-card" href="odl.html" data-group="odl">
+            <span class="next-thumb"><img src="../images/scenes/odl-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
+            <span class="next-text">
+              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title">Project Management @ ODL</span>
+              <span class="next-line">An impact tracker for 215+ projects, an Asana sync, and a capacity report.</span>
+            </span>
+            <span class="next-belt" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="project-aside">
+      <figure class="scene-frame" data-frame="night-window">
+        <div class="frame-body">
+          <div class="frame-casing">
+            <span class="casing-lock" aria-hidden="true"></span>
+            <div class="frame-screen">
+            <img src="../images/scenes/technical-1440.webp"
+                 srcset="../images/scenes/technical-720.webp 720w, ../images/scenes/technical-1440.webp 1440w"
+                 sizes="(max-width: 1099px) 100vw, 40vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window.">
+            <video data-src="../video/scenes/technical.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>
+          </div>
+          <!-- the sill's front: a brass switch is the Hold control (js/scene.js shows it) -->
+          <div class="frame-sill">
+            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
+            </button>
+          </div>
+        </div>
+      </figure>
+
+      <section class="spec-tag" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Builder · research intern (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2024 – now · summer 2025 (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: the robotics team and the Caltech lab</dd></div>
+          <div><dt>Tools</dt><dd>CAD · soldering · oscilloscopes (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Video posted soon</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 4 of 6</span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" aria-current="page" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="Personal"><span class="visually-hidden">6: Personal</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
+
+<footer class="site-foot">
+  <p class="foot-name">Jordan Boskovich</p>
+  <ul class="foot-links">
+    <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
+    <li><a href="../resume.pdf">Résumé</a></li>
+  </ul>
+</footer>
 </body>
 </html>

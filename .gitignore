@@ -24,3 +24,6 @@ video/**/frames*/
 
 # Impeccable critique snapshots and live-server state (quote private planning notes)
 .impeccable/
+
+# Local page generator for the six project pages (see DESIGN.md); not published
+tools/
