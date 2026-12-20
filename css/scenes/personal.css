@@ -44,7 +44,7 @@
 
 /* ---------- Frame: a real window with little tied-back curtains ---------- */
 
-.frame-casing {
+[data-frame="curtain-window"] .frame-casing {
   position: relative;
   padding: clamp(1.1rem, 4cqi, 1.6rem) clamp(0.7rem, 2.6cqi, 1.1rem) clamp(0.7rem, 2.6cqi, 1.1rem);
   border-radius: 4px 4px 0 0;
@@ -67,7 +67,7 @@
 }
 
 /* the rod, with round finials, just above the glass */
-.curtain-rod {
+[data-frame="curtain-window"] .curtain-rod {
   position: absolute;
   left: -0.6rem;
   right: -0.6rem;
@@ -78,8 +78,8 @@
   background: linear-gradient(to bottom, #c99868, #8a5f38);
   box-shadow: 0 2px 3px rgba(60, 35, 15, 0.3);
 }
-.curtain-rod::before,
-.curtain-rod::after {
+[data-frame="curtain-window"] .curtain-rod::before,
+[data-frame="curtain-window"] .curtain-rod::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -89,11 +89,11 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #e0b688, #8a5f38 70%);
 }
-.curtain-rod::before { left: -0.3rem; }
-.curtain-rod::after { right: -0.3rem; }
+[data-frame="curtain-window"] .curtain-rod::before { left: -0.3rem; }
+[data-frame="curtain-window"] .curtain-rod::after { right: -0.3rem; }
 
 /* the curtains: gathered fabric with a tiny dot print, tied back */
-.curtain {
+[data-frame="curtain-window"] .curtain {
   position: absolute;
   top: clamp(0.45rem, 1.6cqi, 0.65rem);
   bottom: clamp(0.4rem, 1.6cqi, 0.7rem);
@@ -106,28 +106,50 @@
   filter: drop-shadow(0 3px 4px rgba(90, 30, 50, 0.3));
 }
 /* full at the rod, pinched at the tie, flaring to the sill */
-.curtain:nth-of-type(1) {
+[data-frame="curtain-window"] .curtain-l {
   left: clamp(0.15rem, 0.8cqi, 0.35rem);
   clip-path: polygon(0 0, 100% 0, 78% 22%, 30% 56%, 26% 62%, 52% 82%, 64% 100%, 0 100%);
 }
-.curtain:nth-of-type(2) {
+[data-frame="curtain-window"] .curtain-r {
   right: clamp(0.15rem, 0.8cqi, 0.35rem);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 36% 100%, 48% 82%, 74% 62%, 70% 56%, 22% 22%);
 }
 
-/* the sill: a deep painted ledge in the sunset */
-.frame-sill {
+/* the sill: a painted ledge in the sunset, with a ball of yarn left on it */
+[data-frame="curtain-window"] .frame-sill {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   margin: 0 -3%;
-  padding: 0.35rem 0.6rem 0.4rem;
+  padding: 0.2rem 0.6rem 0.25rem 1rem;
   border-radius: 3px 3px 6px 6px;
   background: linear-gradient(to bottom, #fbf4e8 0 4px, #e6d8c2 4px, #d4c2a6);
   box-shadow:
     inset 0 -2px 0 rgba(0, 0, 0, 0.08),
     0 0 0 1px #b9a98f,
     0 14px 26px -14px rgba(90, 50, 40, 0.45);
+}
+[data-frame="curtain-window"] .sill-yarn {
+  position: relative;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(35deg, transparent 0 3px, rgba(120, 30, 60, 0.28) 3px 4.2px),
+    repeating-linear-gradient(-50deg, transparent 0 4px, rgba(255, 255, 255, 0.3) 4px 5px),
+    radial-gradient(circle at 35% 30%, #f8b8c8, #dc7893 75%);
+  box-shadow: 0 2px 2px rgba(90, 40, 50, 0.25);
+}
+/* the loose end of the yarn, trailing along the ledge */
+[data-frame="curtain-window"] .sill-yarn::after {
+  content: "";
+  position: absolute;
+  left: 80%;
+  bottom: 0.15rem;
+  width: 1.8rem;
+  height: 0.6rem;
+  border-bottom: 1.5px solid #dc7893;
+  border-radius: 0 0 50% 40%;
 }
 /* Hold: a crocheted tag, stitched round the edge */
 [data-frame="curtain-window"] .frame-hold {

@@ -46,7 +46,7 @@
   justify-items: center;
 }
 /* the roller case across the top, with end caps */
-.frame-roller {
+[data-frame="projector"] .frame-roller {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -55,8 +55,8 @@
   background: linear-gradient(to bottom, #f3f4f6, #cdd1d8 40%, #8e949e);
   box-shadow: 0 0 0 1px #7c828c, 0 4px 6px -2px rgba(30, 40, 70, 0.35);
 }
-.frame-roller::before,
-.frame-roller::after {
+[data-frame="projector"] .frame-roller::before,
+[data-frame="projector"] .frame-roller::after {
   content: "";
   position: absolute;
   top: -2px;
@@ -65,11 +65,11 @@
   border-radius: 6px;
   background: linear-gradient(to bottom, #3d4a66, #1c2538);
 }
-.frame-roller::before { left: 0; }
-.frame-roller::after { right: 0; }
+[data-frame="projector"] .frame-roller::before { left: 0; }
+[data-frame="projector"] .frame-roller::after { right: 0; }
 
 /* the fabric: matte white, a black masking edge around the picture */
-.frame-sheet {
+[data-frame="projector"] .frame-sheet {
   width: 93%;
   margin-top: -3px;
   padding: clamp(0.8rem, 2.8cqi, 1.2rem) clamp(0.55rem, 2cqi, 0.85rem) clamp(0.65rem, 2.2cqi, 0.95rem);
@@ -85,7 +85,7 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 30%);
 }
 /* the weighted bottom slat */
-.frame-slat {
+[data-frame="projector"] .frame-slat {
   width: 96%;
   height: clamp(0.45rem, 1.6cqi, 0.6rem);
   border-radius: 3px;
@@ -94,11 +94,11 @@
 }
 
 /* the pull cord hangs from the slat; its ring is Hold */
-.frame-cord {
+[data-frame="projector"] .frame-cord {
   display: grid;
   justify-items: center;
 }
-.frame-cord::before {
+[data-frame="projector"] .frame-cord::before {
   content: "";
   width: 2px;
   height: clamp(0.9rem, 3cqi, 1.3rem);
@@ -124,8 +124,16 @@
 [data-frame="projector"] .frame-hold:hover .hold-led { transform: translateY(2px); }
 [data-frame="projector"] .frame-hold:hover { color: var(--ink); }
 [data-frame="projector"] .frame-hold[aria-pressed="true"] { color: var(--accent); }
+/* held: the cord is pulled down and the ring is filled, unmistakably */
+[data-frame="projector"] .frame-cord::before { transition: height 180ms var(--ease); }
+[data-frame="projector"] .frame-cord:has(.frame-hold[aria-pressed="true"])::before {
+  height: calc(clamp(0.9rem, 3cqi, 1.3rem) + 0.6rem);
+}
 [data-frame="projector"] .frame-hold[aria-pressed="true"] .hold-led {
-  transform: translateY(3px);
-  background: var(--accent-wash);
-  box-shadow: inset 0 0 0 3px var(--accent), 0 1px 2px rgba(30, 40, 70, 0.3);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px #fff, 0 1px 2px rgba(30, 40, 70, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-frame="projector"] .frame-cord::before,
+  [data-frame="projector"] .hold-led { transition: none; }
 }

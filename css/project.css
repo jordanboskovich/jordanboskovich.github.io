@@ -24,9 +24,32 @@
 /* top bar on project pages: Work is where you are */
 .project .menu a[aria-current] { border-bottom-color: currentColor; }
 
+/* every top-bar and footer link gets a 44px hit area without moving the
+   type: an invisible box around the visible text */
+.project .brand,
+.project .menu a,
+.project .foot-links a { position: relative; }
+.project .brand::after,
+.project .menu a::after,
+.project .foot-links a::after {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.35rem;
+}
+
+/* project colours: on project pages a group's colour is its page accent,
+   so the station dots and the belts match the pages they lead to */
+.project [data-group="research"]  { --cap: #5fe3a0; --edge: #2c6e4c; }
+.project [data-group="kickstart"] { --cap: #56b6c2; --edge: #1d6a73; }
+.project [data-group="sibc"]      { --cap: #5b86d6; --edge: #23407a; }
+.project [data-group="technical"] { --cap: #b17cf0; --edge: #6a3ea1; }
+.project [data-group="odl"]       { --cap: #f5c93f; --edge: #7a5600; }
+.project [data-group="personal"]  { --cap: #f28aa5; --edge: #a3405e; }
+
 /* ==========================================================
-   Layout: the story on the left; the scene and the spec tag on the
-   right, sticky (from 1100px). One column below that.
+   Layout. Source order = reading order: intro, scene + tag, story.
+   From 900px: the intro and the story on the left, the scene and the
+   spec tag on the right, sticky. One column below that.
    ========================================================== */
 
 .project-layout {
@@ -34,12 +57,22 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside));
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "intro aside"
+    "body  aside";
   align-items: start;
-  gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  column-gap: clamp(2.5rem, 4.5vw, 4.5rem);
   max-width: var(--wrap);
   margin: 0 auto;
   padding: clamp(1.5rem, 3vw, 2.75rem) var(--gutter) clamp(3rem, 6vw, 5rem);
 }
+.project-intro { grid-area: intro; }
+.project-body { grid-area: body; }
+.project-aside { grid-area: aside; }
+/* one-column pieces: hidden while the sticky column shows the full tag */
+.spec-slim,
+.spec-tag-end { display: none; }
 /* the page's texture, behind the top of the page only, fading out downward */
 .project-layout::before {
   content: "";
@@ -53,7 +86,8 @@
   pointer-events: none;
 }
 
-.project-main { min-width: 0; }
+.project-intro,
+.project-body { min-width: 0; }
 
 .project-aside {
   display: grid;
@@ -61,7 +95,7 @@
   min-width: 0;
 }
 /* sticky only where the whole column fits in the window */
-@media (min-width: 1100px) and (min-height: 700px) {
+@media (min-width: 900px) and (min-height: 700px) {
   .project-aside {
     position: sticky;
     top: 1.5rem;
@@ -102,6 +136,7 @@
   font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
+  text-wrap: balance;
 }
 .readout-note { grid-column: 2; font-size: 0.75rem; }
 
@@ -146,11 +181,12 @@
   /* the loop of twine: through the hole and off the tag's edge */
   content: "";
   position: absolute;
+  /* short enough to stay on the tag, not loose in the gutter */
   right: 0.3rem;
   top: 50%;
-  width: 2.1rem;
-  height: 1.55rem;
-  margin-top: -0.95rem;
+  width: 1.45rem;
+  height: 1.35rem;
+  margin-top: -0.85rem;
   border: 2.5px solid #a98352;
   border-right-color: transparent;
   border-radius: 50%;
@@ -207,12 +243,13 @@
   padding: 0;
   list-style: none;
 }
+/* each dot is a full 44px target */
 .stations a {
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 2.25rem;
-  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
 }
 .stations a::before {
   content: "";
@@ -285,6 +322,13 @@
 }
 .frame-hold[hidden] { display: none; }
 .hold-led { flex: none; }
+/* the frames are dark, wooden or busy: give the focus ring a light halo
+   so it reads on any of them */
+.scene-frame .frame-hold:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
 
 /* ==========================================================
    Body: reading width, under the title
@@ -395,10 +439,12 @@
   line-height: 1.35;
   text-wrap: balance;
 }
+/* the stamp sits on the print's bottom corner, clear of the photo and of
+   any clip or tape at the top */
 .print-stamp {
   position: absolute;
-  right: 0.9rem;
-  top: 0.95rem;
+  right: -0.6rem;
+  bottom: -0.55rem;
   padding: 0.2rem 0.45rem;
   border: 2px solid currentColor;
   border-radius: 4px;
@@ -524,6 +570,24 @@
 }
 .doc-ask:hover { background: var(--ink); color: var(--cream); }
 .doc-ask:focus-visible { border-radius: 999px; }
+/* the envelope says what the button does: it opens an email */
+.mail-glyph {
+  flex: none;
+  width: 1.05rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.folder-note {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.folder-note a { color: var(--ink); text-underline-offset: 0.2em; }
 
 /* ---------- Line nav: previous (stations 2–6) and next on the line ---------- */
 
@@ -624,6 +688,115 @@
 @media (prefers-reduced-motion: no-preference) {
   .next-card:hover .next-belt { animation: belt-run 900ms linear infinite; }
 }
+
+/* ---------- End of the line (station 6): the shipping dock ---------- */
+
+.dock {
+  position: relative;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  padding: clamp(1.4rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) 2.6rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0, var(--accent-wash), transparent 70%),
+    #fffaf0;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px -12px rgba(92, 64, 34, 0.35);
+  overflow: hidden;
+}
+.project-body > section.dock { margin-top: clamp(3.5rem, 7vw, 5rem); }
+.dock h2 { text-wrap: balance; }
+.dock > p:not(.dock-address) { max-width: 34rem; font-size: 1.0625rem; text-wrap: pretty; }
+.dock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.dock-email,
+.dock-resume {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 160ms var(--ease);
+}
+.dock-email { background: var(--accent); color: #fff; }
+.dock-email:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
+.dock-resume { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); color: var(--ink); }
+.dock-resume:hover { background: var(--ink); color: var(--cream); }
+.dock-email:focus-visible,
+.dock-resume:focus-visible { border-radius: 999px; }
+.dock-address {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+/* the belt ends here: it runs into a buffer stop on the right */
+.dock-belt { --cap: var(--accent-glow); right: 2.25rem; }
+.dock::after {
+  content: "";
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0;
+  width: 1.1rem;
+  height: 1.6rem;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(to bottom, #5a5148, #2e2924);
+  box-shadow: inset 0 3px 0 var(--accent-glow);
+}
+.restart-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-underline-offset: 0.2em;
+}
+.restart-link:hover { color: var(--ink); }
+.restart-link svg {
+  width: 1.15rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dock + .line-nav { margin-top: 1rem; }
+
+/* ---------- One column only: the slim tag above the story ---------- */
+
+/* a stub torn from the spec tag: same paper, same engraved labels */
+.spec-slim {
+  padding: 0.7rem 1rem 0.65rem;
+  border-radius: 10px;
+  background: #fffaf0;
+  box-shadow: 0 0 0 1px var(--line), 0 6px 14px -10px rgba(92, 64, 34, 0.35);
+}
+.spec-slim dl { display: grid; gap: 0.3rem; margin: 0; }
+.spec-slim dl > div {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.spec-slim dt,
+.slim-station {
+  padding-top: 0.15rem;
+  font: 500 0.75rem/1.35 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--engrave);
+}
+.spec-slim dd { margin: 0; line-height: 1.45; }
+.slim-station {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1.5px dashed color-mix(in srgb, var(--engrave) 40%, transparent);
+}
 @keyframes belt-run {
   from { background-position: 0 0, 0 0; }
   to   { background-position: 14px 0, 0 0; }
@@ -633,22 +806,20 @@
    Responsive
    ========================================================== */
 
-/* under 1100px: one column. The scene first, then the title and readout,
-   the spec tag, then the body. The two columns dissolve (display: contents)
-   so their pieces can be reordered. */
-@media (max-width: 1099px) {
+/* under 900px: one column, in source order. Title, the scene, the slim
+   tag, the story; the full tag (with the station dots) after the article. */
+@media (max-width: 899px) {
   .project-layout {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: clamp(1.75rem, 5vw, 2.5rem);
+    gap: clamp(1.5rem, 5vw, 2.25rem);
   }
-  .project-main,
-  .project-aside { display: contents; }
-  .scene-frame { order: 0; width: min(100%, 40rem); }
-  .project-intro { order: 1; }
-  .spec-tag { order: 2; max-width: 34rem; }
-  .project-body { order: 3; margin-top: clamp(0.5rem, 3vw, 1.5rem); }
+  .scene-frame { width: min(100%, 40rem); }
+  .spec-tag-aside { display: none; }
+  .spec-slim { display: block; max-width: 34rem; }
+  .spec-tag-end { display: block; max-width: 34rem; margin-top: clamp(3rem, 6vw, 4rem); }
+  .project-body { margin-top: clamp(0.25rem, 2vw, 1rem); }
 }
 
 @media (max-width: 600px) {

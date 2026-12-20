@@ -59,27 +59,30 @@
     0 0 0 5px #9da2a8,
     0 16px 28px -14px rgba(40, 40, 40, 0.4);
 }
-/* the column header strips, as in the painting */
-.board-heads {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.35rem, 1.4cqi, 0.6rem);
-  margin-bottom: clamp(1.3rem, 4cqi, 1.7rem);
-}
-.board-heads span {
-  padding: 0.3rem 0.55rem;
+/* the board's Done lane: a green header strip, and the scene is the card
+   that just landed in it */
+[data-frame="kanban"] .board-heads {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.1rem, 3.4cqi, 1.4rem);
+  padding: 0.3rem 0.6rem;
   border-radius: 3px;
-  background: #ef9a7a;
-  color: #4a2414;
+  background: #a9d48a;
+  color: #24401a;
   font: 500 0.75rem/1.2 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.board-heads span:nth-child(2) { background: var(--accent-glow); color: #4d3800; }
-.board-heads span:nth-child(3) { background: #a9d48a; color: #24401a; }
+[data-frame="kanban"] .head-count {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
 
 /* the card: paper with a yellow band, held by two strips of tape */
-.frame-card {
+[data-frame="kanban"] .frame-card {
   position: relative;
   padding: clamp(0.5rem, 1.8cqi, 0.75rem);
   padding-top: clamp(0.8rem, 2.8cqi, 1.1rem);
@@ -89,23 +92,25 @@
   box-shadow: 0 1px 1px rgba(60, 50, 20, 0.2), 0 8px 16px -8px rgba(60, 50, 20, 0.35);
   transform: rotate(-0.7deg);
 }
-.card-tape {
+[data-frame="kanban"] .card-tape {
   position: absolute;
   top: -0.55rem;
   z-index: 2;
   width: clamp(3.25rem, 11cqi, 4.25rem);
   height: 1.5rem;
-  background: rgba(247, 236, 200, 0.82);
-  box-shadow: 0 1px 2px rgba(90, 70, 30, 0.15);
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.35), transparent 60%),
+    rgba(236, 219, 168, 0.92);
+  box-shadow: 0 1px 2px rgba(90, 70, 30, 0.25);
   clip-path: polygon(3% 0, 97% 5%, 100% 32%, 96% 64%, 100% 100%, 2% 95%, 0 66%, 3% 35%);
 }
-.card-tape:nth-of-type(1) { left: -0.9rem; transform: rotate(-30deg); }
-.card-tape:nth-of-type(2) { right: -0.9rem; transform: rotate(27deg); }
+[data-frame="kanban"] .card-tape:nth-of-type(1) { left: -0.9rem; transform: rotate(-30deg); }
+[data-frame="kanban"] .card-tape:nth-of-type(2) { right: -0.9rem; transform: rotate(27deg); }
 [data-frame="kanban"] .frame-screen { border-radius: 2px; }
 [data-frame="kanban"] .frame-glass { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
 
 /* the marker tray, with a marker and a sticky note that is Hold */
-.board-tray {
+[data-frame="kanban"] .board-tray {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -115,7 +120,7 @@
   border-radius: 0 0 8px 8px;
   background: linear-gradient(to bottom, transparent 55%, #c7cbcf 55%, #aeb3b8);
 }
-.tray-marker {
+[data-frame="kanban"] .tray-marker {
   width: clamp(4rem, 15cqi, 5.5rem);
   height: 0.75rem;
   margin-bottom: 0.35rem;

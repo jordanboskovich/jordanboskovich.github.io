@@ -43,12 +43,21 @@
 
   document.addEventListener("visibilitychange", sync);
 
-  if (hold) {
+  // the visible word says what pressing does next: Hold while it runs,
+  // Play once it is held (the accessible name stays "Hold animation",
+  // with aria-pressed carrying the state)
+  var holdLabel = hold && hold.querySelector(".hold-label");
+  function showHold() {
     hold.setAttribute("aria-pressed", String(held));
+    if (holdLabel) holdLabel.textContent = held ? "Play" : "Hold";
+  }
+
+  if (hold) {
+    showHold();
     hold.hidden = false;
     hold.addEventListener("click", function () {
       held = !held;
-      hold.setAttribute("aria-pressed", String(held));
+      showHold();
       try { sessionStorage.setItem(HOLD_KEY, held ? "1" : "0"); } catch (e) {}
       sync();
     });

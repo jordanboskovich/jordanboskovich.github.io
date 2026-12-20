@@ -52,7 +52,7 @@
 
 /* the window: painted trim like the frames in the painting, a moulded
    edge around the glass, and a brass sash lock on the top rail */
-.frame-casing {
+[data-frame="night-window"] .frame-casing {
   position: relative;
   padding: clamp(0.7rem, 2.6cqi, 1.1rem);
   border-radius: 4px;
@@ -65,7 +65,7 @@
     0 2px 0 #aaa69c;
 }
 /* the moulding: a step down to the glass */
-.frame-casing::before {
+[data-frame="night-window"] .frame-casing::before {
   content: "";
   position: absolute;
   inset: clamp(0.35rem, 1.3cqi, 0.55rem);
@@ -73,13 +73,29 @@
   box-shadow: inset 0 0 0 1px rgba(120, 112, 98, 0.45), inset 1px 2px 0 rgba(255, 255, 255, 0.7);
   pointer-events: none;
 }
-.casing-lock {
+/* the meeting rail: where the lower sash overlaps the upper one, a
+   quarter of the way up the glass. The brass sash lock sits on it. */
+[data-frame="night-window"] .casing-rail {
+  position: absolute;
+  left: clamp(0.35rem, 1.3cqi, 0.55rem);
+  right: clamp(0.35rem, 1.3cqi, 0.55rem);
+  bottom: calc(clamp(0.7rem, 2.6cqi, 1.1rem) + 24%);
+  z-index: 2;
+  height: clamp(0.5rem, 1.7cqi, 0.7rem);
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(to right, #d4d0c8, #e9e6df 50%, #d4d0c8);
+  box-shadow:
+    0 1px 0 #aaa69c,
+    0 3px 5px rgba(10, 8, 30, 0.45),
+    inset 0 -1px 0 rgba(120, 112, 98, 0.45);
+}
+[data-frame="night-window"] .casing-lock {
   position: absolute;
   left: 50%;
-  top: clamp(0.15rem, 0.7cqi, 0.3rem);
-  z-index: 2;
+  top: -35%;
   width: clamp(1.6rem, 6cqi, 2.2rem);
-  height: clamp(0.4rem, 1.4cqi, 0.55rem);
+  height: 170%;
   transform: translateX(-50%);
   border-radius: 3px;
   background: linear-gradient(to bottom, #f2d48c, #b98d3a);
@@ -94,11 +110,12 @@
   background:
     linear-gradient(115deg, transparent 52%, rgba(255, 255, 255, 0.07) 52% 58%, transparent 58% 63%, rgba(255, 255, 255, 0.05) 63% 65%, transparent 65%),
     linear-gradient(to bottom, rgba(120, 110, 200, 0.12), transparent 40%);
-  box-shadow: inset 0 0 18px rgba(10, 8, 30, 0.45);
+  /* night: the cold edge of dark glass against the warm room */
+  box-shadow: inset 0 0 18px rgba(10, 8, 30, 0.45), inset 0 0 0 1px rgba(150, 170, 255, 0.28), inset 0 0 6px rgba(120, 140, 230, 0.35);
 }
 
 /* the sill: a lamp-lit wooden ledge, deeper than the sash */
-.frame-sill {
+[data-frame="night-window"] .frame-sill {
   position: relative;
   display: flex;
   justify-content: flex-end;

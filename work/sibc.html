@@ -35,33 +35,93 @@
 </header>
 
 <main id="content" tabindex="-1">
-  <!-- Shared template (all six project pages): two columns from 1100px, the
-       story on the left; the scene in its frame and the spec tag on the
-       right, sticky. Below 1100px one column: frame, title, tag, body.
-       Per page, only css/scenes/<page>.css and the frame markup change. -->
+  <!-- Shared template (all six project pages). Source order is reading
+       order: title, scene, story. From 900px two columns: the intro and the
+       story on the left, the scene and the spec tag on the right, sticky.
+       Below 900px one column: title, scene, a slim tag, the story, then the
+       full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
-    <div class="project-main">
-      <header class="project-intro">
-        <h1>Student International Business Council</h1>
-        <p class="project-summary">Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.</p>
-        <!-- the outcome, above the fold, set like this page's object -->
-        <p class="readout">
-          <span class="readout-label">Slide 01 · Confidential</span>
-          <span class="readout-value">## students reached · # campuses in plan</span>
-          <span class="readout-note">filler: the one result that matters</span>
-        </p>
-      </header>
+    <header class="project-intro">
+      <h1>Student International Business Council</h1>
+      <p class="project-summary">Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.</p>
+      <!-- the outcome, above the fold, set like this page's object -->
+      <p class="readout">
+        <span class="readout-label">Slide 01 · Summary</span>
+        <span class="readout-value">## students reached · # campuses in plan</span>
+        <span class="readout-note">filler: the one result that matters</span>
+      </p>
+    </header>
 
-      <div class="project-body">
-        <section aria-labelledby="problem">
-          <h2 id="problem">The problem</h2>
+    <div class="project-aside">
+      <figure class="scene-frame" data-frame="projector">
+        <div class="frame-body">
+          <span class="frame-roller" aria-hidden="true"></span>
+          <div class="frame-sheet">
+            <div class="frame-screen">
+            <img src="../images/scenes/sibc-1440.webp"
+                 srcset="../images/scenes/sibc-720.webp 720w, ../images/scenes/sibc-1440.webp 1440w"
+                 sizes="(max-width: 899px) 100vw, 45vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her.">
+            <video data-src="../video/scenes/sibc.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>
+          </div>
+          <span class="frame-slat" aria-hidden="true"></span>
+          <!-- the pull cord's ring is the Hold control (js/scene.js shows it) -->
+          <div class="frame-cord">
+            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
+            </button>
+          </div>
+        </div>
+      </figure>
+
+      <section class="spec-tag spec-tag-aside" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: team size and the client contacts</dd></div>
+          <div><dt>Tools</dt><dd>AWS · market research · slides (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Deck on request</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 3 of 6</span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" aria-current="page" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="About"><span class="visually-hidden">6: About</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+    </div>
+
+    <!-- one column only: the two lines that matter, then the story;
+         the full tag follows the article -->
+    <div class="spec-slim">
+      <dl>
+        <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
+        <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
+      </dl>
+      <p class="slim-station">Station 3 of 6 · Student International Business Council</p>
+    </div>
+
+    <div class="project-body">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
           <p>Filler. Two or three sentences on the brief Amazon brought to SIBC: who Amazon Campus is for, what was missing, and what a student team could add.</p>
           <p>Filler. One sentence on your earlier Amazon, McKinsey and Bosch projects, and why they led to this one.</p>
-        </section>
+      </section>
 
-        <section aria-labelledby="built">
-          <h2 id="built">What I built</h2>
-          <p>Filler. One sentence on leading the client project while co-leading a division.</p>
+      <section aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <p>Filler. One sentence on leading the client project while co-leading a division.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
@@ -88,28 +148,28 @@
               <span class="print-stamp" aria-hidden="true">Inspected · 02</span>
             </figure>
           </div>
-        </section>
+      </section>
 
         <section aria-labelledby="results">
           <h2 id="results">Results</h2>
           <p>Filler. Two or three concrete outcomes with numbers: what Amazon adopted, students reached, members trained, projects delivered.</p>
         </section>
 
-        <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
-             email with the document's name in the subject. Public: swap the
-             link for the file and the label for "Download". -->
-        <section class="documents" aria-labelledby="docs-title">
-          <h2 id="docs-title">Attached documents</h2>
-          <div class="folder">
-            <p class="folder-tab">Work order <span>SI-01</span></p>
-            <ul class="doc-list">
+      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+           email with the document's name in the subject. Public: swap the
+           link for the file and the label for "Download". -->
+      <section class="documents" aria-labelledby="docs-title">
+        <h2 id="docs-title">Attached documents</h2>
+        <div class="folder">
+          <p class="folder-tab">Work order <span>SI-01</span></p>
+          <ul class="doc-list">
               <li class="doc">
                 <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
                 <span class="doc-text">
                   <span class="doc-name">Amazon Campus: launch plan</span>
                   <span class="doc-meta">PDF · 24 slides (filler)</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Amazon%20Campus%20launch%20plan">Ask me for it<span class="visually-hidden">: Amazon Campus launch plan</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Amazon%20Campus%20launch%20plan"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Amazon Campus launch plan (opens an email)</span></a>
               </li>
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
@@ -117,7 +177,7 @@
                   <span class="doc-name">AWS app: proposal</span>
                   <span class="doc-meta">PDF · 12 pages (filler)</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20AWS%20app%20proposal">Ask me for it<span class="visually-hidden">: AWS app proposal</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20AWS%20app%20proposal"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: AWS app proposal (opens an email)</span></a>
               </li>
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
@@ -125,11 +185,36 @@
                   <span class="doc-name">Tech division: project playbook</span>
                   <span class="doc-meta">PDF · 8 pages (filler)</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Tech%20division%20project%20playbook">Ask me for it<span class="visually-hidden">: Tech division project playbook</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Tech%20division%20project%20playbook"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Tech division project playbook (opens an email)</span></a>
               </li>
-            </ul>
-          </div>
-        </section>
+          </ul>
+        </div>
+        <p class="folder-note">Each button opens an email to <a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a> with the document's name filled in.</p>
+      </section>
+
+      <section class="spec-tag spec-tag-end" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: team size and the client contacts</dd></div>
+          <div><dt>Tools</dt><dd>AWS · market research · slides (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Deck on request</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 3 of 6<span class="station-name"> · Student International Business Council</span></span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" aria-current="page" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="About"><span class="visually-hidden">6: About</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
 
         <nav class="line-nav" aria-label="More projects">
           <a class="prev-link" href="kickstart.html"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H3M8 1L3 6l5 5"/></svg> Previous: Kickstart Careers</a>
@@ -143,57 +228,6 @@
             <span class="next-belt" aria-hidden="true"></span>
           </a>
         </nav>
-      </div>
-    </div>
-
-    <div class="project-aside">
-      <figure class="scene-frame" data-frame="projector">
-        <div class="frame-body">
-          <span class="frame-roller" aria-hidden="true"></span>
-          <div class="frame-sheet">
-            <div class="frame-screen">
-            <img src="../images/scenes/sibc-1440.webp"
-                 srcset="../images/scenes/sibc-720.webp 720w, ../images/scenes/sibc-1440.webp 1440w"
-                 sizes="(max-width: 1099px) 100vw, 40vw"
-                 width="1440" height="810" fetchpriority="high"
-                 alt="A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her.">
-            <video data-src="../video/scenes/sibc.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            <span class="frame-glass" aria-hidden="true"></span>
-          </div>
-          </div>
-          <span class="frame-slat" aria-hidden="true"></span>
-          <!-- the pull cord's ring is the Hold control (js/scene.js shows it) -->
-          <div class="frame-cord">
-            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
-              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
-            </button>
-          </div>
-        </div>
-      </figure>
-
-      <section class="spec-tag" aria-label="Project details">
-        <span class="spec-hole" aria-hidden="true"></span>
-        <dl class="spec-list">
-          <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: team size and the client contacts</dd></div>
-          <div><dt>Tools</dt><dd>AWS · market research · slides (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Deck on request</dd></div>
-        </dl>
-        <div class="spec-foot">
-          <span>Station 3 of 6</span>
-          <nav aria-label="Stations">
-            <ol class="stations">
-              <li><a href="research.html" data-group="research" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
-              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
-              <li><a href="sibc.html" data-group="sibc" aria-current="page" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
-              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
-              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
-              <li><a href="../about.html" data-group="personal" title="Personal"><span class="visually-hidden">6: Personal</span></a></li>
-            </ol>
-          </nav>
-        </div>
-      </section>
     </div>
   </div>
 </main>

@@ -35,33 +35,95 @@
 </header>
 
 <main id="content" tabindex="-1">
-  <!-- Shared template (all six project pages): two columns from 1100px, the
-       story on the left; the scene in its frame and the spec tag on the
-       right, sticky. Below 1100px one column: frame, title, tag, body.
-       Per page, only css/scenes/<page>.css and the frame markup change. -->
+  <!-- Shared template (all six project pages). Source order is reading
+       order: title, scene, story. From 900px two columns: the intro and the
+       story on the left, the scene and the spec tag on the right, sticky.
+       Below 900px one column: title, scene, a slim tag, the story, then the
+       full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
-    <div class="project-main">
-      <header class="project-intro">
-        <h1>Wireless Institute Research</h1>
-        <p class="project-summary">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</p>
-        <!-- the outcome, above the fold, set like this page's object -->
-        <p class="readout">
-          <span class="readout-label">Readout</span>
-          <span class="readout-value">## sensors · #,### h logged</span>
-          <span class="readout-note">filler: the one result that matters</span>
-        </p>
-      </header>
+    <header class="project-intro">
+      <h1>Wireless Institute Research</h1>
+      <p class="project-summary">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</p>
+      <!-- the outcome, above the fold, set like this page's object -->
+      <p class="readout">
+        <span class="readout-label">CH1 · RH-01</span>
+        <span class="readout-value">## sensors · #,### h logged</span>
+        <span class="readout-note">filler: the one result that matters</span>
+      </p>
+    </header>
 
-      <div class="project-body">
-        <section aria-labelledby="problem">
-          <h2 id="problem">The problem</h2>
+    <div class="project-aside">
+      <figure class="scene-frame" data-frame="monitor">
+        <div class="frame-body">
+          <div class="frame-screen">
+            <img src="../images/scenes/research-1440.webp"
+                 srcset="../images/scenes/research-720.webp 720w, ../images/scenes/research-1440.webp 1440w"
+                 sizes="(max-width: 899px) 100vw, 45vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="A painted scene through a workshop window: Jordan at a wooden lab bench wiring a small single-board computer, with her iced coffee nearby and a monitor showing a green spectrum trace behind.">
+            <video data-src="../video/scenes/research.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>
+          <!-- instrument panel: the trace and knobs are decoration; Hold is a
+               real control (pauses the loop; js/scene.js shows it) -->
+          <div class="frame-panel">
+            <svg class="frame-trace" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 34 L14 33 L20 32 L24 30 L27 24 L29 9 L31 22 L34 29 L40 31 L48 30 L52 27 L54 21 L56 28 L62 32 L80 33"/>
+            </svg>
+            <span class="control" aria-hidden="true"><span class="knob"></span><span class="knob-label">Freq</span></span>
+            <span class="control" aria-hidden="true"><span class="knob knob-b"></span><span class="knob-label">Span</span></span>
+            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
+            </button>
+          </div>
+        </div>
+      </figure>
+
+      <section class="spec-tag spec-tag-aside" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
+          <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Code posted soon</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 1 of 6</span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" aria-current="page" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="About"><span class="visually-hidden">6: About</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+    </div>
+
+    <!-- one column only: the two lines that matter, then the story;
+         the full tag follows the article -->
+    <div class="spec-slim">
+      <dl>
+        <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
+        <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+      </dl>
+      <p class="slim-station">Station 1 of 6 · Wireless Institute Research</p>
+    </div>
+
+    <div class="project-body">
+      <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
           <p>Filler. Two or three sentences on the question RadioHound set out to answer: what goes unmeasured in the radio spectrum, who needs that data, and why the existing tools fell short.</p>
           <p>Filler. One sentence on where you came in, and what you were trusted to own from the start.</p>
-        </section>
+      </section>
 
-        <section aria-labelledby="built">
-          <h2 id="built">What I built</h2>
-          <p>Filler. One sentence tying the three pieces together.</p>
+      <section aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <p>Filler. One sentence tying the three pieces together.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
@@ -101,28 +163,28 @@
               <span class="print-stamp" aria-hidden="true">Inspected · 03</span>
             </figure>
           </div>
-        </section>
+      </section>
 
         <section aria-labelledby="results">
           <h2 id="results">Results</h2>
           <p>Filler. Two or three concrete outcomes with numbers: sensors deployed, hours of data, a speed-up, a paper or poster, who uses the library now.</p>
         </section>
 
-        <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
-             email with the document's name in the subject. Public: swap the
-             link for the file and the label for "Download". -->
-        <section class="documents" aria-labelledby="docs-title">
-          <h2 id="docs-title">Attached documents</h2>
-          <div class="folder">
-            <p class="folder-tab">Work order <span>RH-01</span></p>
-            <ul class="doc-list">
+      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+           email with the document's name in the subject. Public: swap the
+           link for the file and the label for "Download". -->
+      <section class="documents" aria-labelledby="docs-title">
+        <h2 id="docs-title">Attached documents</h2>
+        <div class="folder">
+          <p class="folder-tab">Work order <span>RH-01</span></p>
+          <ul class="doc-list">
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
                 <span class="doc-text">
                   <span class="doc-name">RadioHound client library: design notes</span>
                   <span class="doc-meta">PDF · 8 pages (filler)</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20RadioHound%20client%20library%20design%20notes">Ask me for it<span class="visually-hidden">: RadioHound client library design notes</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20RadioHound%20client%20library%20design%20notes"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: RadioHound client library design notes (opens an email)</span></a>
               </li>
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
@@ -130,7 +192,7 @@
                   <span class="doc-name">Ray-tracing study: research poster</span>
                   <span class="doc-meta">PDF · 1 page (filler)</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Ray-tracing%20study%20research%20poster">Ask me for it<span class="visually-hidden">: Ray-tracing study research poster</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Ray-tracing%20study%20research%20poster"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Ray-tracing study research poster (opens an email)</span></a>
               </li>
               <li class="doc">
                 <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
@@ -138,11 +200,36 @@
                   <span class="doc-name">Key-fob dashboard: lab demo slides</span>
                   <span class="doc-meta">PDF · 12 slides (filler)</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Key-fob%20dashboard%20lab%20demo%20slides">Ask me for it<span class="visually-hidden">: Key-fob dashboard lab demo slides</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Key-fob%20dashboard%20lab%20demo%20slides"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Key-fob dashboard lab demo slides (opens an email)</span></a>
               </li>
-            </ul>
-          </div>
-        </section>
+          </ul>
+        </div>
+        <p class="folder-note">Each button opens an email to <a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a> with the document's name filled in.</p>
+      </section>
+
+      <section class="spec-tag spec-tag-end" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
+          <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Code posted soon</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 1 of 6<span class="station-name"> · Wireless Institute Research</span></span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" aria-current="page" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="About"><span class="visually-hidden">6: About</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
 
         <nav class="line-nav" aria-label="More projects">
           <a class="next-card" href="kickstart.html" data-group="kickstart">
@@ -155,59 +242,6 @@
             <span class="next-belt" aria-hidden="true"></span>
           </a>
         </nav>
-      </div>
-    </div>
-
-    <div class="project-aside">
-      <figure class="scene-frame" data-frame="monitor">
-        <div class="frame-body">
-          <div class="frame-screen">
-            <img src="../images/scenes/research-1440.webp"
-                 srcset="../images/scenes/research-720.webp 720w, ../images/scenes/research-1440.webp 1440w"
-                 sizes="(max-width: 1099px) 100vw, 40vw"
-                 width="1440" height="810" fetchpriority="high"
-                 alt="A painted scene through a workshop window: Jordan at a wooden lab bench wiring a small single-board computer, with her iced coffee nearby and a monitor showing a green spectrum trace behind.">
-            <video data-src="../video/scenes/research.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            <span class="frame-glass" aria-hidden="true"></span>
-          </div>
-          <!-- instrument panel: the trace and knobs are decoration; Hold is a
-               real control (pauses the loop; js/scene.js shows it) -->
-          <div class="frame-panel">
-            <svg class="frame-trace" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 34 L14 33 L20 32 L24 30 L27 24 L29 9 L31 22 L34 29 L40 31 L48 30 L52 27 L54 21 L56 28 L62 32 L80 33"/>
-            </svg>
-            <span class="control" aria-hidden="true"><span class="knob"></span><span class="knob-label">Freq</span></span>
-            <span class="control" aria-hidden="true"><span class="knob knob-b"></span><span class="knob-label">Span</span></span>
-            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
-              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
-            </button>
-          </div>
-        </div>
-      </figure>
-
-      <section class="spec-tag" aria-label="Project details">
-        <span class="spec-hole" aria-hidden="true"></span>
-        <dl class="spec-list">
-          <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
-          <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Code posted soon</dd></div>
-        </dl>
-        <div class="spec-foot">
-          <span>Station 1 of 6</span>
-          <nav aria-label="Stations">
-            <ol class="stations">
-              <li><a href="research.html" data-group="research" aria-current="page" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
-              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
-              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
-              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
-              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
-              <li><a href="../about.html" data-group="personal" title="Personal"><span class="visually-hidden">6: Personal</span></a></li>
-            </ol>
-          </nav>
-        </div>
-      </section>
     </div>
   </div>
 </main>
