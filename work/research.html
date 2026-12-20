@@ -4,25 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wireless Institute Research · Jordan Boskovich</title>
+<meta name="description" content="RadioHound at Notre Dame's Wireless Institute: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- One request per family: Fontshare's CDN returns the wrong families for a combined request -->
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/project.css">
+<script src="../js/scene.js" defer></script>
 </head>
-<body>
-<main class="page">
-  <div class="page-card">
-    <h1>Wireless Institute Research</h1>
-    <p class="page-summary">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</p>
-    <p class="page-note">The full write-up is on its way. Until then, I’m glad to walk you through it.</p>
-    <p class="page-actions">
-      <a class="btn btn-primary" href="mailto:jboskovi@nd.edu">Email me</a>
-      <a class="btn btn-ghost" href="../">Back home</a>
-    </p>
+<body class="project" data-scene="research">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../">Jordan Boskovich</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li><a href="../#work">Work</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../resume.pdf">Résumé</a></li>
+      <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+  <!-- Header: title, summary and spec tag on the left; the scene in its frame
+       on the right (first on phones). The frame is swappable: data-frame picks
+       its look in css/project.css (monitor, laptop, projector, kanban,
+       night-window, curtain-window). -->
+  <header class="project-head">
+    <div class="project-head-inner">
+      <div class="project-intro">
+        <h1>Wireless Institute Research</h1>
+        <p class="project-summary">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</p>
+
+        <section class="spec-tag" aria-label="Project details">
+          <span class="spec-hole" aria-hidden="true"></span>
+          <dl class="spec-list">
+            <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
+            <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+            <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
+            <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
+            <div><dt>Links</dt><dd><span class="pending-link">Code</span> <span class="pending-link">Poster</span> <span class="spec-soon">links to come</span></dd></div>
+          </dl>
+          <p class="spec-foot"><span>Station 1 of 6</span><span class="spec-code" aria-hidden="true"></span></p>
+        </section>
+      </div>
+
+      <figure class="scene-frame" data-frame="monitor">
+        <div class="frame-body">
+          <div class="frame-screen">
+            <img src="../images/scenes/research-1440.webp"
+                 srcset="../images/scenes/research-720.webp 720w, ../images/scenes/research-1440.webp 1440w"
+                 sizes="(max-width: 900px) 100vw, 40vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="A painted scene through a workshop window: Jordan at a wooden lab bench wiring a small single-board computer, with an iced coffee nearby and a monitor showing a green spectrum trace behind.">
+            <video data-src="../video/scenes/research.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>
+          <!-- instrument controls: decoration only -->
+          <div class="frame-panel" aria-hidden="true">
+            <svg class="frame-trace" viewBox="0 0 80 40" preserveAspectRatio="none">
+              <path d="M0 34 L14 33 L20 32 L24 30 L27 24 L29 9 L31 22 L34 29 L40 31 L48 30 L52 27 L54 21 L56 28 L62 32 L80 33"/>
+            </svg>
+            <span class="control"><span class="knob"></span><span class="knob-label">Freq</span></span>
+            <span class="control"><span class="knob knob-b"></span><span class="knob-label">Span</span></span>
+            <span class="control"><span class="knob knob-c"></span><span class="knob-label">Gain</span></span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <div class="project-body">
+    <section class="prose" aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <p>Filler. Two or three sentences on the question RadioHound set out to answer: what goes unmeasured in the radio spectrum, who needs that data, and why the existing tools fell short.</p>
+      <p>Filler. One sentence on where you came in, and what you were trusted to own from the start.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="built">
+      <h2 id="built">What I built</h2>
+      <p>Filler. The Python client library: what it wraps, who calls it, and one design decision you would defend in an interview.</p>
+      <p>Filler. The key-fob dashboard: what someone sees at a glance, and the hardest part of getting live sensor data onto it.</p>
+      <p>Filler. The ray-tracing study: the question, the setup, and how it fed back into where the sensors go.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <p>Filler. Two or three concrete outcomes with numbers: sensors deployed, hours of data, a speed-up, a paper or poster, who uses the library now.</p>
+    </section>
+
+    <section class="photos" aria-labelledby="photos-title">
+      <h2 id="photos-title" class="visually-hidden">Photos</h2>
+      <ul class="polaroids">
+        <li>
+          <figure class="polaroid">
+            <div class="polaroid-photo" role="img" aria-label="Placeholder for a photo"><span>Photo to come</span></div>
+            <figcaption>The bench setup (filler)</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="polaroid">
+            <div class="polaroid-photo" role="img" aria-label="Placeholder for a photo"><span>Photo to come</span></div>
+            <figcaption>A sensor node up close (filler)</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="polaroid">
+            <div class="polaroid-photo" role="img" aria-label="Placeholder for a photo"><span>Photo to come</span></div>
+            <figcaption>The dashboard on a key fob (filler)</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section class="documents" aria-labelledby="docs-title">
+      <h2 id="docs-title">Attached documents</h2>
+      <ul class="doc-list">
+        <li class="doc">
+          <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+          <span class="doc-text">
+            <span class="doc-name">RadioHound client library: design notes</span>
+            <span class="doc-meta">PDF · 8 pages (filler)</span>
+          </span>
+          <span class="doc-action">Not posted yet</span>
+        </li>
+        <li class="doc">
+          <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+          <span class="doc-text">
+            <span class="doc-name">Ray-tracing study: research poster</span>
+            <span class="doc-meta">PDF · 1 page (filler)</span>
+          </span>
+          <span class="doc-action">Not posted yet</span>
+        </li>
+        <li class="doc">
+          <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
+          <span class="doc-text">
+            <span class="doc-name">Key-fob dashboard: lab demo slides</span>
+            <span class="doc-meta">PDF · 12 slides (filler)</span>
+          </span>
+          <span class="doc-action">Not posted yet</span>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="next" aria-label="Next project">
+      <a class="next-card" href="kickstart.html" data-group="kickstart">
+        <span class="next-thumb"><img src="../images/scenes/kickstart-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
+        <span class="next-text">
+          <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+          <span class="next-title">Kickstart Careers</span>
+          <span class="next-line">CTO: platform work, security hardening, and a job-matching algorithm.</span>
+        </span>
+        <span class="next-belt" aria-hidden="true"></span>
+      </a>
+    </nav>
   </div>
 </main>
+
+<footer class="site-foot">
+  <p class="foot-name">Jordan Boskovich</p>
+  <ul class="foot-links">
+    <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
+    <li><a href="../resume.pdf">Résumé</a></li>
+  </ul>
+</footer>
 </body>
 </html>

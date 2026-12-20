@@ -1,0 +1,623 @@
+/* ==========================================================
+   Project pages: "shared skeleton, per-page frame".
+   SAME on every page: grid, fonts, spec tag, body, photos, documents, next.
+   CHANGES per page (set on <body data-scene>): an accent colour, a header
+   texture, and the frame around the scene (<figure data-frame>).
+   ========================================================== */
+
+.project {
+  --accent: #6a5331;          /* text-safe accent on the cream page */
+  --accent-glow: #ffb547;     /* bright accent for lit details */
+  --accent-wash: rgba(255, 181, 71, 0.14);
+  --head-texture: none;
+  --wrap: 84rem;
+  --read: 42rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* ---------- Header: intro left, scene right (40%) ---------- */
+
+.project-head {
+  position: relative;
+  isolation: isolate;
+}
+/* the page's texture, behind the header only, fading out downward */
+.project-head::before {
+  content: "";
+  position: absolute;
+  inset: -5rem 0 -3rem;
+  z-index: -1;
+  background: var(--head-texture);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  pointer-events: none;
+}
+
+.project-head-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3.5vw, 3.25rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+}
+
+.project-intro { padding-top: 0.5rem; }
+
+.project-intro h1 {
+  font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.5rem);
+  text-wrap: balance;
+}
+
+.project-summary {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* ---------- Spec tag: the inventory tag from the home page, opened up ---------- */
+
+.spec-tag {
+  --tag: #fffaf0;
+  position: relative;
+  max-width: 34rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding: 1.6rem 1.35rem 0 2.9rem;
+  filter: drop-shadow(0 1px 0 rgba(120, 88, 48, 0.28)) drop-shadow(0 8px 14px rgba(92, 64, 34, 0.12));
+}
+.spec-tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 30%),
+    var(--tag);
+  border-radius: 0 12px 12px 0;
+  /* a luggage tag lying on its side: clipped corners on the left */
+  clip-path: polygon(1.4rem 0, 100% 0, 100% 100%, 1.4rem 100%, 0 calc(100% - 1.4rem), 0 1.4rem);
+}
+/* punched hole on the left edge, with a reinforcement ring */
+.spec-hole {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.5rem;
+  border-radius: 50%;
+  background: var(--page);
+  box-shadow: inset 0 1.5px 2px rgba(60, 40, 18, 0.35), 0 0 0 3.5px color-mix(in srgb, var(--accent-glow) 35%, #fff);
+}
+
+.spec-list { margin: 0; }
+.spec-list > div {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec-list > div:last-child { border-bottom: 0; }
+.spec-list dt {
+  padding-top: 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--engrave);
+}
+.spec-list dd { margin: 0; line-height: 1.45; text-wrap: pretty; }
+
+/* links that are coming: look like links, are not links yet */
+.pending-link {
+  margin-right: 0.6rem;
+  font-weight: 500;
+  text-decoration: underline dashed color-mix(in srgb, var(--ink) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.spec-soon { color: var(--ink-soft); }
+
+/* perforated strip along the bottom, with a tiny barcode */
+.spec-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.35rem -1.35rem 0 -2.9rem;
+  padding: 0.65rem 1.35rem 0.75rem 2.9rem;
+  border-top: 1.5px dashed color-mix(in srgb, var(--engrave) 40%, transparent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--engrave);
+}
+.spec-code {
+  flex: none;
+  width: 2.6rem;
+  height: 0.95rem;
+  opacity: 0.55;
+  background: repeating-linear-gradient(90deg,
+    var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px,
+    var(--ink) 6px 7px, transparent 7px 10px, var(--ink) 10px 11px, transparent 11px 12px);
+}
+
+/* ==========================================================
+   Scene frame: shared mechanics. The still is the poster; the video
+   sits on top at opacity 0 and fades in once it plays (js/scene.js).
+   ========================================================== */
+
+.scene-frame {
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+}
+.frame-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #2a2a22;
+}
+.frame-screen img,
+.frame-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame-screen video {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+.scene-frame.is-playing video { opacity: 1; }
+.frame-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- Frame: monitor (lab instrument / oscilloscope) ---------- */
+
+[data-frame="monitor"] {
+  --case-hi: #f3f0e5;
+  --case: #e6e1d1;
+  --case-lo: #d3ccb6;
+  --case-edge: #aea58b;
+}
+[data-frame="monitor"] .frame-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.25rem, 16cqi, 6rem);
+  gap: clamp(0.6rem, 2.2cqi, 1rem);
+  padding: clamp(0.6rem, 2.6cqi, 1.1rem);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, var(--case-hi), var(--case) 45%, var(--case-lo));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(120, 104, 70, 0.25),
+    0 0 0 1px var(--case-edge),
+    0 2px 0 var(--case-edge),
+    0 18px 34px -12px rgba(70, 56, 30, 0.35);
+}
+/* rubber feet */
+[data-frame="monitor"] .frame-body::before,
+[data-frame="monitor"] .frame-body::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 2.2rem;
+  height: 7px;
+  border-radius: 0 0 6px 6px;
+  background: #6d6450;
+}
+[data-frame="monitor"] .frame-body::before { left: 12%; }
+[data-frame="monitor"] .frame-body::after { right: 12%; }
+
+[data-frame="monitor"] .frame-screen {
+  border-radius: 10px;
+  /* the inset bezel: a dark lip and a shadow cast onto the glass */
+  box-shadow:
+    0 0 0 3px #3b3a30,
+    0 0 0 5px color-mix(in srgb, var(--case-lo) 70%, #8d8470);
+}
+/* glass: inner shadow, faint graticule, sheen */
+[data-frame="monitor"] .frame-glass {
+  border-radius: inherit;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(to right, rgba(170, 255, 205, 0.09) 1px, transparent 1px) 0 0 / 10% 12.5%,
+    linear-gradient(to bottom, rgba(170, 255, 205, 0.09) 1px, transparent 1px) 0 0 / 10% 12.5%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* the control column: a small trace window, three knobs, a channel LED */
+[data-frame="monitor"] .frame-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.15rem 0;
+}
+.frame-trace {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 5px;
+  background:
+    linear-gradient(to right, rgba(120, 255, 180, 0.12) 1px, transparent 1px) 0 0 / 25% 50%,
+    linear-gradient(to bottom, rgba(120, 255, 180, 0.12) 1px, transparent 1px) 0 0 / 25% 50%,
+    #16241c;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 2px #3b3a30;
+}
+.frame-trace path {
+  fill: none;
+  stroke: var(--accent-glow);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px var(--accent-glow));
+}
+
+.knob {
+  --turn: -40deg;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: clamp(1.5rem, 6cqi, 2.1rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, #7b7461, #4a4537 55%, #2f2c23);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--case-lo) 80%, #fff),
+    0 0 0 4px var(--case-edge),
+    0 3px 4px rgba(40, 30, 10, 0.35);
+}
+/* the pointer line on the cap */
+.knob::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 2px;
+  height: 34%;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #f3efe2;
+  transform: rotate(var(--turn));
+  transform-origin: 50% 112%;
+}
+.knob-b { --turn: 25deg; }
+.knob-c { --turn: 70deg; }
+/* knob and engraved legend, stacked; the column spaces them evenly */
+.control {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+.knob-label {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--engrave);
+}
+
+/* a narrow frame (phones): the controls become a strip under the screen */
+@container (max-width: 26rem) {
+  [data-frame="monitor"] .frame-body { grid-template-columns: minmax(0, 1fr); }
+  [data-frame="monitor"] .frame-panel {
+    flex-direction: row;
+    padding: 0 0.35rem 1rem;
+  }
+  .frame-trace { width: 4.5rem; flex: none; }
+  .knob { width: 1.8rem; }
+}
+
+/* ---------- Per-scene accent and texture ---------- */
+
+/* research: green spectrum trace, faint graph paper */
+[data-scene="research"] {
+  --accent: #2c6e4c;
+  --accent-glow: #5fe3a0;
+  --accent-wash: rgba(76, 170, 118, 0.12);
+  --head-texture:
+    linear-gradient(to right, rgba(56, 130, 90, 0.13) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(to bottom, rgba(56, 130, 90, 0.13) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(to right, rgba(56, 130, 90, 0.06) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(to bottom, rgba(56, 130, 90, 0.06) 1px, transparent 1px) 0 0 / 12px 12px;
+}
+
+/* ==========================================================
+   Body: reading width, aligned with the title
+   ========================================================== */
+
+.project-body {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+.project-body h2 {
+  font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem);
+}
+
+.prose { max-width: var(--read); }
+.prose + .prose { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.prose h2 { margin-bottom: 0.85rem; }
+.prose h2::before {
+  /* a short trace-coloured tick ahead of each heading */
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-bottom: 0.9rem;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.prose p {
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.prose p + p { margin-top: 1em; }
+
+/* ---------- Photos: taped Polaroids ---------- */
+
+.photos { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  max-width: 60rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  list-style: none;
+}
+.polaroids li:nth-child(3n + 1) { --tilt: -2.2deg; }
+.polaroids li:nth-child(3n + 2) { --tilt: 1.4deg; --tape-tilt: 4deg; }
+.polaroids li:nth-child(3n + 3) { --tilt: -0.8deg; --tape-tilt: -6deg; }
+
+.polaroid {
+  position: relative;
+  margin: 0;
+  padding: 0.75rem 0.75rem 0;
+  background: #fffefa;
+  box-shadow: 0 1px 1px rgba(80, 60, 30, 0.18), 0 10px 22px -8px rgba(80, 60, 30, 0.3);
+  transform: rotate(var(--tilt, 0deg));
+}
+/* a strip of tape across the top edge */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.85rem;
+  width: 5.5rem;
+  height: 1.7rem;
+  margin-left: -2.75rem;
+  background: rgba(247, 233, 196, 0.78);
+  box-shadow: 0 1px 2px rgba(90, 70, 30, 0.15);
+  transform: rotate(var(--tape-tilt, -3deg));
+  /* torn ends */
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 97% 62%, 100% 100%, 2% 96%, 0 68%, 3% 36%);
+}
+.polaroid-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 255, 255, 0.45), transparent 75%),
+    repeating-linear-gradient(135deg, rgba(92, 64, 34, 0.06) 0 2px, transparent 2px 14px),
+    linear-gradient(var(--accent-wash), var(--accent-wash)),
+    #e3dccb;
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 18, 0.08);
+}
+.polaroid-photo span {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.polaroid figcaption {
+  padding: 0.85rem 0.2rem 1.15rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Attached documents ---------- */
+
+.documents {
+  max-width: var(--read);
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+.doc-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.doc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+}
+/* a small sheet with a folded corner and a coloured type band */
+.doc-icon {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 2.4rem;
+  height: 3rem;
+  padding-bottom: 0.35rem;
+  background: #fffdf7;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--line), 0 3px 6px -2px rgba(80, 60, 30, 0.25);
+  clip-path: polygon(0 0, 68% 0, 100% 25%, 100% 100%, 0 100%);
+}
+.doc-icon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 32%;
+  height: 25%;
+  background: linear-gradient(225deg, transparent 50%, #e6dcc6 50%);
+}
+.doc-icon span {
+  padding: 0.05rem 0.25rem;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.doc-text { display: grid; gap: 0.1rem; }
+.doc-name { font-weight: 700; line-height: 1.35; }
+.doc-meta { font-size: 0.9rem; color: var(--ink-soft); }
+.doc-action {
+  padding: 0.35rem 0.75rem;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---------- Next on the line ---------- */
+
+.next {
+  max-width: var(--read);
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+.next-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(7.5rem, 30%, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  padding: 1rem 1rem 1.9rem;
+  border-radius: 14px;
+  background: #fffaf0;
+  box-shadow: 0 0 0 1px var(--line), 0 8px 20px -10px rgba(92, 64, 34, 0.3);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.next-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 26px -12px rgba(92, 64, 34, 0.38);
+}
+.next-card:focus-visible { outline-offset: 4px; border-radius: 14px; }
+.next-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.next-text { display: grid; gap: 0.25rem; }
+.next-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.next-label svg {
+  width: 1.15rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 200ms var(--ease);
+}
+.next-card:hover .next-label svg { transform: translateX(3px); }
+.next-title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.next-card:hover .next-title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.next-line { color: var(--ink-soft); line-height: 1.45; text-wrap: pretty; }
+/* a strip of conveyor belt along the bottom, in the next group's colour;
+   it runs a little on hover */
+.next-belt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.85rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(42, 31, 22, 0.28) 0 2px, transparent 2px 14px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cap) 70%, #fff), var(--cap));
+  box-shadow: inset 0 1px 0 rgba(42, 31, 22, 0.15);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .next-card:hover .next-belt { animation: belt-run 900ms linear infinite; }
+}
+@keyframes belt-run {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 14px 0, 0 0; }
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+
+/* tablets and phones: the scene first, then the title and tag, then the body */
+@media (max-width: 900px) {
+  .project-head-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 2.25rem);
+  }
+  .scene-frame {
+    order: -1;
+    width: min(100%, 40rem);
+  }
+  .project-intro { padding-top: 0; }
+  .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .project-head-inner { padding-top: 0.75rem; }
+  .spec-tag { padding: 1.3rem 1rem 0 2.5rem; }
+  .spec-foot { margin: 0.35rem -1rem 0 -2.5rem; padding-right: 1rem; padding-left: 2.5rem; }
+  .spec-hole { left: 0.75rem; }
+  .spec-list > div { grid-template-columns: 4.25rem minmax(0, 1fr); gap: 0.6rem; }
+  .polaroids { gap: 1.75rem 1.1rem; }
+  .polaroid { padding: 0.5rem 0.5rem 0; }
+  .polaroid figcaption { font-size: 0.9rem; padding-bottom: 0.85rem; }
+  .doc { grid-template-columns: auto minmax(0, 1fr); }
+  .doc-action { grid-column: 2; justify-self: start; }
+  .next-card { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-card, .next-card:hover { transform: none; }
+  .frame-screen video { display: none; }
+}
