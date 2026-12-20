@@ -25,7 +25,7 @@
   <a class="brand" href="../">Jordan Boskovich</a>
   <nav aria-label="Main">
     <ul class="menu">
-      <li><a href="../#work">Work</a></li>
+      <li><a href="../#work" aria-current="true">Work</a></li>
       <li><a href="../about.html">About</a></li>
       <li><a href="../resume.pdf">Résumé</a></li>
       <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
@@ -34,138 +34,183 @@
 </header>
 
 <main id="content" tabindex="-1">
-  <!-- Header: title, summary and spec tag on the left; the scene in its frame
-       on the right (first on phones). The frame is swappable: data-frame picks
-       its look in css/project.css (monitor, laptop, projector, kanban,
-       night-window, curtain-window). -->
-  <header class="project-head">
-    <div class="project-head-inner">
-      <div class="project-intro">
+  <!-- Two columns from 1100px: the story on the left; the scene in its frame
+       and the spec tag on the right, sticky, so the reader keeps the
+       instrument in view. Below 1100px one column: frame, title, tag, body.
+       The frame is swappable: data-frame picks its look in css/project.css
+       (monitor, laptop, projector, kanban, night-window, curtain-window). -->
+  <div class="project-layout">
+    <div class="project-main">
+      <header class="project-intro">
         <h1>Wireless Institute Research</h1>
         <p class="project-summary">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</p>
+        <!-- the outcome, above the fold: one line on an instrument readout -->
+        <p class="readout">
+          <span class="readout-label">Readout</span>
+          <span class="readout-value">## sensors · #,### h logged</span>
+          <span class="readout-note">filler: the one result that matters</span>
+        </p>
+      </header>
 
-        <section class="spec-tag" aria-label="Project details">
-          <span class="spec-hole" aria-hidden="true"></span>
-          <dl class="spec-list">
-            <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
-            <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-            <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
-            <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
-            <div><dt>Links</dt><dd><span class="pending-link">Code</span> <span class="pending-link">Poster</span> <span class="spec-soon">links to come</span></dd></div>
-          </dl>
-          <p class="spec-foot"><span>Station 1 of 6</span><span class="spec-code" aria-hidden="true"></span></p>
+      <div class="project-body">
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>Filler. Two or three sentences on the question RadioHound set out to answer: what goes unmeasured in the radio spectrum, who needs that data, and why the existing tools fell short.</p>
+          <p>Filler. One sentence on where you came in, and what you were trusted to own from the start.</p>
         </section>
-      </div>
 
+        <section aria-labelledby="built">
+          <h2 id="built">What I built</h2>
+          <p>Filler. One sentence tying the three pieces together.</p>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Python client library</h3>
+              <p>Filler. What it wraps, who calls it, and one design decision you would defend in an interview.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>The bench setup (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 01</span>
+            </figure>
+          </div>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Key-fob dashboard</h3>
+              <p>Filler. What someone sees at a glance, and the hardest part of getting live sensor data onto it.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>The dashboard on a key fob (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 02</span>
+            </figure>
+          </div>
+
+          <div class="deliverable">
+            <div class="deliverable-text">
+              <h3>Ray-tracing study</h3>
+              <p>Filler. The question, the setup, and how it fed back into where the sensors go.</p>
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
+              <figcaption>A sensor node up close (filler)</figcaption>
+              <span class="print-stamp" aria-hidden="true">Inspected · 03</span>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <p>Filler. Two or three concrete outcomes with numbers: sensors deployed, hours of data, a speed-up, a paper or poster, who uses the library now.</p>
+        </section>
+
+        <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+             email with the document's name in the subject. Public: swap the
+             link for the file and the label for "Download". -->
+        <section class="documents" aria-labelledby="docs-title">
+          <h2 id="docs-title">Attached documents</h2>
+          <div class="folder">
+            <p class="folder-tab">Work order <span>RH-01</span></p>
+            <ul class="doc-list">
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">RadioHound client library: design notes</span>
+                  <span class="doc-meta">PDF · 8 pages (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20RadioHound%20client%20library%20design%20notes">Ask me for it<span class="visually-hidden">: RadioHound client library design notes</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Ray-tracing study: research poster</span>
+                  <span class="doc-meta">PDF · 1 page (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Ray-tracing%20study%20research%20poster">Ask me for it<span class="visually-hidden">: ray-tracing study research poster</span></a>
+              </li>
+              <li class="doc">
+                <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
+                <span class="doc-text">
+                  <span class="doc-name">Key-fob dashboard: lab demo slides</span>
+                  <span class="doc-meta">PDF · 12 slides (filler)</span>
+                </span>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Key-fob%20dashboard%20lab%20demo%20slides">Ask me for it<span class="visually-hidden">: key-fob dashboard lab demo slides</span></a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- stations 2–6 add a previous link before the card:
+             <a class="prev-link" href="…">← Previous: …</a> -->
+        <nav class="line-nav" aria-label="Next project">
+          <a class="next-card" href="kickstart.html" data-group="kickstart">
+            <span class="next-thumb"><img src="../images/scenes/kickstart-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
+            <span class="next-text">
+              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title">Kickstart Careers</span>
+              <span class="next-line">CTO: platform work, security hardening, and a job-matching algorithm.</span>
+            </span>
+            <span class="next-belt" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="project-aside">
       <figure class="scene-frame" data-frame="monitor">
         <div class="frame-body">
           <div class="frame-screen">
             <img src="../images/scenes/research-1440.webp"
                  srcset="../images/scenes/research-720.webp 720w, ../images/scenes/research-1440.webp 1440w"
-                 sizes="(max-width: 900px) 100vw, 40vw"
+                 sizes="(max-width: 1099px) 100vw, 40vw"
                  width="1440" height="810" fetchpriority="high"
-                 alt="A painted scene through a workshop window: Jordan at a wooden lab bench wiring a small single-board computer, with an iced coffee nearby and a monitor showing a green spectrum trace behind.">
+                 alt="A painted scene through a workshop window: Jordan at a wooden lab bench wiring a small single-board computer, with her iced coffee nearby and a monitor showing a green spectrum trace behind.">
             <video data-src="../video/scenes/research.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <span class="frame-glass" aria-hidden="true"></span>
           </div>
-          <!-- instrument controls: decoration only -->
-          <div class="frame-panel" aria-hidden="true">
-            <svg class="frame-trace" viewBox="0 0 80 40" preserveAspectRatio="none">
+          <!-- instrument panel: the trace and knobs are decoration; Hold is a
+               real control (pauses the loop; js/scene.js shows it) -->
+          <div class="frame-panel">
+            <svg class="frame-trace" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 34 L14 33 L20 32 L24 30 L27 24 L29 9 L31 22 L34 29 L40 31 L48 30 L52 27 L54 21 L56 28 L62 32 L80 33"/>
             </svg>
-            <span class="control"><span class="knob"></span><span class="knob-label">Freq</span></span>
-            <span class="control"><span class="knob knob-b"></span><span class="knob-label">Span</span></span>
-            <span class="control"><span class="knob knob-c"></span><span class="knob-label">Gain</span></span>
+            <span class="control" aria-hidden="true"><span class="knob"></span><span class="knob-label">Freq</span></span>
+            <span class="control" aria-hidden="true"><span class="knob knob-b"></span><span class="knob-label">Span</span></span>
+            <button class="frame-hold" type="button" aria-pressed="false" aria-label="Hold animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Hold</span>
+            </button>
           </div>
         </div>
       </figure>
+
+      <section class="spec-tag" aria-label="Project details">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">
+          <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
+          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
+          <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
+          <div><dt>Links</dt><dd class="spec-soon">Code posted soon</dd></div>
+        </dl>
+        <div class="spec-foot">
+          <span>Station 1 of 6</span>
+          <nav aria-label="Stations">
+            <ol class="stations">
+              <li><a href="research.html" data-group="research" aria-current="page" title="Wireless Institute Research"><span class="visually-hidden">1: Wireless Institute Research</span></a></li>
+              <li><a href="kickstart.html" data-group="kickstart" title="Kickstart Careers"><span class="visually-hidden">2: Kickstart Careers</span></a></li>
+              <li><a href="sibc.html" data-group="sibc" title="Student International Business Council"><span class="visually-hidden">3: Student International Business Council</span></a></li>
+              <li><a href="technical.html" data-group="technical" title="Technical Projects"><span class="visually-hidden">4: Technical Projects</span></a></li>
+              <li><a href="odl.html" data-group="odl" title="Project Management @ ODL"><span class="visually-hidden">5: Project Management @ ODL</span></a></li>
+              <li><a href="../about.html" data-group="personal" title="Personal"><span class="visually-hidden">6: Personal</span></a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
     </div>
-  </header>
-
-  <div class="project-body">
-    <section class="prose" aria-labelledby="problem">
-      <h2 id="problem">The problem</h2>
-      <p>Filler. Two or three sentences on the question RadioHound set out to answer: what goes unmeasured in the radio spectrum, who needs that data, and why the existing tools fell short.</p>
-      <p>Filler. One sentence on where you came in, and what you were trusted to own from the start.</p>
-    </section>
-
-    <section class="prose" aria-labelledby="built">
-      <h2 id="built">What I built</h2>
-      <p>Filler. The Python client library: what it wraps, who calls it, and one design decision you would defend in an interview.</p>
-      <p>Filler. The key-fob dashboard: what someone sees at a glance, and the hardest part of getting live sensor data onto it.</p>
-      <p>Filler. The ray-tracing study: the question, the setup, and how it fed back into where the sensors go.</p>
-    </section>
-
-    <section class="prose" aria-labelledby="results">
-      <h2 id="results">Results</h2>
-      <p>Filler. Two or three concrete outcomes with numbers: sensors deployed, hours of data, a speed-up, a paper or poster, who uses the library now.</p>
-    </section>
-
-    <section class="photos" aria-labelledby="photos-title">
-      <h2 id="photos-title" class="visually-hidden">Photos</h2>
-      <ul class="polaroids">
-        <li>
-          <figure class="polaroid">
-            <div class="polaroid-photo" role="img" aria-label="Placeholder for a photo"><span>Photo to come</span></div>
-            <figcaption>The bench setup (filler)</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure class="polaroid">
-            <div class="polaroid-photo" role="img" aria-label="Placeholder for a photo"><span>Photo to come</span></div>
-            <figcaption>A sensor node up close (filler)</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure class="polaroid">
-            <div class="polaroid-photo" role="img" aria-label="Placeholder for a photo"><span>Photo to come</span></div>
-            <figcaption>The dashboard on a key fob (filler)</figcaption>
-          </figure>
-        </li>
-      </ul>
-    </section>
-
-    <section class="documents" aria-labelledby="docs-title">
-      <h2 id="docs-title">Attached documents</h2>
-      <ul class="doc-list">
-        <li class="doc">
-          <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-          <span class="doc-text">
-            <span class="doc-name">RadioHound client library: design notes</span>
-            <span class="doc-meta">PDF · 8 pages (filler)</span>
-          </span>
-          <span class="doc-action">Not posted yet</span>
-        </li>
-        <li class="doc">
-          <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-          <span class="doc-text">
-            <span class="doc-name">Ray-tracing study: research poster</span>
-            <span class="doc-meta">PDF · 1 page (filler)</span>
-          </span>
-          <span class="doc-action">Not posted yet</span>
-        </li>
-        <li class="doc">
-          <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
-          <span class="doc-text">
-            <span class="doc-name">Key-fob dashboard: lab demo slides</span>
-            <span class="doc-meta">PDF · 12 slides (filler)</span>
-          </span>
-          <span class="doc-action">Not posted yet</span>
-        </li>
-      </ul>
-    </section>
-
-    <nav class="next" aria-label="Next project">
-      <a class="next-card" href="kickstart.html" data-group="kickstart">
-        <span class="next-thumb"><img src="../images/scenes/kickstart-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
-        <span class="next-text">
-          <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
-          <span class="next-title">Kickstart Careers</span>
-          <span class="next-line">CTO: platform work, security hardening, and a job-matching algorithm.</span>
-        </span>
-        <span class="next-belt" aria-hidden="true"></span>
-      </a>
-    </nav>
   </div>
 </main>
 

@@ -1,7 +1,8 @@
 /* Project page header: the painted still shows first; this page's ambient
    loop fades in over it once it can play. Nothing loads under
    prefers-reduced-motion or Save-Data. The loop pauses while the tab is
-   hidden or the frame is off screen. */
+   hidden or the frame is off screen, and whenever the visitor presses Hold
+   on the frame (remembered for the rest of the visit). */
 (function () {
   "use strict";
 
@@ -14,9 +15,13 @@
   if (reduce.matches || (conn && conn.saveData)) return;
 
   var visible = true;
+  var hold = frame.querySelector(".frame-hold");
+  var HOLD_KEY = "scene-hold";
+  var held = false;
+  try { held = sessionStorage.getItem(HOLD_KEY) === "1"; } catch (e) {}
 
   function shouldPlay() {
-    return visible && !document.hidden && !reduce.matches;
+    return visible && !held && !document.hidden && !reduce.matches;
   }
   function sync() {
     if (shouldPlay()) {
@@ -38,6 +43,17 @@
 
   document.addEventListener("visibilitychange", sync);
 
+  if (hold) {
+    hold.setAttribute("aria-pressed", String(held));
+    hold.hidden = false;
+    hold.addEventListener("click", function () {
+      held = !held;
+      hold.setAttribute("aria-pressed", String(held));
+      try { sessionStorage.setItem(HOLD_KEY, held ? "1" : "0"); } catch (e) {}
+      sync();
+    });
+  }
+
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
@@ -50,6 +66,7 @@
     if (reduce.matches) {
       video.pause();
       frame.classList.remove("is-playing");
+      if (hold) hold.hidden = true;
     }
   });
 })();
