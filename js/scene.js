@@ -2,7 +2,10 @@
    loop fades in over it once it can play. Nothing loads under
    prefers-reduced-motion or Save-Data. The loop pauses while the tab is
    hidden or the frame is off screen, and whenever the visitor presses Hold
-   on the frame (remembered for the rest of the visit). */
+   on the frame (remembered for the rest of the visit). The loop starts
+   muted, as browsers require; a Sound control beside Hold turns its audio
+   on, and the choice is shared with the home page's SOUND switch for the
+   rest of the visit. */
 (function () {
   "use strict";
 
@@ -19,14 +22,27 @@
   var HOLD_KEY = "scene-hold";
   var held = false;
   try { held = sessionStorage.getItem(HOLD_KEY) === "1"; } catch (e) {}
+  var SOUND_KEY = "hero-sound"; // the home page's key: one choice for the visit
+  var soundOn = false;
+  try { soundOn = sessionStorage.getItem(SOUND_KEY) === "on"; } catch (e) {}
+  var soundBtn = null;
 
   function shouldPlay() {
     return visible && !held && !document.hidden && !reduce.matches;
   }
   function sync() {
     if (shouldPlay()) {
+      video.muted = !soundOn;
       var p = video.play();
-      if (p && p.catch) p.catch(function () {});
+      if (p && p.catch) p.catch(function () {
+        // the browser refused sound before a click or key press: play muted,
+        // and the visitor's first press anywhere brings the sound in
+        if (!video.muted) {
+          video.muted = true;
+          video.play().catch(function () {});
+          waitForGesture();
+        }
+      });
     } else {
       video.pause();
     }
@@ -52,6 +68,42 @@
     if (holdLabel) holdLabel.textContent = held ? "Play" : "Hold";
   }
 
+  function waitForGesture() {
+    function unlock(e) {
+      document.removeEventListener("pointerdown", unlock, true);
+      document.removeEventListener("keydown", unlock, true);
+      // a press on Sound itself is handled by its own click
+      if (soundBtn && e && soundBtn.contains(e.target)) return;
+      if (soundOn && !video.paused) video.muted = false;
+    }
+    document.addEventListener("pointerdown", unlock, true);
+    document.addEventListener("keydown", unlock, true);
+  }
+
+  // Sound: a twin of the Hold control, so each frame styles it as part of
+  // its object. Pressed = sound on (its LED lights).
+  if (hold) {
+    soundBtn = hold.cloneNode(true);
+    soundBtn.classList.add("frame-sound");
+    soundBtn.setAttribute("aria-label", "Sound");
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    soundBtn.querySelector(".hold-label").textContent = "Sound";
+    var controls = document.createElement("span");
+    controls.className = "frame-controls";
+    hold.parentNode.insertBefore(controls, hold);
+    controls.appendChild(hold);
+    controls.appendChild(soundBtn);
+    soundBtn.hidden = false;
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      soundBtn.setAttribute("aria-pressed", String(soundOn));
+      try { sessionStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) {}
+      video.muted = !soundOn;
+      // sound on while held: start the loop again so there is something to hear
+      if (soundOn && held) hold.click();
+    });
+  }
+
   if (hold) {
     showHold();
     hold.hidden = false;
@@ -75,7 +127,9 @@
     if (reduce.matches) {
       video.pause();
       frame.classList.remove("is-playing");
+      video.muted = true;
       if (hold) hold.hidden = true;
+      if (soundBtn) soundBtn.hidden = true;
     }
   });
 })();

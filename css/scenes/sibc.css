@@ -93,12 +93,13 @@
   box-shadow: 0 3px 5px -1px rgba(30, 40, 70, 0.35);
 }
 
-/* the pull cord hangs from the slat; its ring is Hold */
+/* two pull cords hang from the slat; their rings are Hold and Sound */
 [data-frame="projector"] .frame-cord {
   display: grid;
   justify-items: center;
 }
-[data-frame="projector"] .frame-cord::before {
+[data-frame="projector"] .frame-controls { gap: 1.25rem; align-items: start; }
+[data-frame="projector"] .frame-hold::before {
   content: "";
   width: 2px;
   height: clamp(0.9rem, 3cqi, 1.3rem);
@@ -124,9 +125,9 @@
 [data-frame="projector"] .frame-hold:hover .hold-led { transform: translateY(2px); }
 [data-frame="projector"] .frame-hold:hover { color: var(--ink); }
 [data-frame="projector"] .frame-hold[aria-pressed="true"] { color: var(--accent); }
-/* held: the cord is pulled down and the ring is filled, unmistakably */
-[data-frame="projector"] .frame-cord::before { transition: height 180ms var(--ease); }
-[data-frame="projector"] .frame-cord:has(.frame-hold[aria-pressed="true"])::before {
+/* pressed: the cord is pulled down and the ring is filled, unmistakably */
+[data-frame="projector"] .frame-hold::before { transition: height 180ms var(--ease); }
+[data-frame="projector"] .frame-hold[aria-pressed="true"]::before {
   height: calc(clamp(0.9rem, 3cqi, 1.3rem) + 0.6rem);
 }
 [data-frame="projector"] .frame-hold[aria-pressed="true"] .hold-led {
@@ -134,6 +135,6 @@
   box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px #fff, 0 1px 2px rgba(30, 40, 70, 0.3);
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-frame="projector"] .frame-cord::before,
+  [data-frame="projector"] .frame-hold::before,
   [data-frame="projector"] .hold-led { transition: none; }
 }

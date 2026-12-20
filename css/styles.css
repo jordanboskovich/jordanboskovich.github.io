@@ -591,13 +591,15 @@ a { color: inherit; }
 .key:focus-visible { outline-offset: 0; }
 
 
-/* muted versions of the group colours (the deck's caps and the project list) */
-[data-group="research"]  { --cap: #93b6c6; --edge: #5f8496; }
-[data-group="odl"]       { --cap: #a5bb8e; --edge: #71895c; }
-[data-group="sibc"]      { --cap: #dba78b; --edge: #a8755b; }
-[data-group="kickstart"] { --cap: #dfbb6f; --edge: #a88740; }
-[data-group="technical"] { --cap: #afa4cc; --edge: #7c7199; }
-[data-group="personal"]  { --cap: #d9a1ad; --edge: #a5707d; }
+/* group colours = each project's page accent (glow as --cap, text-safe
+   accent as --edge), so the deck's caps, the home spec tags, and the
+   project pages' station dots and next-card belts all match the pages */
+[data-group="research"]  { --cap: #5fe3a0; --edge: #2c6e4c; }
+[data-group="kickstart"] { --cap: #56b6c2; --edge: #1d6a73; }
+[data-group="sibc"]      { --cap: #5b86d6; --edge: #23407a; }
+[data-group="technical"] { --cap: #b17cf0; --edge: #6a3ea1; }
+[data-group="odl"]       { --cap: #f5c93f; --edge: #7a5600; }
+[data-group="personal"]  { --cap: #f28aa5; --edge: #a3405e; }
 
 /* ---------- Switches and VIEW PROJECT ---------- */
 
