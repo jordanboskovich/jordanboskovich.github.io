@@ -1,0 +1,169 @@
+/* ==========================================================
+   Project Management @ ODL (station 5): the scene as a big card
+   taped to a kanban whiteboard, sticky-note yellow accent, faint
+   cork, kanban-card readout, taped photos.
+   Everything else comes from css/project.css.
+   ========================================================== */
+
+/* ---------- Accent and texture ---------- */
+
+[data-scene="odl"] {
+  --accent: #7a5600;          /* sticky-note yellow, darkened to read on cream */
+  --accent-glow: #f5c93f;
+  --accent-wash: rgba(245, 201, 63, 0.18);
+  /* cork: two scatters of fine speckle */
+  --head-texture:
+    radial-gradient(circle at 30% 40%, rgba(140, 92, 40, 0.16) 0.8px, transparent 1.4px) 0 0 / 9px 11px,
+    radial-gradient(circle at 70% 70%, rgba(120, 78, 30, 0.12) 1px, transparent 1.7px) 3px 5px / 13px 10px,
+    radial-gradient(circle at 50% 50%, rgba(160, 110, 50, 0.08) 1.4px, transparent 2.2px) 7px 2px / 23px 19px;
+}
+
+/* ---------- Readout: a kanban card in the Done column ---------- */
+
+[data-scene="odl"] .readout {
+  padding: 0.9rem 1.1rem 0.75rem;
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow:
+    inset 0 5px 0 var(--accent-glow),
+    0 0 0 1px rgba(122, 86, 0, 0.18),
+    0 10px 18px -12px rgba(92, 64, 34, 0.45);
+  transform: rotate(-0.6deg);
+}
+[data-scene="odl"] .readout-label {
+  justify-self: start;
+  align-self: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-glow) 35%, #fff);
+  color: #4d3800;
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+[data-scene="odl"] .readout-value { font-weight: 700; color: var(--ink); }
+[data-scene="odl"] .readout-note { color: var(--ink-soft); }
+
+/* ---------- Frame: a big card taped to a kanban whiteboard ---------- */
+
+[data-frame="kanban"] .frame-body {
+  padding: clamp(0.6rem, 2.2cqi, 0.9rem) clamp(0.6rem, 2.2cqi, 0.9rem) 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 45%),
+    #eef0ee;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 0 0 4px #c7cbcf,
+    0 0 0 5px #9da2a8,
+    0 16px 28px -14px rgba(40, 40, 40, 0.4);
+}
+/* the column header strips, as in the painting */
+.board-heads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.35rem, 1.4cqi, 0.6rem);
+  margin-bottom: clamp(1.3rem, 4cqi, 1.7rem);
+}
+.board-heads span {
+  padding: 0.3rem 0.55rem;
+  border-radius: 3px;
+  background: #ef9a7a;
+  color: #4a2414;
+  font: 500 0.75rem/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.board-heads span:nth-child(2) { background: var(--accent-glow); color: #4d3800; }
+.board-heads span:nth-child(3) { background: #a9d48a; color: #24401a; }
+
+/* the card: paper with a yellow band, held by two strips of tape */
+.frame-card {
+  position: relative;
+  padding: clamp(0.5rem, 1.8cqi, 0.75rem);
+  padding-top: clamp(0.8rem, 2.8cqi, 1.1rem);
+  background:
+    linear-gradient(var(--accent-glow), var(--accent-glow)) 0 0 / 100% 5px no-repeat,
+    #fffdf6;
+  box-shadow: 0 1px 1px rgba(60, 50, 20, 0.2), 0 8px 16px -8px rgba(60, 50, 20, 0.35);
+  transform: rotate(-0.7deg);
+}
+.card-tape {
+  position: absolute;
+  top: -0.55rem;
+  z-index: 2;
+  width: clamp(3.25rem, 11cqi, 4.25rem);
+  height: 1.5rem;
+  background: rgba(247, 236, 200, 0.82);
+  box-shadow: 0 1px 2px rgba(90, 70, 30, 0.15);
+  clip-path: polygon(3% 0, 97% 5%, 100% 32%, 96% 64%, 100% 100%, 2% 95%, 0 66%, 3% 35%);
+}
+.card-tape:nth-of-type(1) { left: -0.9rem; transform: rotate(-30deg); }
+.card-tape:nth-of-type(2) { right: -0.9rem; transform: rotate(27deg); }
+[data-frame="kanban"] .frame-screen { border-radius: 2px; }
+[data-frame="kanban"] .frame-glass { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+
+/* the marker tray, with a marker and a sticky note that is Hold */
+.board-tray {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: clamp(0.8rem, 2.6cqi, 1.1rem) calc(-1 * clamp(0.6rem, 2.2cqi, 0.9rem)) 0;
+  padding: 0 0.9rem 0.45rem;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(to bottom, transparent 55%, #c7cbcf 55%, #aeb3b8);
+}
+.tray-marker {
+  width: clamp(4rem, 15cqi, 5.5rem);
+  height: 0.75rem;
+  margin-bottom: 0.35rem;
+  border-radius: 3px 7px 7px 3px;
+  background:
+    linear-gradient(to right, #2f6fd1 0 22%, #f4f4f2 22%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+[data-frame="kanban"] .frame-hold {
+  gap: 0.45rem;
+  padding: 0 0.85rem;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, #ffe27a, var(--accent-glow));
+  box-shadow: 0 1px 1px rgba(80, 60, 0, 0.25), 0 4px 8px -4px rgba(80, 60, 0, 0.4);
+  color: #4d3800;
+  transform: rotate(-3deg);
+  transition: transform 160ms var(--ease);
+}
+[data-frame="kanban"] .frame-hold:hover { transform: rotate(-3deg) translateY(-2px); }
+[data-frame="kanban"] .frame-hold[aria-pressed="true"] { transform: rotate(2deg); }
+[data-frame="kanban"] .hold-led {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #3f8f3a;
+  box-shadow: 0 0 0 1px rgba(30, 50, 10, 0.35);
+}
+[data-frame="kanban"] .frame-hold[aria-pressed="true"] .hold-led { background: #c4572e; }
+
+/* ---------- Photos on this page are taped, like the cards ---------- */
+
+[data-scene="odl"] .print-clip,
+[data-scene="odl"] .print::before { display: none; }
+[data-scene="odl"] .print::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.8rem;
+  width: 5rem;
+  height: 1.6rem;
+  margin-left: -2.5rem;
+  background: rgba(247, 236, 200, 0.82);
+  box-shadow: 0 1px 2px rgba(90, 70, 30, 0.15);
+  transform: rotate(-4deg);
+  clip-path: polygon(3% 0, 97% 5%, 100% 32%, 96% 64%, 100% 100%, 2% 95%, 0 66%, 3% 35%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-frame="kanban"] .frame-hold,
+  [data-frame="kanban"] .frame-hold:hover { transition: none; }
+}
