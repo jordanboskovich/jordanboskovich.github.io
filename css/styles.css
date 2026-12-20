@@ -173,8 +173,9 @@ a { color: inherit; }
 
 .intro {
   max-width: var(--intro-w);
-  /* the cabinet's top strip sits above the screen; drop by the same amount */
-  padding-top: calc(clamp(0.9rem, 1.8vw, 1.6rem) * 1 + 1.4rem);
+  /* the cabinet's top strip sits above the screen; drop by the same amount,
+     plus a little extra so the block sits lower beside the screen */
+  padding-top: calc(clamp(0.9rem, 1.8vw, 1.6rem) * 1 + 1.4rem + var(--intro-drop, clamp(1.25rem, 5vh, 3.5rem)));
 }
 
 .intro h1 {
@@ -210,10 +211,10 @@ a { color: inherit; }
 }
 
 .proof {
-  max-width: 34rem;
-  margin-top: 1.1rem;
-  line-height: 1.6;
-  font-size: clamp(1rem, 0.92rem + 0.3vw, 1.18rem);
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  line-height: 1.55;
+  font-size: clamp(1.15rem, 0.98rem + 0.5vw, 1.45rem);
   color: var(--ink-soft);
   text-wrap: pretty;
 }
@@ -1031,10 +1032,12 @@ a { color: inherit; }
 
 .operator {
   --bw: 176px;                 /* badge width */
-  --overlap: 16px;             /* badge's right edge in front of the cabinet */
+  --overlap: -44px;            /* badge's right edge vs the cabinet's left edge
+                                  (negative: hangs out in the gap, clear of it) */
   --cable: 40px;               /* reel centre above the clip's ring */
   --ring: 15px;                /* ring centre above the card (matches badge.js) */
   --reel: 26px;
+  --rest-tilt: 5deg;           /* hangs slanted, as if set down that way (read by badge.js) */
 
   grid-column: 1;
   align-self: end;
@@ -1118,7 +1121,8 @@ a { color: inherit; }
   stroke-linecap: round;
 }
 
-/* the badge: drag only while pressed; nothing on hover but the cursor */
+/* the badge: drag only while pressed; a mouse passing over gives it a
+   small nudge (js/badge.js) so it reads as movable */
 .badge {
   position: relative;
   z-index: 2;
@@ -1130,6 +1134,7 @@ a { color: inherit; }
   user-select: none;
   -webkit-touch-callout: none;
   transform-origin: 50% calc(-1 * var(--ring)); /* the clip's ring */
+  transform: rotate(var(--rest-tilt)); /* before badge.js takes over */
 }
 .badge.is-dragging { cursor: grabbing; will-change: transform; }
 html.badge-grabbing,
@@ -1168,6 +1173,7 @@ html.badge-grabbing * { cursor: grabbing !important; }
   flex-direction: column;
   padding: 1.6rem 0.75rem 0;
   border-radius: 14px;
+  container-type: inline-size; /* the meta lines size to the card's width */
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.16 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 30%),
@@ -1228,6 +1234,19 @@ html.badge-grabbing * { cursor: grabbing !important; }
   color: var(--engrave);
 }
 .badge-meta + .badge-meta { margin-top: 0.3rem; }
+/* IBM Plex Mono advances 0.6em a character, so a line of n characters
+   needs n * (0.6 + letter-spacing) em: size each line to fit the card */
+/* "Computer Science →" over "Electrical Engineering" (22 characters) */
+.badge-major {
+  letter-spacing: 0.01em;
+  font-size: min(0.75rem, 100cqi / 13.5);
+}
+/* "Notre Dame · Class of 2029" on one line (26 characters) */
+.badge-school {
+  white-space: nowrap;
+  letter-spacing: 0;
+  font-size: min(0.75rem, 100cqi / 15.8);
+}
 .nowrap { white-space: nowrap; }
 
 /* perforated strip with a small barcode */
@@ -1278,6 +1297,7 @@ html.badge-grabbing * { cursor: grabbing !important; }
     --bw: 148px;
     --cable: 26px;
     --tab-turn: -90deg;          /* the clip points up, over the lip */
+    --rest-tilt: 3deg;
     grid-column: 1;
     grid-row: auto;
     align-self: start;
@@ -1338,7 +1358,7 @@ html.badge-grabbing * { cursor: grabbing !important; }
     gap: 2rem;
     min-height: 0;
   }
-  .intro { max-width: 38rem; }
+  .intro { max-width: 38rem; --intro-drop: 0rem; }
   .machine { justify-self: center; max-width: 900px; }
   .key { --size: clamp(3rem, 8vw, 4rem); }
   .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1374,7 +1394,7 @@ html.badge-grabbing * { cursor: grabbing !important; }
   }
   .intro { padding: 0 0.5rem; }
   .intro h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 2.75rem); }
-  .proof { font-size: 1rem; margin-top: 0.8rem; }
+  .proof { font-size: 1.1rem; margin-top: 0.8rem; }
   .actions { margin-top: 1.1rem; }
 
   .menu a { display: inline-block; padding: 0.6rem 0; margin: -0.35rem 0; }

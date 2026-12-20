@@ -8,6 +8,9 @@
      under a second) while the reel reels the cable back in.
    - The cable is an SVG path from the reel to the badge's clip, redrawn
      every frame: slightly slack at rest, taut once pulled past its slack.
+   - At rest it hangs slanted by --rest-tilt (CSS), as if set down that way.
+   - A mouse passing over it gives a small swing in the direction of travel,
+     so it reads as movable (not under reduced motion).
    - Reduced motion: no tilt or wobble; a quick ease back.
    - First visit of a session: one small sway on the reel (not under
      reduced motion). */
@@ -33,9 +36,22 @@
   const SLACK = 1.12;         // rest cable is 12% longer than the straight line
   const EDGE = 6;             // keep the badge this far inside the viewport
   const RING = 15;            // the clip's ring centre, above the badge's top edge
+  const NUDGE_SPIN = 20;      // hover nudge: tilt velocity (deg/s)
+  const NUDGE_PUSH = 22;      // hover nudge: sideways velocity (px/s)
+  // hover nudges use looser springs, so the card swings like it hangs
+  // free on the cable (a slow pendulum that dies out over ~1.5s)
+  const SOFT_POS_K = 38, SOFT_POS_C = 4.5;
+  const SOFT_ANG_K = 26, SOFT_ANG_C = 2.4;
+  let soft = false;
+  const NUDGE_GAP = 700;      // ms between hover nudges
+  let REST = 0;               // rest tilt (deg), from the CSS --rest-tilt
+  const readRest = () => {
+    REST = parseFloat(getComputedStyle(operator).getPropertyValue("--rest-tilt")) || 0;
+  };
+  readRest();
 
   // state: offset from rest (px), velocity, tilt (deg), tilt velocity
-  let x = 0, y = 0, vx = 0, vy = 0, a = 0, va = 0;
+  let x = 0, y = 0, vx = 0, vy = 0, a = REST, va = 0;
   let tx = 0, ty = 0;                 // drag target
   let dragging = false, pointerId = null;
   let grabX = 0, grabY = 0, baseX = 0, baseY = 0;
@@ -77,7 +93,7 @@
 
   function apply() {
     badge.style.transform =
-      x || y || a ? `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${a.toFixed(2)}deg)` : "";
+      `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${a.toFixed(2)}deg)`;
     drawCable();
   }
 
@@ -108,25 +124,29 @@
       if (t >= 1) ease = null;
     } else {
       // spring back (the reel pulling the cable in)
-      vx += (-POS_K * x - POS_C * vx) * dt;
-      vy += (-POS_K * y - POS_C * vy) * dt;
+      const k = soft ? SOFT_POS_K : POS_K, c = soft ? SOFT_POS_C : POS_C;
+      vx += (-k * x - c * vx) * dt;
+      vy += (-k * y - c * vy) * dt;
       x += vx * dt; y += vy * dt;
     }
 
     if (still) {
-      a = 0; va = 0;
+      a = REST; va = 0;
     } else {
       // tilt toward the motion: the bottom of the card trails behind
-      const target = clamp(vx * TILT_PER_PX_S, -MAX_TILT, MAX_TILT);
-      va += (-ANG_K * (a - target) - ANG_C * va) * dt;
+      const target = soft ? REST : REST + clamp(vx * TILT_PER_PX_S, -MAX_TILT, MAX_TILT);
+      const k = soft ? SOFT_ANG_K : ANG_K, c = soft ? SOFT_ANG_C : ANG_C;
+      va += (-k * (a - target) - c * va) * dt;
       a += va * dt;
     }
 
     const settled = !dragging && !ease &&
       Math.abs(x) < 0.4 && Math.abs(y) < 0.4 && Math.abs(vx) < 6 && Math.abs(vy) < 6 &&
-      Math.abs(a) < 0.15 && Math.abs(va) < 2;
+      Math.abs(a - REST) < 0.15 && Math.abs(va) < 2;
     if (settled) {
-      x = y = vx = vy = a = va = 0;
+      soft = false;
+      x = y = vx = vy = va = 0;
+      a = REST;
       apply();
       raf = 0;
       return;
@@ -136,10 +156,29 @@
   }
 
   // ---- pointer -------------------------------------------------------
+  // a mouse passing over: a small swing in the direction it came from
+  let lastNudge = 0, lastPX = null;
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") lastPX = e.clientX; }, { passive: true });
+  badge.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse" || dragging || reduce.matches) return;
+    const now = performance.now();
+    if (now - lastNudge < NUDGE_GAP) return;
+    lastNudge = now;
+    const r = badge.getBoundingClientRect();
+    const from = lastPX != null ? lastPX : e.clientX;
+    // entering from the left pushes it right, and vice versa
+    const dir = (e.movementX || (r.left + r.width / 2 - from)) >= 0 ? 1 : -1;
+    soft = true;
+    vx += dir * NUDGE_PUSH;
+    va -= dir * NUDGE_SPIN;
+    start();
+  });
+
   badge.addEventListener("pointerdown", (e) => {
     if (dragging || (e.pointerType === "mouse" && e.button !== 0)) return;
     e.preventDefault(); // no text selection or image drag
     dragging = true;
+    soft = false;
     pointerId = e.pointerId;
     ease = null;
     badge.setPointerCapture(e.pointerId);
@@ -182,8 +221,8 @@
   badge.addEventListener("lostpointercapture", release);
 
   // ---- layout ---------------------------------------------------------
-  drawCable();
-  addEventListener("resize", drawCable);
+  apply();
+  addEventListener("resize", () => { readRest(); if (!raf) { a = REST; apply(); } else drawCable(); });
   addEventListener("load", drawCable);
   if ("ResizeObserver" in window) new ResizeObserver(drawCable).observe(operator);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCable);
