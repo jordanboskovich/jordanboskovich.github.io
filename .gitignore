@@ -27,3 +27,6 @@ video/**/frames*/
 
 # Local page generator for the six project pages (see DESIGN.md); not published
 tools/
+
+# Original photos: only the cropped, metadata-stripped exports are published
+images/headshot-src.*

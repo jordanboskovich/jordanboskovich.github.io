@@ -21,6 +21,8 @@
 <script src="js/clips.js" defer></script>
 <script src="js/hero.js" defer></script>
 <script src="js/tags.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/badge.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#machine">Skip to projects</a>
@@ -40,8 +42,9 @@
 <main>
   <section class="hero" aria-labelledby="tagline">
     <div class="intro">
-      <h1 id="tagline">I build hardware and the software that runs on it, and I like owning the decisions that hold it all together.</h1>
-      <p class="proof">RF sensor networks at Notre Dame’s Wireless Institute. CTO of a startup. Robots that play football.</p>
+      <!-- the waving avatar is the wave emoji: decorative, so the heading reads "Hi, I’m Jordan" -->
+      <h1 id="tagline">Hi, I’m <span class="hello">Jordan<span class="wave" aria-hidden="true"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" poster="images/avatar/wave.webp" width="200" height="200"><source src="images/avatar/wave.mp4" type="video/mp4"></video></span></span></h1>
+      <p class="proof">You can find me somewhere between software, hardware, and the planning that holds projects together!</p>
       <p class="actions">
         <a class="btn btn-primary" href="resume.pdf">Résumé</a>
         <a class="btn btn-ghost" href="mailto:jboskovi@nd.edu">Get in touch</a>
@@ -117,6 +120,29 @@
 
       <p class="visually-hidden" id="hero-status" role="status"></p>
     </section>
+
+    <!-- Operator ID badge on a retractable reel clipped to the machine.
+         Not a control: press and drag it and it springs back (js/badge.js). -->
+    <div class="operator">
+      <svg class="reel-cable" aria-hidden="true" focusable="false"><path class="cable-line"/><path class="cable-shine"/></svg>
+      <span class="reel" aria-hidden="true"></span>
+      <div class="badge">
+        <span class="badge-clip" aria-hidden="true"></span>
+        <div class="badge-face">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <span class="badge-photo">
+            <picture>
+              <source type="image/webp" srcset="images/badge/headshot.webp">
+              <img src="images/badge/headshot.jpg" width="336" height="448" alt="Jordan Boskovich" decoding="async" draggable="false">
+            </picture>
+          </span>
+          <p class="badge-name">Jordan Boskovich</p>
+          <p class="badge-meta">CS <span aria-hidden="true">→</span><span class="visually-hidden">to</span> EE</p>
+          <p class="badge-meta"><span class="nowrap">Notre Dame&nbsp;·</span> <span class="nowrap">Class of 2029</span></p>
+          <span class="badge-strip" aria-hidden="true"><span class="badge-code"></span></span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- every project as a spec tag, in the deck's order and colours.
