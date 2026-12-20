@@ -59,13 +59,13 @@
 
   document.addEventListener("visibilitychange", sync);
 
-  // the visible word says what pressing does next: Hold while it runs,
-  // Play once it is held (the accessible name stays "Hold animation",
+  // the visible word says what pressing does next: Pause while it runs,
+  // Play once it is paused (the accessible name stays "Pause animation",
   // with aria-pressed carrying the state)
   var holdLabel = hold && hold.querySelector(".hold-label");
   function showHold() {
     hold.setAttribute("aria-pressed", String(held));
-    if (holdLabel) holdLabel.textContent = held ? "Play" : "Hold";
+    if (holdLabel) holdLabel.textContent = held ? "Play" : "Pause";
   }
 
   function waitForGesture() {

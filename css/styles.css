@@ -653,7 +653,7 @@ a { color: inherit; }
 }
 .switches .led { width: 8px; height: 8px; }
 
-/* LOOP: slide toggle */
+/* PAUSE: slide toggle (on = autoplay stopped) */
 .toggle-track {
   position: relative;
   width: 2.5rem;
@@ -674,8 +674,9 @@ a { color: inherit; }
   box-shadow: 0 2px 3px rgba(40, 25, 5, 0.45), inset 0 -1px 1px rgba(120, 90, 50, 0.3);
   transition: transform 180ms var(--ease);
 }
+/* PAUSE engaged: amber, like the held state on the project pages */
 .toggle[aria-pressed="true"] .toggle-track {
-  background: linear-gradient(to bottom, #6f9d57, #8bb871);
+  background: linear-gradient(to bottom, #c08a2e, #d9a948);
 }
 .toggle[aria-pressed="true"] .toggle-knob { transform: translateX(1.15rem); }
 

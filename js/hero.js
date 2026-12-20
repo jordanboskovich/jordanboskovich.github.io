@@ -359,7 +359,7 @@
       b = item.monitor[1] || "";
       namedItem = item;
     } else if (next === "hold" && item) {
-      a = "HOLDING FOR YOU";
+      a = "PAUSED FOR YOU";
       b = item.monitor.filter(Boolean).join(" ");
     } else if (next === "idle") {
       a = "READY";
@@ -692,7 +692,8 @@
   });
 
   function renderAuto() {
-    if (autoBtn) autoBtn.setAttribute("aria-pressed", String(autoOn));
+    // the switch is labelled PAUSE, so it reads pressed while autoplay is off
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", String(!autoOn));
   }
 
   // LOOP off stops the cycle and pauses the clip where it is;
