@@ -86,8 +86,12 @@
   font: 500 0.75rem/1.3 var(--mono);
   white-space: nowrap;
   text-overflow: ellipsis;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
 }
 [data-frame="laptop"] .chrome-url span { color: var(--accent-glow); }
+[data-frame="laptop"] .chrome-url:hover { background: #363c47; text-decoration: underline; }
+[data-frame="laptop"] .chrome-url:focus-visible { outline-color: #fff; outline-offset: -2px; }
 [data-frame="laptop"] .frame-screen { border-radius: 0 0 3px 3px; }
 [data-frame="laptop"] .frame-glass {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 35%);
