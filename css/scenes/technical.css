@@ -73,30 +73,16 @@
   box-shadow: inset 0 0 0 1px rgba(120, 112, 98, 0.45), inset 1px 2px 0 rgba(255, 255, 255, 0.7);
   pointer-events: none;
 }
-/* the meeting rail: where the lower sash overlaps the upper one, a
-   quarter of the way up the glass. The brass sash lock sits on it. */
-[data-frame="night-window"] .casing-rail {
-  position: absolute;
-  left: clamp(0.35rem, 1.3cqi, 0.55rem);
-  right: clamp(0.35rem, 1.3cqi, 0.55rem);
-  bottom: calc(clamp(0.7rem, 2.6cqi, 1.1rem) + 24%);
-  z-index: 2;
-  height: clamp(0.5rem, 1.7cqi, 0.7rem);
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.55), transparent 45%),
-    linear-gradient(to right, #d4d0c8, #e9e6df 50%, #d4d0c8);
-  box-shadow:
-    0 1px 0 #aaa69c,
-    0 3px 5px rgba(10, 8, 30, 0.45),
-    inset 0 -1px 0 rgba(120, 112, 98, 0.45);
-}
+/* the brass sash lock, centred on the top rail of the trim (nothing
+   crosses the glass) */
 [data-frame="night-window"] .casing-lock {
   position: absolute;
   left: 50%;
-  top: -35%;
+  top: calc(clamp(0.7rem, 2.6cqi, 1.1rem) / 2);
+  z-index: 2;
   width: clamp(1.6rem, 6cqi, 2.2rem);
-  height: 170%;
-  transform: translateX(-50%);
+  height: clamp(0.4rem, 1.4cqi, 0.55rem);
+  transform: translate(-50%, -50%);
   border-radius: 3px;
   background: linear-gradient(to bottom, #f2d48c, #b98d3a);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);

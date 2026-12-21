@@ -59,26 +59,139 @@
     0 0 0 5px #9da2a8,
     0 16px 28px -14px rgba(40, 40, 40, 0.4);
 }
-/* the board's Done lane: a green header strip, and the scene is the card
-   that just landed in it */
-[data-frame="kanban"] .board-heads {
+/* the task header, like a project tool's: a round checkbox and the task
+   on the left, a To do -> In progress -> Done track on the right. The
+   markup starts at Done (static: no JS, paused, reduced motion); js/scene.js
+   adds .is-live and walks data-step with the loop, and .is-burst for the
+   little burst when it lands on Done. Decorative (aria-hidden). */
+[data-frame="kanban"] .task-head {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.4rem 0.6rem;
   margin-bottom: clamp(1.1rem, 3.4cqi, 1.4rem);
-  padding: 0.3rem 0.6rem;
-  border-radius: 3px;
-  background: #a9d48a;
-  color: #24401a;
-  font: 500 0.75rem/1.2 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow: 0 0 0 1px rgba(60, 50, 20, 0.12), 0 2px 4px -2px rgba(60, 50, 20, 0.25);
 }
-[data-frame="kanban"] .head-count {
-  padding: 0.05rem 0.4rem;
+[data-frame="kanban"] .task-check {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #a89f8a;
+  background: #fff;
+}
+[data-frame="kanban"] .task-check svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: #a89f8a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 12;
+}
+[data-frame="kanban"] .task-name {
+  flex: 1 1 auto;
+  font: 700 0.85rem/1.2 var(--sans);
+  color: var(--ink);
+  white-space: nowrap;
+}
+[data-frame="kanban"] .task-track {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+[data-frame="kanban"] .task-track li {
+  position: relative;
+  padding: 0.22rem 0.5rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(122, 86, 0, 0.3);
+  background: #fffdf6;
+  color: #6b5c3c;
+  font: 700 0.7rem/1 var(--sans);
+  white-space: nowrap;
+}
+/* the thin line joining the pills */
+[data-frame="kanban"] .task-track li + li { margin-left: 0.7rem; }
+[data-frame="kanban"] .task-track li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 0.7rem;
+  height: 1px;
+  background: rgba(122, 86, 0, 0.3);
+}
+/* steps already passed: a pale wash and a solid joining line */
+[data-frame="kanban"] .task-head:is([data-step="doing"], [data-step="done"]) li[data-step="todo"],
+[data-frame="kanban"] .task-head[data-step="done"] li[data-step="doing"] {
+  background: color-mix(in srgb, var(--accent-glow) 28%, #fffdf6);
+  color: #4d3800;
+}
+[data-frame="kanban"] .task-head[data-step="doing"] li[data-step="doing"]::before,
+[data-frame="kanban"] .task-head[data-step="done"] li + li::before { background: var(--accent); }
+/* the active step: solid sticky-note yellow */
+[data-frame="kanban"] .task-head[data-step="todo"] li[data-step="todo"],
+[data-frame="kanban"] .task-head[data-step="doing"] li[data-step="doing"],
+[data-frame="kanban"] .task-head[data-step="done"] li[data-step="done"] {
+  background: var(--accent-glow);
+  box-shadow: inset 0 0 0 1px #c99a12;
+  color: #3d2c00;
+}
+/* done: the checkbox fills and shows its check */
+[data-frame="kanban"] .task-head[data-step="done"] .task-check {
+  background: var(--accent-glow);
+  box-shadow: inset 0 0 0 1.5px #c99a12;
+}
+[data-frame="kanban"] .task-head[data-step="done"] .task-check svg { stroke: #3d2c00; }
+/* while it runs: the pills ease between states, and a fresh "done" draws
+   its check and pops */
+[data-frame="kanban"] .task-head.is-live li,
+[data-frame="kanban"] .task-head.is-live li::before,
+[data-frame="kanban"] .task-head.is-live .task-check {
+  transition: background-color 220ms var(--ease), box-shadow 220ms var(--ease), color 220ms var(--ease);
+}
+[data-frame="kanban"] .task-head.is-burst .task-check { animation: task-pop 320ms var(--ease); }
+[data-frame="kanban"] .task-head.is-burst .task-check svg { animation: task-draw 260ms ease-out; }
+@keyframes task-pop { 40% { transform: scale(1.22); } }
+@keyframes task-draw { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+
+/* the burst: eight small dots fly out of the checkbox and fade (520ms) */
+[data-frame="kanban"] .task-burst {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+}
+[data-frame="kanban"] .task-burst i {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c, var(--accent-glow));
+  opacity: 0;
+}
+[data-frame="kanban"] .task-head.is-burst .task-burst i { animation: task-burst 520ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+[data-frame="kanban"] .task-burst i:nth-child(1) { --a: 0deg; }
+[data-frame="kanban"] .task-burst i:nth-child(2) { --a: 45deg; --c: #e98a6b; }
+[data-frame="kanban"] .task-burst i:nth-child(3) { --a: 90deg; --c: #7cc46a; }
+[data-frame="kanban"] .task-burst i:nth-child(4) { --a: 135deg; --c: #5b86d6; }
+[data-frame="kanban"] .task-burst i:nth-child(5) { --a: 180deg; }
+[data-frame="kanban"] .task-burst i:nth-child(6) { --a: 225deg; --c: #e98a6b; }
+[data-frame="kanban"] .task-burst i:nth-child(7) { --a: 270deg; --c: #7cc46a; }
+[data-frame="kanban"] .task-burst i:nth-child(8) { --a: 315deg; --c: #5b86d6; }
+@keyframes task-burst {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(5px) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(17px) scale(0.4); }
 }
 
 /* the card: paper with a yellow band, held by two strips of tape */
@@ -171,4 +284,5 @@
 @media (prefers-reduced-motion: reduce) {
   [data-frame="kanban"] .frame-hold,
   [data-frame="kanban"] .frame-hold:hover { transition: none; }
+  [data-frame="kanban"] .task-head * { transition: none !important; animation: none !important; }
 }

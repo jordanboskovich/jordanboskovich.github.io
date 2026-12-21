@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Management @ ODL · Jordan Boskovich</title>
 <meta name="description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
+<!-- link previews: this page's header scene, cropped to 1200x630 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jordan Boskovich">
+<meta property="og:title" content="Project Management @ ODL · Jordan Boskovich">
+<meta property="og:description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
+<meta property="og:url" content="https://jordanboskovich.github.io/work/odl.html">
+<meta property="og:image" content="https://jordanboskovich.github.io/images/og/odl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A painted scene on a rainy day: Jordan moving a sticky note across a large kanban whiteboard, with rain streaking the tall windows and a clipboard of notes on the table.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Project Management @ ODL · Jordan Boskovich">
+<meta name="twitter:description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
+<meta name="twitter:image" content="https://jordanboskovich.github.io/images/og/odl.jpg">
+<meta name="twitter:image:alt" content="A painted scene on a rainy day: Jordan moving a sticky note across a large kanban whiteboard, with rain streaking the tall windows and a clipboard of notes on the table.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -55,8 +70,18 @@
     <div class="project-aside">
       <figure class="scene-frame" data-frame="kanban">
         <div class="frame-body">
-          <!-- the board's Done lane: the scene is the card that just landed in it -->
-          <div class="board-heads" aria-hidden="true"><span>Done</span><span class="head-count">PM-01</span></div>
+          <!-- a task header like a project tool's: the step advances with the
+               loop (js/scene.js). Static "Done" without JS, when paused or
+               under reduced motion. Decorative; the figcaption says it. -->
+          <div class="task-head" data-step="done" aria-hidden="true">
+            <span class="task-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4"/></svg><span class="task-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="task-name">Ship capacity report</span>
+            <ol class="task-track">
+              <li data-step="todo">To do</li>
+              <li data-step="doing">In progress</li>
+              <li data-step="done">Done</li>
+            </ol>
+          </div>
           <div class="frame-card">
             <span class="card-tape" aria-hidden="true"></span><span class="card-tape" aria-hidden="true"></span>
             <div class="frame-screen">
@@ -77,6 +102,7 @@
             </button>
           </div>
         </div>
+        <figcaption class="visually-hidden">A task card for this project, Ship capacity report, marked done.</figcaption>
       </figure>
 
       <section class="spec-tag spec-tag-aside" aria-label="Project details">
@@ -239,6 +265,8 @@
   <ul class="foot-links">
     <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
     <li><a href="../resume.pdf">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/jordan-boskovich-9585b135b/">LinkedIn</a></li>
+    <li><a href="https://github.com/jordanboskovich">GitHub</a></li>
   </ul>
 </footer>
 </body>

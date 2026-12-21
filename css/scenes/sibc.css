@@ -93,12 +93,11 @@
   box-shadow: 0 3px 5px -1px rgba(30, 40, 70, 0.35);
 }
 
-/* two pull cords hang from the slat; their rings are Hold and Sound */
+/* a pull cord hangs from the slat; its ring is Pause */
 [data-frame="projector"] .frame-cord {
   display: grid;
   justify-items: center;
 }
-[data-frame="projector"] .frame-controls { gap: 1.25rem; align-items: start; }
 [data-frame="projector"] .frame-hold::before {
   content: "";
   width: 2px;
