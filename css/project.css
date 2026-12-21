@@ -377,7 +377,7 @@
 }
 .project-body p + p { margin-top: 1em; }
 
-/* ---------- What I built: each deliverable beside its inspection print ---------- */
+/* ---------- What I built: each deliverable beside its print ---------- */
 
 .deliverable {
   display: grid;
@@ -392,14 +392,16 @@
 .deliverable:nth-of-type(2) .print { --tilt: -1.2deg; }
 .deliverable:nth-of-type(3) .print { --tilt: 0.8deg; }
 
-/* a print clipped to the job: white border, binder clip, inspection stamp */
+/* a print clipped to the job: white border, binder clip */
 .print {
   position: relative;
   margin: 0.6rem 0 0;
   padding: 0.55rem 0.55rem 0;
   background: #fffefa;
   box-shadow: 0 1px 1px rgba(80, 60, 30, 0.18), 0 10px 22px -8px rgba(80, 60, 30, 0.3);
-  transform: rotate(var(--tilt, 0deg));
+  /* hangs from the clip; js/prints.js swings it with --sway */
+  transform: rotate(calc(var(--tilt, 0deg) + var(--sway, 0deg)));
+  transform-origin: 50% 0;
 }
 .print-clip {
   /* binder clip: a black jaw and two wire handles */
@@ -448,22 +450,6 @@
   font-weight: 500;
   line-height: 1.35;
   text-wrap: balance;
-}
-/* the stamp sits on the print's bottom corner, clear of the photo and of
-   any clip or tape at the top */
-.print-stamp {
-  position: absolute;
-  right: -0.6rem;
-  bottom: -0.55rem;
-  padding: 0.2rem 0.45rem;
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  color: var(--accent);
-  font: 500 0.75rem/1.2 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: rgba(255, 254, 250, 0.72);
-  transform: rotate(-7deg);
 }
 
 /* ---------- Placeholder: a section that is still to be designed ---------- */
