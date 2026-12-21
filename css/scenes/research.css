@@ -239,6 +239,8 @@
   box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.45), 0 0 5px #ffb547;
 }
 
+/* Hold and Sound: two keys stacked at the foot of the panel */
+[data-frame="monitor"] .frame-controls { flex-direction: column; width: 100%; gap: 0.4rem; }
 
 /* a narrow frame (phones): the controls become a strip under the screen */
 @container (max-width: 26rem) {
@@ -250,6 +252,7 @@
   [data-frame="monitor"] .frame-trace { width: 4.5rem; }
   [data-frame="monitor"] .knob { width: 1.8rem; }
   [data-frame="monitor"] .frame-hold { width: auto; padding: 0 0.9rem; }
+  [data-frame="monitor"] .frame-controls { flex-direction: row; width: auto; }
 }
 
 

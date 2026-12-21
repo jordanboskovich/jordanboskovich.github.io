@@ -312,6 +312,25 @@
   cursor: pointer;
 }
 .frame-hold[hidden] { display: none; }
+/* Hold and Sound sit together wherever the frame puts its control */
+.frame-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* Sound's LED: dark while muted, lit once sound is on. (Where Hold's LED is
+   lit while the loop runs; the projector ring and the stitched tag already
+   read as empty or filled.) */
+.scene-frame:is([data-frame="monitor"], [data-frame="night-window"], [data-frame="laptop"], [data-frame="kanban"]) .frame-hold.frame-sound .hold-led {
+  background: #5d564a;
+  box-shadow: 0 0 0 1px rgba(30, 25, 15, 0.45);
+}
+.scene-frame:is([data-frame="monitor"], [data-frame="night-window"], [data-frame="laptop"], [data-frame="kanban"]) .frame-hold.frame-sound[aria-pressed="true"] .hold-led {
+  background: var(--sound-on, var(--accent-glow));
+  box-shadow: 0 0 0 1px rgba(30, 25, 15, 0.45), 0 0 5px var(--sound-on, var(--accent-glow));
+}
+/* yellow on a yellow sticky note would vanish: the kanban lights green */
+.scene-frame[data-frame="kanban"] { --sound-on: #3f8f3a; }
 .hold-led { flex: none; }
 /* the frames are dark, wooden or busy: give the focus ring a light halo
    so it reads on any of them */
