@@ -514,7 +514,7 @@ def machine_text():
     out = {}
     for slug, _ in LINE:
         c = DATA[slug]
-        words = lambda x: {"screen": x["machine_screen"], "description": x["machine"]}
+        words = lambda x: {"description": x["machine"], "short": x["machine_short"]}
         out[slug] = {"label": c.get("machine_label", c["name"]), "button": c["machine_button"]}
         out[slug].update({k: words(v) for k, v in c["items"].items()} if "items" in c else words(c))
     return ("// Written by tools/build_pages.py from content/site.json. Don't edit here.\n"

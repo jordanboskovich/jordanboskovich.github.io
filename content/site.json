@@ -16,7 +16,9 @@
     "first_name": "Jordan",
     "tagline": "You can find me somewhere between software, hardware, and the planning that holds projects together!",
     "search_description": "Jordan Boskovich: engineering student at Notre Dame working across hardware and software. RF sensors, a startup, and robots that play football.",
-    "machine_hint": "Press a button and the claw fetches that project.",
+    "machine_title": "Jordan’s Workshop",
+    "machine_subtitle": "Press a button to see something I’ve worked on",
+    "machine_start": "Choose a project below.",
     "badge_major_from": "Computer Science",
     "badge_major_to": "Electrical Engineering",
     "badge_school": "Notre Dame · Class of 2029",
@@ -28,11 +30,8 @@
     "card_role": "Undergrad researcher",
     "card_dates": "2026–now",
     "machine_button": "Wireless Research",
-    "machine_screen": [
-      "WIRELESS",
-      "RESEARCH"
-    ],
     "machine": "RadioHound: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of where sensors should go.",
+    "machine_short": "RadioHound: RF sensor network research.",
     "search_description": "RadioHound at Notre Dame’s Wireless Institute: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of sensor placement.",
     "summary": "RadioHound is Notre Dame’s network of low-cost radio sensors. I write software that makes it easier to run experiments on them.",
     "readout_label": "CH1 · RH-01",
@@ -97,11 +96,8 @@
     "card_role": "CTO",
     "card_dates": "2026–now",
     "machine_button": "Kickstart Careers",
-    "machine_screen": [
-      "KICKSTART",
-      "CTO"
-    ],
     "machine": "I’m CTO and sole engineer of a startup that helps teens and young adults find their first jobs and internships.",
+    "machine_short": "CTO and sole engineer of a jobs startup.",
     "search_description": "Kickstart Careers: Jordan is CTO and sole engineer of a startup that connects teens and young adults with local businesses for first jobs and internships.",
     "summary": "I’m CTO and sole engineer at a four-person startup that connects teens and young adults with local businesses for first jobs and internships.",
     "readout_label": "~/kickstart $",
@@ -156,11 +152,8 @@
     "card_role": "Project leader",
     "card_dates": "2025–now",
     "machine_button": "SIBC",
-    "machine_screen": [
-      "SIBC",
-      "CONSULTING"
-    ],
     "machine": "Amazon Campus: a hub for student clubs, built on AWS by a team I co-led and presented at Amazon in Seattle.",
+    "machine_short": "Amazon Campus: a hub for student clubs.",
     "search_description": "Student International Business Council: Jordan co-led the student team that built Amazon Campus on AWS and presented it at Amazon in Seattle.",
     "summary": "SIBC runs student projects for real companies. I co-led the eight-person team that built Amazon Campus, a hub for student clubs, and presented it at Amazon in Seattle.",
     "readout_label": "Slide 01 · Summary",
@@ -224,22 +217,16 @@
         "card": "Building, repairing and coding four-wheeled robots. 2nd at nationals.",
         "card_role": "Builder",
         "card_dates": "2025–now",
-        "machine_screen": [
-          "ROBOTIC",
-          "FOOTBALL"
-        ],
-        "machine": "Robotic Football: I build, repair and help code four-wheeled robots. We placed 2nd at nationals."
+        "machine": "Robotic Football: I build, repair and help code four-wheeled robots. We placed 2nd at nationals.",
+        "machine_short": "Robotic Football: 2nd at nationals."
       },
       "plasma": {
         "name": "Caltech Plasma Lab",
         "card": "A custom plasma probe, and the circuits that connect it.",
         "card_role": "Research intern",
         "card_dates": "2024–2025",
-        "machine_screen": [
-          "TECHNICAL",
-          "PLASMA RESEARCH"
-        ],
-        "machine": "Caltech: I built a modified Langmuir probe for studying plasma, and the custom circuits that connect it."
+        "machine": "Caltech: I built a modified Langmuir probe for studying plasma, and the custom circuits that connect it.",
+        "machine_short": "Caltech: a custom plasma probe."
       }
     },
     "details": {
@@ -286,11 +273,8 @@
     "card_role": "PM Fellow",
     "card_dates": "2025–now",
     "machine_button": "ODL Proj. Mgmt",
-    "machine_screen": [
-      "ODL",
-      "PROJECT MGMT"
-    ],
     "machine": "For Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.",
+    "machine_short": "An impact tracker for 215+ projects.",
     "search_description": "Project management at Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.",
     "summary": "ODL is Notre Dame’s Office of Digital Learning. I built the tracker it uses to manage its projects, and the Python scripts that keep it up to date.",
     "readout_label": "Done · PM-01",
@@ -351,33 +335,24 @@
         "card": "The fuel behind most of the projects above.",
         "card_role": "Fuel",
         "card_dates": "Daily",
-        "machine_screen": [
-          "OFF THE CLOCK",
-          "COFFEE"
-        ],
-        "machine": "Iced coffee: the fuel behind most of these projects. I also co-hosted a radio show called A Whole Latte Nothing."
+        "machine": "Iced coffee: the fuel behind most of these projects. I also co-hosted a radio show called A Whole Latte Nothing.",
+        "machine_short": "Iced coffee: the fuel behind it all."
       },
       "crochet": {
         "name": "Crochet",
         "card": "Small stuffed animals, one row at a time.",
         "card_role": "Crochet",
         "card_dates": "Off hours",
-        "machine_screen": [
-          "OFF THE CLOCK",
-          "CROCHET"
-        ],
-        "machine": "Crochet: small stuffed animals, one row at a time."
+        "machine": "Crochet: small stuffed animals, one row at a time.",
+        "machine_short": "Crochet: small stuffed animals."
       },
       "volleyball": {
         "name": "Volleyball",
         "card": "For when the workshop closes.",
         "card_role": "Volleyball",
         "card_dates": "Off hours",
-        "machine_screen": [
-          "OFF THE CLOCK",
-          "VOLLEYBALL"
-        ],
-        "machine": "Volleyball, for when the workshop closes."
+        "machine": "Volleyball, for when the workshop closes.",
+        "machine_short": "For when the workshop closes."
       }
     },
     "details": {

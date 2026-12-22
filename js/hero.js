@@ -12,7 +12,7 @@
 
   // Readout timing in seconds into a clip.
   // (the item's lines then stay up until the next fetch)
-  const T = { scan: 4.5, name: 5.6, holdFrom: 3.4, holdTo: 7.2 };
+  const T = { scan: 4.5, name: 6.7, holdFrom: 3.4, holdTo: 7.2 };
   // Looping clips run back to back: every clip starts and ends on the same
   // rest frame, so the next one starts this close to the end of the last
   // and the cut is invisible. Their audio crossfades over the same moment.
@@ -23,17 +23,19 @@
   const machine = document.querySelector(".machine");
   const videos = Array.from(document.querySelectorAll(".clip"));
   const lcd = document.querySelector(".lcd");
-  const l1 = document.querySelector(".lcd-l1");
-  const l2 = document.querySelector(".lcd-l2");
+  const stateEl = document.querySelector(".lcd-state");
+  const countEl = document.querySelector(".lcd-count");
+  const lcdBody = document.querySelector(".lcd-body");
+  const nowName = document.getElementById("hero-now-name");
+  const nowDesc = document.getElementById("hero-now-desc");
   const held = document.querySelector(".held-item");
   const list = document.querySelector(".buttons");
-  const description = document.querySelector(".description");
   const goBtn = document.querySelector(".go");
   const goLabel = goBtn && goBtn.querySelector(".go-label");
   const status = document.getElementById("hero-status");
   const autoBtn = document.getElementById("loop-switch");
   const soundBtn = document.getElementById("sound-switch");
-  if (!machine || !list || !lcd) return;
+  if (!machine || !list || !lcd || !lcdBody) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -307,6 +309,40 @@
     keys.set(group.id, btn);
   });
 
+  // ---------- LCD entries ----------
+  // One entry per item (full group name, then the item's description, with
+  // the one-line version for phones), all stacked in one grid cell: the LCD
+  // is always as tall as the longest entry, so the deck below never moves.
+  const entries = new Map();
+  const idleEntry = lcdBody.querySelector('[data-key="idle"]');
+  const entryKey = (group, item) => group.id + "/" + item.name;
+  deckOrder.forEach((group) => {
+    group.items.forEach((item) => {
+      const p = document.createElement("p");
+      p.className = "lcd-entry";
+      p.dataset.group = group.id;  // the name glows in its button's colour
+      const name = document.createElement("span");
+      name.className = "lcd-name";
+      name.textContent = group.label;
+      const long = document.createElement("span");
+      long.className = "lcd-desc lcd-long";
+      long.textContent = item.description;
+      const short = document.createElement("span");
+      short.className = "lcd-desc lcd-short";
+      short.textContent = item.short || item.description;
+      p.append(name, long, short);
+      lcdBody.appendChild(p);
+      entries.set(entryKey(group, item), p);
+    });
+  });
+  let shownEntry = idleEntry;
+  function showEntry(el) {
+    if (!el || el === shownEntry) return;
+    if (shownEntry) shownEntry.classList.remove("is-shown");
+    el.classList.add("is-shown");
+    shownEntry = el;
+  }
+
   // the LED and the latched cap show which group is playing
   function setPlaying(id) {
     keys.forEach((btn, gid) => btn.setAttribute("aria-pressed", String(gid === id)));
@@ -323,8 +359,11 @@
     if (user && status) status.textContent = group.label + ". " + item.description;
   }
 
+  // the LCD is aria-hidden: the hidden "now showing" line (read in place,
+  // and the description of VIEW PROJECT) carries its name and description
   function showResult(group, item) {
-    description.textContent = item.description;
+    if (nowName) nowName.textContent = group.label + " (project " + (deckOrder.indexOf(group) + 1) + " of " + deckOrder.length + ")";
+    if (nowDesc) nowDesc.textContent = item.description;
     const text = group.linkText || "View project";
     goLabel.textContent = text;
     goBtn.href = group.page;
@@ -335,44 +374,38 @@
 
   // ---------- LCD readout ----------
 
-  // The LCD always says something:
-  //   idle   nothing fetched yet (or autoplay off): how to start
-  //   fetch  from the first frame of a clip: which group is coming
-  //   scan   while the beam sweeps the item
-  //   name   the item's two lines, kept until the next fetch
+  // The LCD always says something. Line 1 is the status (with the project's
+  // place on the deck, e.g. 5/6, on the right); below it the project's full
+  // name and description, shown from the first frame of its clip. While the
+  // clip plays only the status changes:
+  //   idle   nothing picked yet: READY / "Choose a project below."
+  //   fetch  FETCHING… from the first frame
+  //   scan   SCANNING… while the beam sweeps the item
+  //   name   FETCHED, kept until the next fetch
   //   hold   autoplay is waiting because the visitor is at the machine
+  const STATUS = { fetch: "FETCHING\u2026", scan: "SCANNING\u2026", name: "FETCHED", hold: "PAUSED FOR YOU" };
   let phase = "";
-  let namedItem = null;  // the item whose lines the LCD has shown
-  function setMonitor(next, item) {
-    const key = next + ":" + (item ? item.name : "") + ":" + (current ? current.group.id : "");
+  function setMonitor(next) {
+    const item = current && current.item;
+    const key = next + ":" + (current ? entryKey(current.group, item) : "");
     if (key === phase) return;
     phase = key;
     lcd.classList.toggle("is-scanning", next === "scan");
-    let a = "", b = "";
-    if (next === "fetch" && current) {
-      a = "FETCHING\u2026";
-      b = (current.group.engrave || current.group.label).toUpperCase();
-    } else if (next === "scan") {
-      a = "SCANNING\u2026";
-    } else if (next === "name" && item) {
-      a = item.monitor[0] || "";
-      b = item.monitor[1] || "";
-      namedItem = item;
-    } else if (next === "hold" && item) {
-      a = "PAUSED FOR YOU";
-      b = item.monitor.filter(Boolean).join(" ");
-    } else if (next === "idle") {
-      a = "READY";
-      b = "PRESS A BUTTON BELOW";
+    if (next === "idle" || !current) {
+      stateEl.textContent = "READY";
+      countEl.textContent = "";
+      showEntry(idleEntry);
+      return;
     }
-    l1.textContent = a;
-    l2.textContent = b;
+    stateEl.textContent = STATUS[next] || "";
+    countEl.textContent = (deckOrder.indexOf(current.group) + 1) + "/" + deckOrder.length;
+    showEntry(entries.get(entryKey(current.group, item)));
   }
 
-  // after a hold or LOOP off, go back to the last item read out
+  // after a hold, LOOP off or a failed clip: the current project as fetched
+  // (its name and description are already up), or READY if there is none
   function restoreReadout() {
-    if (current && namedItem === current.item) setMonitor("name", current.item);
-    else setMonitor("idle");
+    setMonitor(current ? "name" : "idle");
   }
 
   function setHeld(on) {
@@ -435,9 +468,9 @@
     hideVideo();
     fakeRunning = true;
     const at = (ms, fn) => fakeTimers.push(setTimeout(() => { if (t === token) fn(); }, ms));
-    at(500, () => setMonitor("scan", item));
-    at(1700, () => setMonitor("name", item));
-    at(4600, () => { fakeRunning = false; clipDone(); });
+    at(500, () => setMonitor("scan"));
+    at(2900, () => setMonitor("name"));
+    at(5800, () => { fakeRunning = false; clipDone(); });
   }
 
   // ---------- video (two elements, so the next clip can buffer) ----------
@@ -554,8 +587,8 @@
       if (t !== token || !v) return;
       const s = v.currentTime;
       if (s < T.scan) setMonitor("fetch");
-      else if (s < T.name) setMonitor("scan", current.item);
-      else setMonitor("name", current.item);
+      else if (s < T.name) setMonitor("scan");
+      else setMonitor("name");
       setHeld(s >= T.holdFrom && s < T.holdTo);
       const left = v.duration ? v.duration - s : Infinity;
       // looping: start the next clip in the last frames, so there is no gap
@@ -634,7 +667,7 @@
       if (holding()) {
         // the visitor is at the machine: keep VIEW PROJECT where it is
         pendingAdvance = true;
-        if (current) setMonitor("hold", current.item);
+        if (current) setMonitor("hold");
         return;
       }
       const id = nextAutoplayId();
@@ -808,8 +841,70 @@
     const item = group.items.find((it) => it.name === saved.item) || group.items[0];
     current = { group, item, user: true };
     showOnDeck(group, item, false);
-    setMonitor("name", item);
+    setMonitor("name");
   }
+
+  // ---------- the nameplate slider ----------
+  // The plate rides in a recessed track like the PAUSE knob: a mouse passing
+  // over it nudges it a few pixels away from the side it came in on, and it
+  // drifts to a stop there (no snapping back); it can also be dragged along
+  // its track. Purely for fun: its place is kept as a fraction of the track,
+  // so a resize never pushes it out.
+  (function plateSlider() {
+    const slot = document.querySelector(".plate-slot");
+    const plate = slot && slot.querySelector(".nameplate");
+    if (!slot || !plate) return;
+    let frac = 0;
+    let drag = null;
+    const inset = () => parseFloat(getComputedStyle(slot).paddingLeft) || 0;
+    const room = () => Math.max(0, slot.clientWidth - plate.offsetWidth - 2 * inset());
+    function place() {
+      const r = room();
+      plate.style.setProperty("--x", (frac * r).toFixed(1) + "px");
+      slot.classList.toggle("can-slide", r > 8);
+    }
+    const NUDGE = 7;   // px; the track has little spare room
+    let lastNudge = 0;
+    let driftTimer = 0;
+    plate.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || drag || reduceMotion.matches) return;
+      const r = room();
+      const now = performance.now();
+      if (r <= 8 || now - lastNudge < 600) return;
+      lastNudge = now;
+      const box = plate.getBoundingClientRect();
+      const dir = e.clientX < box.left + box.width / 2 ? 1 : -1;  // pushed away from the cursor
+      frac = Math.min(1, Math.max(0, frac + (dir * NUDGE) / r));
+      plate.classList.add("is-drifting");
+      clearTimeout(driftTimer);
+      driftTimer = setTimeout(() => plate.classList.remove("is-drifting"), 950);
+      place();
+    });
+    plate.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || room() <= 8) return;
+      drag = { x0: e.clientX, f0: frac, id: e.pointerId };
+      plate.classList.remove("is-drifting");
+      plate.setPointerCapture(e.pointerId);
+      slot.classList.add("is-dragging");
+      e.preventDefault();
+    });
+    plate.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const r = room();
+      frac = Math.min(1, Math.max(0, drag.f0 + (e.clientX - drag.x0) / r));
+      place();
+    });
+    const end = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      slot.classList.remove("is-dragging");
+      place();
+    };
+    plate.addEventListener("pointerup", end);
+    plate.addEventListener("pointercancel", end);
+    new ResizeObserver(place).observe(slot);
+    place();
+  })();
 
   renderAuto();
   setMonitor("idle");

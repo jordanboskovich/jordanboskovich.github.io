@@ -32,7 +32,7 @@
 <link rel="preload" as="image" href="images/hero-rest-1600.webp" type="image/webp">
 <link rel="stylesheet" href="css/styles.css">
 <!-- without JavaScript the deck is a plain list of links; hide the controls that need script -->
-<noscript><style>.readout, .switches, .description { display: none; }</style></noscript>
+<noscript><style>.readout, .switches { display: none; }</style></noscript>
 <script src="js/text.js" defer></script>
 <script src="js/clips.js" defer></script>
 <script src="js/hero.js" defer></script>
@@ -72,15 +72,21 @@
 
     <!-- The machine: a cream-plastic cabinet with a screen, an LCD readout,
          and a control deck. The deck is the site's project navigation. -->
-    <section class="machine" id="machine" tabindex="-1" aria-label="Project scanner">
+    <section class="machine" id="machine" tabindex="-1" aria-labelledby="workshop-title">
       <span class="screw screw-tl" aria-hidden="true"></span>
       <span class="screw screw-tr" aria-hidden="true"></span>
       <span class="screw screw-bl" aria-hidden="true"></span>
       <span class="screw screw-br" aria-hidden="true"></span>
 
-      <!-- top strip: power lamp, the PAUSE and SOUND switches, vent grille -->
+      <!-- top strip: power lamp, the nameplate on its slider track, the PAUSE and SOUND switches -->
       <div class="cabinet-top">
         <span class="power-led" aria-hidden="true"></span>
+        <div class="plate-slot">
+          <div class="nameplate">
+            <h2 class="plate-title" id="workshop-title" data-text="home.machine_title">Jordan’s Workshop</h2>
+            <p class="plate-sub" data-text="home.machine_subtitle">Press a button to see something I’ve worked on</p>
+          </div>
+        </div>
         <div class="switches">
           <button class="toggle" id="loop-switch" type="button" aria-pressed="false">
             <span class="led" aria-hidden="true"></span>
@@ -93,7 +99,6 @@
             <span class="engrave">Sound</span>
           </button>
         </div>
-        <span class="vent" aria-hidden="true"></span>
       </div>
 
       <div class="bezel">
@@ -109,12 +114,20 @@
         </div>
       </div>
 
-      <!-- readout row: the LCD names what was fetched; VIEW PROJECT opens it -->
+      <!-- readout panel: the LCD names and describes what was fetched, and
+           VIEW PROJECT opens it. The LCD is decorative (aria-hidden); the
+           hidden "now showing" line carries the same words for screen readers.
+           js/hero.js fills .lcd-body with one entry per item, stacked in one
+           grid cell, so the panel is always as tall as the longest entry. -->
       <div class="readout">
         <div class="lcd" aria-hidden="true">
-          <p class="lcd-text"><span class="lcd-l1"></span><span class="lcd-l2"></span></p>
+          <p class="lcd-status"><span class="lcd-state">READY</span><span class="lcd-count"></span></p>
+          <div class="lcd-body">
+            <p class="lcd-entry is-shown" data-key="idle"><span class="lcd-desc" data-text="home.machine_start">Choose a project below.</span></p>
+          </div>
         </div>
-        <a class="go" aria-disabled="true">
+        <p class="visually-hidden" id="hero-now">Now showing: <span id="hero-now-name">nothing yet</span>. <span id="hero-now-desc" data-text="home.machine_start">Choose a project below.</span></p>
+        <a class="go" aria-disabled="true" aria-describedby="hero-now-desc">
           <span class="go-cap" aria-hidden="true"></span>
           <span class="go-label">View project</span>
           <svg class="go-arrow" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
@@ -134,8 +147,6 @@
           </ul>
         </noscript>
       </nav>
-
-      <p class="description" data-text="home.machine_hint">Press a button and the claw fetches that project.</p>
 
       <p class="visually-hidden" id="hero-status" role="status"></p>
     </section>

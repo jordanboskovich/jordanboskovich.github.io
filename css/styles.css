@@ -149,8 +149,9 @@ a { color: inherit; }
 .hero {
   /* the cabinet's width: ~900px at most, and narrow enough on short laptop
      screens that the whole cabinet fits above the fold (the screen is 16:9;
-     the rest of the cabinet is about 26rem tall). Floor 440px. */
-  --machine-w: min(900px, max(440px, calc((100svh - 31rem) * 1.78 + 5rem)));
+     the rest of the cabinet, with the nameplate and the taller LCD, is
+     about 28.5rem). Floor 440px. */
+  --machine-w: min(860px, max(440px, calc(((100svh - 34rem) * 1.78 + 5rem) * 0.95)));
   --hero-gap: clamp(2rem, 4vw, 4.5rem);
 
   display: grid;
@@ -175,7 +176,7 @@ a { color: inherit; }
   max-width: var(--intro-w);
   /* the cabinet's top strip sits above the screen; drop by the same amount,
      plus a little extra so the block sits lower beside the screen */
-  padding-top: calc(clamp(0.9rem, 1.8vw, 1.6rem) * 1 + 1.4rem + var(--intro-drop, clamp(1.25rem, 5vh, 3.5rem)));
+  padding-top: calc(clamp(0.9rem, 1.8vw, 1.6rem) * 1.3 + 3.35rem + var(--intro-drop, clamp(1.25rem, 5vh, 3.5rem)));
 }
 
 .intro h1 {
@@ -301,15 +302,16 @@ a { color: inherit; }
 .screw-br { right: 12px; bottom: 12px; }
 .screw-tr::after, .screw-bl::after { transform: rotate(-20deg); }
 
-/* top strip: power lamp, the LOOP and SOUND switches, vent grille */
+/* top strip: power lamp, the brass nameplate, then the PAUSE and SOUND
+   switches on the right */
 .cabinet-top {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2vw, 1.25rem);
-  min-height: 1.9rem;
-  margin: 0 1.4rem calc(var(--pad) * 0.4);
+  row-gap: 0.35rem;
+  gap: clamp(0.6rem, 1.6vw, 1rem);
+  margin: calc(var(--pad) * 0.15) 1.4rem calc(var(--pad) * 0.55);
 }
-.cabinet-top .vent { height: 0.95rem; margin-left: auto; }
+.cabinet-top .switches { margin-left: auto; }
 
 .power-led {
   width: 7px;
@@ -319,15 +321,79 @@ a { color: inherit; }
   box-shadow: 0 0 6px rgba(127, 195, 95, 0.8), inset 0 0 0 1px rgba(40, 80, 20, 0.25);
 }
 
-.vent {
-  width: clamp(5rem, 14%, 8rem);
-  height: 100%;
-  border-radius: 4px;
-  background: repeating-linear-gradient(90deg,
-    rgba(100, 72, 36, 0.55) 0 3px,
-    rgba(255, 255, 255, 0.55) 3px 4px,
-    transparent 4px 8px);
-  box-shadow: inset 0 1px 2px rgba(90, 60, 25, 0.25);
+/* the nameplate rides in a recessed track, the PAUSE toggle's track
+   stretched across the strip; the plate is a cream knob in the switches'
+   colours. A passing cursor nudges it a few pixels, and it can be
+   dragged along the track (js: plateSlider). */
+.plate-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: linear-gradient(to bottom, #8f7a58, #a8936d);
+  box-shadow: inset 0 2px 4px rgba(40, 25, 5, 0.5), 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.nameplate {
+  --x: 0px;
+  position: relative;
+  min-width: min-content;         /* never narrower than its title */
+  max-width: calc(100% - 1rem);   /* leaves it room to slide */
+  padding: 0.28rem 1.1rem 0.34rem;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #fffdf6, #efe4cc 55%, #e6d7b8);
+  box-shadow:
+    0 2px 3px rgba(40, 25, 5, 0.45),
+    inset 0 -1px 1px rgba(120, 90, 50, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateX(var(--x));
+  transition: transform 220ms var(--ease);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.plate-slot.can-slide .nameplate { cursor: grab; }
+/* a hover nudge drifts it a few pixels and it stays there */
+.nameplate.is-drifting { transition-duration: 900ms; transition-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1); }
+.plate-slot.is-dragging .nameplate {
+  cursor: grabbing;
+  transform: translateX(var(--x));
+  transition: none;
+}
+/* grip ridges at each end, like the ribs on a slider knob */
+.nameplate::before,
+.nameplate::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 0.9rem;
+  margin-top: -0.45rem;
+  background: repeating-linear-gradient(90deg, rgba(90, 64, 30, 0.42) 0 1px, rgba(255, 255, 255, 0.7) 1px 2px, transparent 2px 3px);
+}
+.nameplate::before { left: 0.38rem; }
+.nameplate::after { right: 0.38rem; }
+
+/* stamped into the plate: dark letters with a light lower edge, in the
+   switches' ink */
+.plate-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.375rem;            /* 22px: Gambetta's floor */
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #3a2b1d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+.plate-sub {
+  margin-top: 0.1rem;
+  font-size: 0.8125rem;           /* 13px */
+  font-weight: 500;
+  line-height: 1.3;
+  color: #4f3d29;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  text-wrap: balance;
 }
 
 /* ---------- Screen ---------- */
@@ -411,26 +477,18 @@ a { color: inherit; }
 }
 .held-item.is-live { pointer-events: auto; cursor: pointer; }
 
-/* ---------- LCD readout ---------- */
+/* ---------- Readout panel: the LCD, with VIEW PROJECT inside it ---------- */
 
-/* ---------- Readout row: LCD with the switches beside it ---------- */
-
+/* one dark glass panel set into the cabinet: the LCD's words on the left,
+   VIEW PROJECT on the right (under the words on phones) */
 .readout {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.6rem, 1.6vw, 1.25rem);
-  margin-top: calc(var(--pad) * 0.6);
-}
-
-.lcd {
   position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
   display: flex;
   align-items: center;
-  min-height: 3.2rem;
-  padding: 0.5rem 1rem;
-  border-radius: 9px;
+  gap: clamp(0.8rem, 1.6vw, 1.25rem);
+  margin-top: calc(var(--pad) * 0.6);
+  padding: 0.7rem 0.8rem 0.75rem 1.05rem;
+  border-radius: 11px;
   background:
     repeating-linear-gradient(90deg, rgba(255, 181, 71, 0.03) 0 1px, transparent 1px 4px),
     linear-gradient(to bottom, #241505, #2e1b07);
@@ -438,16 +496,8 @@ a { color: inherit; }
     inset 0 2px 6px rgba(0, 0, 0, 0.6),
     0 0 0 3px #d3bf98,
     0 1px 0 3px rgba(255, 255, 255, 0.7);
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: clamp(0.82rem, 0.7rem + 0.35vw, 1rem);
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  color: var(--amber);
-  text-shadow: 0 0 0.45em rgba(255, 165, 50, 0.65);
-  overflow: hidden;
 }
-.lcd::after {
+.readout::after {
   /* faint glass highlight */
   content: "";
   position: absolute;
@@ -457,23 +507,73 @@ a { color: inherit; }
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), transparent 45%);
 }
 
-.lcd-text {
+.lcd {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--mono);
+  color: var(--amber);
+  /* sized by the cabinet, not the window, so line breaks follow the cabinet */
+  --lcd-size: clamp(0.8rem, 0.4rem + 1.4cqi, 0.93rem);
+  font-size: var(--lcd-size);
+}
+
+/* line 1: status on the left, the project's place on the deck on the right */
+.lcd-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 500;
+  font-size: 0.86em;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-shadow: 0 0 0.45em rgba(255, 165, 50, 0.6);
+}
+.lcd-count { letter-spacing: 0.06em; }
+
+/* every entry sits in the same cell; the cell is as tall as the longest,
+   so the panel's height never changes as entries swap */
+.lcd-body {
+  display: grid;
+  margin-top: 0.3em;
+}
+.lcd-entry {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  max-width: 100%;
-  white-space: nowrap;
+  gap: 0.25em;
+  visibility: hidden;
 }
-/* an over-long line ends in an ellipsis instead of being cut mid-letter */
-.lcd-l1,
-.lcd-l2 {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.lcd-l1:empty::before,
-.lcd-l2:empty::before { content: "\00a0"; }
+.lcd-entry.is-shown { visibility: visible; }
 
-.lcd.is-scanning .lcd-l1::after {
+/* line 2: the full project name in capitals */
+.lcd-name {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 0.45em rgba(255, 165, 50, 0.6);
+  text-wrap: balance;
+}
+/* each project's name glows in its button's cap colour */
+.lcd-entry[data-group] .lcd-name {
+  color: color-mix(in srgb, var(--cap) 80%, #fff);
+  text-shadow: 0 0 0.5em color-mix(in srgb, var(--cap) 70%, transparent);
+}
+/* the description: sentence case, close tracking, a softer glow and a
+   paler amber, so a full sentence reads easily */
+.lcd-desc {
+  font-weight: 400;
+  font-size: 0.94em;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #ffd79a;
+  text-shadow: 0 0 0.3em rgba(255, 165, 50, 0.28);
+  text-wrap: pretty;
+}
+.lcd-short { display: none; }
+
+.lcd.is-scanning .lcd-state::after {
   content: "_";
   margin-left: 0.15em;
   animation: blink 700ms steps(1) infinite;
@@ -640,10 +740,10 @@ a { color: inherit; }
 .rocker {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
+  gap: 0.4rem;
+  min-height: 2.75rem;            /* 44px target */
   margin: -0.42rem 0;
-  padding: 0 0.4rem;
+  padding: 0 0.35rem;
   font: inherit;
   background: none;
   border: 0;
@@ -656,8 +756,8 @@ a { color: inherit; }
 /* PAUSE: slide toggle (on = autoplay stopped) */
 .toggle-track {
   position: relative;
-  width: 2.5rem;
-  height: 1.35rem;
+  width: 2.15rem;
+  height: 1.2rem;
   border-radius: 999px;
   background: linear-gradient(to bottom, #8f7a58, #a8936d);
   box-shadow: inset 0 2px 4px rgba(40, 25, 5, 0.5), 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -665,10 +765,10 @@ a { color: inherit; }
 }
 .toggle-knob {
   position: absolute;
-  top: 0.15rem;
-  left: 0.15rem;
-  width: 1.05rem;
-  height: 1.05rem;
+  top: 0.14rem;
+  left: 0.14rem;
+  width: 0.92rem;
+  height: 0.92rem;
   border-radius: 50%;
   background: radial-gradient(circle at 40% 30%, #fffdf6, #e6d7b8);
   box-shadow: 0 2px 3px rgba(40, 25, 5, 0.45), inset 0 -1px 1px rgba(120, 90, 50, 0.3);
@@ -678,13 +778,13 @@ a { color: inherit; }
 .toggle[aria-pressed="true"] .toggle-track {
   background: linear-gradient(to bottom, #c08a2e, #d9a948);
 }
-.toggle[aria-pressed="true"] .toggle-knob { transform: translateX(1.15rem); }
+.toggle[aria-pressed="true"] .toggle-knob { transform: translateX(0.95rem); }
 
 /* SOUND: rocker switch, I (on) at the top, O (off) at the bottom */
 .rocker-well {
   display: block;
-  width: 1.75rem;
-  height: 2.15rem;
+  width: 1.5rem;
+  height: 1.85rem;
   padding: 2px;
   border-radius: 7px;
   background: #3a2b1d;
@@ -723,9 +823,10 @@ a { color: inherit; }
   justify-content: center;
   gap: 0.6rem;
   flex: none;
+  align-self: center;
   min-height: 3.2rem;
-  padding: 0 1.4rem;
-  border-radius: 16px;
+  padding: 0 1.25rem;
+  border-radius: 14px;
   font-family: var(--sans);
   font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.08rem);
   font-weight: 700;
@@ -763,32 +864,32 @@ a { color: inherit; }
   background: radial-gradient(circle at 40% 35%, #fff8e0, #ff8a1f 70%);
   box-shadow: 0 0 6px rgba(255, 120, 20, 0.8);
 }
+/* the button keeps one width, lit or not and whatever its label ("About
+   me" is shorter), so the LCD's words beside it never reflow */
+.go-label {
+  display: inline-flex;
+  flex-direction: column;
+}
+.go-label::after {
+  content: "View project";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .go-arrow {
-  display: none;
+  display: block;
   width: 1.1em;
   height: 1.1em;
+  visibility: hidden;
 }
-.go.is-lit .go-arrow { display: block; }
+.go.is-lit .go-arrow { visibility: visible; }
 .go.is-lit:hover { filter: brightness(1.04); }
+/* the focus ring sits on the dark panel: a lighter blue keeps it visible */
+.readout .go:focus-visible { outline-color: #9cc2ff; }
 .go.is-lit:active {
   transform: translateY(1px);
   box-shadow: 0 1px 0 #c27f20, 0 0 18px rgba(255, 170, 60, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition-duration: 40ms;
-}
-
-/* ---------- Description under the deck ---------- */
-
-.description {
-  /* two lines reserved, so a short description doesn't jolt the cabinet */
-  min-height: 3.2em;
-  max-width: 34em; /* ~70 characters of Satoshi */
-  margin-top: calc(var(--pad) * 0.5);
-  padding: 0 0.5rem;
-  font-size: clamp(1rem, 0.96rem + 0.1vw, 1.05rem);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-  overflow-wrap: break-word;
 }
 
 /* ==========================================================
@@ -1320,7 +1421,7 @@ html.badge-grabbing * { cursor: grabbing !important; }
   .hero > .machine { order: 2; }
   .operator {
     --drop: 1.4rem;              /* badge foot to the cabinet's top edge */
-    --reel-x: 58px;              /* reel centre, in from the cabinet's right edge (over the vent) */
+    --reel-x: 15px;              /* reel centre, in from the cabinet's right edge (the corner, clear of SOUND) */
     --reel-gap: 1.9rem;          /* reel centre, right of the badge's right edge */
     --tab-turn: 90deg;           /* the clip points down, over the lip */
     --bw: 148px;
@@ -1401,10 +1502,9 @@ html.badge-grabbing * { cursor: grabbing !important; }
 
 @media (min-width: 901px) and (max-height: 700px) {
   .topbar { padding-top: 0.7rem; padding-bottom: 0.3rem; }
-  .hero { padding-top: 0.35rem; --machine-w: min(900px, max(428px, calc((100svh - 29rem) * 1.78 + 5rem))); }
-  .lcd { min-height: 2.9rem; font-size: 0.85rem; padding-block: 0.4rem; }
+  .hero { padding-top: 0.35rem; --machine-w: min(860px, max(428px, calc(((100svh - 29rem) * 1.78 + 5rem) * 0.95))); }
+  .readout { padding-block: 0.5rem 0.55rem; }
   .key { --size: 2.75rem; gap: 0.3rem; padding-block: 0.2rem; }
-  .description { margin-top: calc(var(--pad) * 0.35); }
 }
 
 /* ---------- Phones: 2 x 3 button grid ---------- */
@@ -1425,17 +1525,17 @@ html.badge-grabbing * { cursor: grabbing !important; }
 
   .menu a { display: inline-block; padding: 0.6rem 0; margin: -0.35rem 0; }
 
-  /* output first (screen, readout, VIEW PROJECT, description), then the
-     buttons that drive it, so a press shows its result right under the screen */
-  .machine { --pad: 0.85rem; display: flex; flex-direction: column; }
-  .readout { order: 1; flex-wrap: wrap; }
-  .readout .lcd { flex-basis: 100%; }
-  .readout .go { flex: 1 1 100%; }
-  .description { order: 2; min-height: 4.8em; margin-top: 0.6rem; }
-  .deck { order: 3; }
-  .cabinet-top { margin-left: 1rem; margin-right: 1rem; gap: 0.5rem; }
-  .cabinet-top .vent { width: 3rem; }
-  .lcd { min-height: 3.2rem; font-size: 0.82rem; }
+  /* the readout panel (name, one-line description, VIEW PROJECT under the
+     words) sits between the screen and the buttons, kept as short as it
+     can be so a press shows its result right under the screen */
+  .machine { --pad: 0.85rem; }
+  .readout { flex-direction: column; align-items: stretch; gap: 0.65rem; padding: 0.6rem 0.65rem 0.7rem 0.8rem; }
+  .lcd { --lcd-size: 0.86rem; }
+  .lcd-name { letter-spacing: 0.03em; }
+  .readout .go { align-self: stretch; }
+  .deck { margin-top: 0.7rem; }
+  .cabinet-top { margin-left: 0.6rem; margin-right: 0.6rem; gap: 0.4rem; }
+  .power-led { display: none; }
 
   .buttons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1456,7 +1556,7 @@ html.badge-grabbing * { cursor: grabbing !important; }
   .key .led { grid-row: 1; grid-column: 2; align-self: end; }
   .key .engrave { grid-row: 2; grid-column: 2; align-self: start; min-height: 0; text-align: left; }
 
-  .go { padding: 0 0.9rem; min-height: 3.1rem; }
+  .go { padding: 0 0.9rem; min-height: 2.9rem; }
 
   /* tags: one column; the fanned stacks keep room for their peeking edges */
   .tags { grid-template-columns: minmax(0, 1fr); row-gap: 3.25rem; padding: 0 0.6rem; }
@@ -1490,6 +1590,53 @@ html.badge-grabbing * { cursor: grabbing !important; }
     .buttons { gap: 0; }
     .key .engrave { letter-spacing: -0.01em; }
   }
+}
+
+@media (min-width: 601px) {
+  @container (max-width: 560px) {
+    .readout { gap: 0.8rem; padding: 0.55rem 0.6rem 0.6rem 0.8rem; }
+    .lcd { --lcd-size: 0.75rem; }
+    .lcd-desc { font-size: 1em; line-height: 1.4; }
+    .lcd-name { letter-spacing: 0.04em; }
+    .go { gap: 0.45rem; padding: 0 0.95rem; }
+    .go-cap { display: none; }
+  }
+}
+
+/* narrow cabinets (phones, and the two-column layout on short laptops):
+   the plate's subtitle wraps under the title, and each switch carries its
+   legend underneath, so plate and switches share one row */
+@container (max-width: 560px) {
+  .nameplate { padding-inline: 0.62rem; max-width: calc(100% - 1.25rem); }
+  .plate-sub { font-size: 0.75rem; }
+  .nameplate::before { left: 0.16rem; }
+  .nameplate::after { right: 0.16rem; }
+  .switches { gap: 0; }
+  .toggle,
+  .rocker {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem 0.3rem;
+    margin: -0.25rem 0;
+    padding: 0.1rem 0.2rem;
+  }
+  .toggle .engrave,
+  .rocker .engrave { grid-column: 1 / -1; }
+}
+/* the one-line description in cabinets under about 670px wide (620px
+   inside): phones, and laptop screens under about 870px tall, where the
+   cabinet is height-limited and a four-line sentence would push the deck
+   below the fold */
+@container (max-width: 620px) {
+  .lcd-long { display: none; }
+  .lcd-short { display: block; }
+}
+/* the smallest phones: the switches move under the plate */
+@media (max-width: 369px) {
+  .cabinet-top { flex-wrap: wrap; }
+  .plate-slot { flex-basis: 100%; }   /* its own row, so the title fits */
 }
 
 /* the smallest phones (320px): smaller caps leave the labels room */

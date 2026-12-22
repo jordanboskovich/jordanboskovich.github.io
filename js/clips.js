@@ -7,14 +7,14 @@
 // an item without one is shown as a readout over the rest image only.
 // When a group has several clips, one is picked at random each time.
 //
-// monitor: up to two short lines for the amber LCD under the screen.
 // webm (optional): a VP9 copy of src, preferred by browsers that play it.
 // engrave: the short name printed under the group's button on the deck.
-// description: the one line shown under the control deck.
-// timing (optional, seconds into the clip): when the readout changes.
-//   Defaults: scan 4.5 ("SCANNING..."), name 5.6, clear 7.0.
+// label: the full group name, shown in capitals on the LCD.
+// description: the item's sentence on the LCD (wide cabinets).
+// short: about one line, used instead whenever the cabinet is narrower
+//   than about 670px (phones, and laptop screens under about 870px tall).
 //
-// The words (label, engrave, monitor, description) come from content/site.json
+// The words (label, engrave, description, short) come from content/site.json
 // by way of js/text.js. Edit them there, then run tools/build_pages.py.
 
 const siteText = window.SITE_TEXT;
@@ -30,8 +30,8 @@ window.HERO_GROUPS = [
         name: "Single-board computer",
         src: "video/research.mp4",
         webm: "video/research.webm",
-        monitor: siteText.research.screen,
         description: siteText.research.description,
+        short: siteText.research.short,
       },
     ],
   },
@@ -44,8 +44,8 @@ window.HERO_GROUPS = [
       {
         name: "Clipboard with a sticky-note kanban",
         src: "video/odl.mp4", webm: "video/odl.webm",
-        monitor: siteText.odl.screen,
         description: siteText.odl.description,
+        short: siteText.odl.short,
       },
     ],
   },
@@ -58,8 +58,8 @@ window.HERO_GROUPS = [
       {
         name: "Slide stack",
         src: "video/sibc.mp4", webm: "video/sibc.webm",
-        monitor: siteText.sibc.screen,
         description: siteText.sibc.description,
+        short: siteText.sibc.short,
       },
     ],
   },
@@ -72,8 +72,8 @@ window.HERO_GROUPS = [
       {
         name: "Laptop",
         src: "video/kickstart.mp4", webm: "video/kickstart.webm",
-        monitor: siteText.kickstart.screen,
         description: siteText.kickstart.description,
+        short: siteText.kickstart.short,
       },
     ],
   },
@@ -86,14 +86,14 @@ window.HERO_GROUPS = [
       {
         name: "Four-wheeled robot",
         src: "video/technical-robot.mp4", webm: "video/technical-robot.webm",
-        monitor: siteText.technical.football.screen,
         description: siteText.technical.football.description,
+        short: siteText.technical.football.short,
       },
       {
         name: "Glass plasma sphere",
         src: "video/technical-plasma.mp4", webm: "video/technical-plasma.webm",
-        monitor: siteText.technical.plasma.screen,
         description: siteText.technical.plasma.description,
+        short: siteText.technical.plasma.short,
       },
     ],
   },
@@ -104,9 +104,9 @@ window.HERO_GROUPS = [
     page: "about.html",
     linkText: "About me",
     items: [
-      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", monitor: siteText.personal.coffee.screen, description: siteText.personal.coffee.description },
-      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", monitor: siteText.personal.crochet.screen, description: siteText.personal.crochet.description },
-      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", monitor: siteText.personal.volleyball.screen, description: siteText.personal.volleyball.description },
+      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", description: siteText.personal.coffee.description, short: siteText.personal.coffee.short },
+      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", description: siteText.personal.crochet.description, short: siteText.personal.crochet.short },
+      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", description: siteText.personal.volleyball.description, short: siteText.personal.volleyball.short },
     ],
   },
 ];
