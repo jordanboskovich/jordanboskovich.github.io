@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student International Business Council · Jordan Boskovich</title>
-<meta name="description" content="Student International Business Council: project lead on an AWS app and launch plan for Amazon Campus, and co-lead of the Tech division.">
+<meta name="description" content="Student International Business Council: Jordan co-led the student team that built Amazon Campus on AWS and presented it at Amazon in Seattle.">
 <!-- link previews: this page's header scene, cropped to 1200x630 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jordan Boskovich">
 <meta property="og:title" content="Student International Business Council · Jordan Boskovich">
-<meta property="og:description" content="Student International Business Council: project lead on an AWS app and launch plan for Amazon Campus, and co-lead of the Tech division.">
+<meta property="og:description" content="Student International Business Council: Jordan co-led the student team that built Amazon Campus on AWS and presented it at Amazon in Seattle.">
 <meta property="og:url" content="https://jordanboskovich.github.io/work/sibc.html">
 <meta property="og:image" content="https://jordanboskovich.github.io/images/og/sibc.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Student International Business Council · Jordan Boskovich">
-<meta name="twitter:description" content="Student International Business Council: project lead on an AWS app and launch plan for Amazon Campus, and co-lead of the Tech division.">
+<meta name="twitter:description" content="Student International Business Council: Jordan co-led the student team that built Amazon Campus on AWS and presented it at Amazon in Seattle.">
 <meta name="twitter:image" content="https://jordanboskovich.github.io/images/og/sibc.jpg">
 <meta name="twitter:image:alt" content="A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -58,13 +58,13 @@
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
     <header class="project-intro">
-      <h1>Student International Business Council</h1>
-      <p class="project-summary">Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.</p>
+      <h1 data-text="sibc.name">Student International Business Council</h1>
+      <p class="project-summary" data-text="sibc.summary">SIBC runs student projects for real companies. I co-led the team that built Amazon Campus, a hub for student clubs, and presented it at Amazon in Seattle.</p>
       <!-- the outcome, above the fold, set like this page's object -->
       <p class="readout">
-        <span class="readout-label">Slide 01 · Summary</span>
-        <span class="readout-value">## students reached · # campuses in plan</span>
-        <span class="readout-note">filler: the one result that matters</span>
+        <span class="readout-label" data-text="sibc.readout_label">Slide 01 · Summary</span>
+        <span class="readout-value" data-text="sibc.readout">Working MVP, presented at Amazon</span>
+        <span class="readout-note" data-text="sibc.readout_note">Seattle, November 2026</span>
       </p>
     </header>
 
@@ -96,11 +96,10 @@
       <section class="spec-tag spec-tag-aside" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: team size and the client contacts</dd></div>
-          <div><dt>Tools</dt><dd>AWS · market research · slides (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Deck on request</dd></div>
+          <div><dt>Role</dt><dd data-text="sibc.details.Role">Project leader, Amazon Campus · Tech division co-leader</dd></div>
+          <div><dt>Dates</dt><dd data-text="sibc.details.Dates">Sep 2025 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="sibc.details.Team">A student team split between development and business</dd></div>
+          <div><dt>Tools</dt><dd data-text="sibc.details.Tools">AWS: Amplify, Cognito, AppSync, DynamoDB, S3, Lambda</dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 3 of 6</span>
@@ -122,84 +121,76 @@
          the full tag follows the article -->
     <div class="spec-slim">
       <dl>
-        <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
-        <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
+          <div><dt>Role</dt><dd data-text="sibc.details.Role">Project leader, Amazon Campus · Tech division co-leader</dd></div>
+          <div><dt>Dates</dt><dd data-text="sibc.details.Dates">Sep 2025 – now</dd></div>
       </dl>
       <p class="slim-station">Station 3 of 6 · Student International Business Council</p>
     </div>
 
     <div class="project-body">
       <section aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-          <p>Filler. Two or three sentences on the brief Amazon brought to SIBC: who Amazon Campus is for, what was missing, and what a student team could add.</p>
-          <p>Filler. One sentence on your earlier Amazon, McKinsey and Bosch projects, and why they led to this one.</p>
+        <h2 id="problem" data-text="sibc.problem_title">The problem</h2>
+          <p data-text="sibc.problem.0">Amazon Campus puts a school’s clubs in one place, with separate tools for officers, members and administrators. We had one semester to take it from an idea to something we could show Amazon: a working app, and the case for launching it.</p>
+          <p data-text="sibc.problem.1">It was my fourth SIBC project. Before it, I worked on a travel health app for Amazon, a plan to ease Miami’s traffic with McKinsey, and a redesign of Bosch’s digital training for employees.</p>
       </section>
 
       <section aria-labelledby="built">
-        <h2 id="built">What I built</h2>
-        <p>Filler. One sentence on leading the client project while co-leading a division.</p>
+        <h2 id="built" data-text="sibc.built_title">What I built</h2>
+        <p data-text="sibc.built_intro">On Amazon Campus I worked on both the code and the business case. Next, I’m helping lead the division it came from.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>The Amazon project</h3>
-              <p>Filler. The AWS app, the launch plan, and the recommendation the client took.</p>
+              <h3 data-text="sibc.built.0.title">The Amazon project</h3>
+              <p data-text="sibc.built.0.text">I built the first version of the front end so everyone could work in parallel, reviewed nearly every pull request, and fixed deployment and database problems along the way. I also helped scope the features, and assigned and reviewed the team’s work on the PR/FAQ, launch plan and financials.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The final readout to Amazon (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="sibc.built.0.caption">Presenting at Amazon in Seattle</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Co-leading the Tech division</h3>
-              <p>Filler. How many members, how projects get staffed, and one thing you changed about how the division works.</p>
+              <h3 data-text="sibc.built.1.title">Co-leading the Tech division</h3>
+              <p data-text="sibc.built.1.text">Starting in spring 2027, I’m co-leading SIBC’s Tech division: eight corporate projects and about 75 students each semester.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>A Tech division work session (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="sibc.built.1.caption">The Tech division</figcaption>
             </figure>
           </div>
       </section>
 
         <section aria-labelledby="results">
-          <h2 id="results">Results</h2>
-          <p>Filler. Two or three concrete outcomes with numbers: what Amazon adopted, students reached, members trained, projects delivered.</p>
+          <h2 id="results" data-text="sibc.results_title">Results</h2>
+          <p data-text="sibc.results">We presented a working MVP at Amazon’s Seattle office in November 2026. A technical product manager there told us to roll it out in stages: start simple, ask customers what they think, and improve from there.</p>
         </section>
 
       <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
            email with the document's name in the subject. Public: swap the
            link for the file and the label for "Download". -->
       <section class="documents" aria-labelledby="docs-title">
-        <h2 id="docs-title">Attached documents</h2>
+        <h2 id="docs-title" data-text="shared.documents_title">Attached documents</h2>
         <div class="folder">
-          <p class="folder-tab">Work order <span>SI-01</span></p>
+          <p class="folder-tab">Work order <span data-text="sibc.documents_code">SI-01</span></p>
           <ul class="doc-list">
               <li class="doc">
-                <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
+                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
                 <span class="doc-text">
-                  <span class="doc-name">Amazon Campus: launch plan</span>
-                  <span class="doc-meta">PDF · 24 slides (filler)</span>
+                  <span class="doc-name" data-text="sibc.documents.0.name">Amazon Campus: launch plan</span>
+                  <span class="doc-meta" data-text="sibc.documents.0.note">Fall 2026 project</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Amazon%20Campus%20launch%20plan"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Amazon Campus launch plan (opens an email)</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Amazon%20Campus%20launch%20plan"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg><span data-text="shared.documents_button">Ask me for it</span><span class="visually-hidden">: Amazon Campus launch plan (opens an email)</span></a>
               </li>
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
                 <span class="doc-text">
-                  <span class="doc-name">AWS app: proposal</span>
-                  <span class="doc-meta">PDF · 12 pages (filler)</span>
+                  <span class="doc-name" data-text="sibc.documents.1.name">Amazon Campus: PR/FAQ</span>
+                  <span class="doc-meta" data-text="sibc.documents.1.note">Fall 2026 project</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20AWS%20app%20proposal"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: AWS app proposal (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Tech division: project playbook</span>
-                  <span class="doc-meta">PDF · 8 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Tech%20division%20project%20playbook"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Tech division project playbook (opens an email)</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Amazon%20Campus%20PR%2FFAQ"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg><span data-text="shared.documents_button">Ask me for it</span><span class="visually-hidden">: Amazon Campus PR/FAQ (opens an email)</span></a>
               </li>
           </ul>
         </div>
@@ -209,11 +200,10 @@
       <section class="spec-tag spec-tag-end" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Project lead · Tech division co-lead (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2024 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: team size and the client contacts</dd></div>
-          <div><dt>Tools</dt><dd>AWS · market research · slides (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Deck on request</dd></div>
+          <div><dt>Role</dt><dd data-text="sibc.details.Role">Project leader, Amazon Campus · Tech division co-leader</dd></div>
+          <div><dt>Dates</dt><dd data-text="sibc.details.Dates">Sep 2025 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="sibc.details.Team">A student team split between development and business</dd></div>
+          <div><dt>Tools</dt><dd data-text="sibc.details.Tools">AWS: Amplify, Cognito, AppSync, DynamoDB, S3, Lambda</dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 3 of 6<span class="station-name"> · Student International Business Council</span></span>
@@ -235,9 +225,9 @@
           <a class="next-card" href="technical.html" data-group="technical">
             <span class="next-thumb"><img src="../images/scenes/technical-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
             <span class="next-text">
-              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
-              <span class="next-title">Technical Projects</span>
-              <span class="next-line">Robotic Football and the Caltech plasma lab: probes, circuits, and automated plays.</span>
+              <span class="next-label"><span data-text="shared.next_label">Next on the line</span> <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title" data-text="technical.name">Technical Projects</span>
+              <span class="next-line" data-text="technical.card">Robots that play football, and a probe for studying plasma at Caltech.</span>
             </span>
             <span class="next-belt" aria-hidden="true"></span>
           </a>

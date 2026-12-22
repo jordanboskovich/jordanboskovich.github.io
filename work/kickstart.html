@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kickstart Careers · Jordan Boskovich</title>
-<meta name="description" content="Kickstart Careers: CTO of a startup. Platform work, security hardening, and a job-matching algorithm in React and Supabase.">
+<meta name="description" content="Kickstart Careers: Jordan is CTO and sole engineer of a startup that connects teens and young adults with local businesses for first jobs and internships.">
 <!-- link previews: this page's header scene, cropped to 1200x630 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jordan Boskovich">
 <meta property="og:title" content="Kickstart Careers · Jordan Boskovich">
-<meta property="og:description" content="Kickstart Careers: CTO of a startup. Platform work, security hardening, and a job-matching algorithm in React and Supabase.">
+<meta property="og:description" content="Kickstart Careers: Jordan is CTO and sole engineer of a startup that connects teens and young adults with local businesses for first jobs and internships.">
 <meta property="og:url" content="https://jordanboskovich.github.io/work/kickstart.html">
 <meta property="og:image" content="https://jordanboskovich.github.io/images/og/kickstart.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="A painted scene through a workshop window: Jordan at her desk on a video call with two co-founders, her laptop open to code and a sticky-note flowchart on the wall behind her.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kickstart Careers · Jordan Boskovich">
-<meta name="twitter:description" content="Kickstart Careers: CTO of a startup. Platform work, security hardening, and a job-matching algorithm in React and Supabase.">
+<meta name="twitter:description" content="Kickstart Careers: Jordan is CTO and sole engineer of a startup that connects teens and young adults with local businesses for first jobs and internships.">
 <meta name="twitter:image" content="https://jordanboskovich.github.io/images/og/kickstart.jpg">
 <meta name="twitter:image:alt" content="A painted scene through a workshop window: Jordan at her desk on a video call with two co-founders, her laptop open to code and a sticky-note flowchart on the wall behind her.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -58,13 +58,13 @@
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
     <header class="project-intro">
-      <h1>Kickstart Careers</h1>
-      <p class="project-summary">CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.</p>
+      <h1 data-text="kickstart.name">Kickstart Careers</h1>
+      <p class="project-summary" data-text="kickstart.summary">I’m CTO and sole engineer at a four-person startup that connects teens and young adults with local businesses for first jobs and internships.</p>
       <!-- the outcome, above the fold, set like this page's object -->
       <p class="readout">
-        <span class="readout-label">~/kickstart $</span>
-        <span class="readout-value">## matches made · ## % to interview</span>
-        <span class="readout-note"># filler: the one result that matters</span>
+        <span class="readout-label" data-text="kickstart.readout_label">~/kickstart $</span>
+        <span class="readout-value" data-text="kickstart.readout">65 youth users · 17 businesses</span>
+        <span class="readout-note" data-text="kickstart.readout_note"># as of Nov 2026</span>
       </p>
     </header>
 
@@ -96,11 +96,11 @@
       <section class="spec-tag spec-tag-aside" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>CTO (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: co-founders and who built what</dd></div>
-          <div><dt>Tools</dt><dd>React · Supabase · (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Site posted soon</dd></div>
+          <div><dt>Role</dt><dd data-text="kickstart.details.Role">Chief Technology Officer</dd></div>
+          <div><dt>Dates</dt><dd data-text="kickstart.details.Dates">Aug 2026 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="kickstart.details.Team">Four of us: two business co-founders, one marketer, and me</dd></div>
+          <div><dt>Tools</dt><dd data-text="kickstart.details.Tools">React · TypeScript · Supabase (Postgres, Auth)</dd></div>
+          <div><dt>Links</dt><dd data-text="kickstart.details.Links"><a href="https://kickstart-careers.com/" target="_blank" rel="noopener" aria-label="kickstart-careers.com (opens in a new tab)">kickstart-careers.com</a></dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 2 of 6</span>
@@ -122,110 +122,73 @@
          the full tag follows the article -->
     <div class="spec-slim">
       <dl>
-        <div><dt>Role</dt><dd>CTO (filler)</dd></div>
-        <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Role</dt><dd data-text="kickstart.details.Role">Chief Technology Officer</dd></div>
+          <div><dt>Dates</dt><dd data-text="kickstart.details.Dates">Aug 2026 – now</dd></div>
       </dl>
       <p class="slim-station">Station 2 of 6 · Kickstart Careers</p>
     </div>
 
     <div class="project-body">
       <section aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-          <p>Filler. Two or three sentences on who Kickstart Careers serves, what is broken about how they find work today, and why a small team could fix it.</p>
-          <p>Filler. One sentence on joining as CTO: what existed when you arrived, and what was yours to build.</p>
+        <h2 id="problem" data-text="kickstart.problem_title">The problem</h2>
+          <p data-text="kickstart.problem.0">It’s hard to get a first job when every application asks for experience. Kickstart Careers is for people ages 14 to 21. It connects them with nearby businesses that are hiring, and helps them build a résumé and practice interviewing before they apply.</p>
+          <p data-text="kickstart.problem.1">The platform already existed when I joined as CTO. I’m the only engineer, so I took over the code, made it more secure, and redesigned how it looks and works.</p>
       </section>
 
       <section aria-labelledby="built">
-        <h2 id="built">What I built</h2>
-        <p>Filler. One sentence on how the platform, the security work and the matching fit together.</p>
+        <h2 id="built" data-text="kickstart.built_title">What I built</h2>
+        <p data-text="kickstart.built_intro">I work on the whole product: the pages people see, the database behind them, and who is allowed to see what.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Platform</h3>
-              <p>Filler. The stack, the shape of the data, and one architecture call you would make again.</p>
+              <h3 data-text="kickstart.built.0.title">Platform</h3>
+              <p data-text="kickstart.built.0.text">I redesigned every page and popup, and took out the features and buttons that didn’t work. Users had told us it was cluttered and hard to navigate, so that’s where I started. I’ve also added team accounts for businesses, reusable job templates, and tools for banning and restoring accounts.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The platform's main screen (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="kickstart.built.0.caption">The redesigned platform</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Security hardening</h3>
-              <p>Filler. What you audited, the riskiest hole you closed, and how you keep it closed.</p>
+              <h3 data-text="kickstart.built.1.title">Security hardening</h3>
+              <p data-text="kickstart.built.1.text">Many of our users are teenagers, so I treat access control as part of the product. I fixed an IDOR vulnerability and tightened the rules for who can see and change what across the app.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>A security review in progress (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="kickstart.built.1.caption">Reviewing who can see what</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Job-matching algorithm</h3>
-              <p>Filler. What it scores, how you tested it against real placements, and where it still gets it wrong.</p>
+              <h3 data-text="kickstart.built.2.title">Job-matching algorithm</h3>
+              <p data-text="kickstart.built.2.text">I designed an algorithm that matches students with internships and mentorships. Its weights are adjustable, so what matters most can change from one program to the next.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>Match results for one candidate (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="kickstart.built.2.caption">Working out the matching weights</figcaption>
             </figure>
           </div>
       </section>
 
         <section aria-labelledby="results">
-          <h2 id="results">Results</h2>
-          <p>Filler. Two or three concrete outcomes with numbers: users, matches, time saved, America Startup 250, what the co-founders rely on you for now.</p>
+          <h2 id="results" data-text="kickstart.results_title">Results</h2>
+          <p data-text="kickstart.results">The platform is live. As of November 2026 it had 65 youth users, 17 businesses, and its first few hires. We were also a top-30 national semifinalist in America’s Startup, part of America250, and flew to Washington, D.C. to pitch to investors.</p>
         </section>
-
-      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
-           email with the document's name in the subject. Public: swap the
-           link for the file and the label for "Download". -->
-      <section class="documents" aria-labelledby="docs-title">
-        <h2 id="docs-title">Attached documents</h2>
-        <div class="folder">
-          <p class="folder-tab">Work order <span>KC-01</span></p>
-          <ul class="doc-list">
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Platform architecture overview</span>
-                  <span class="doc-meta">PDF · 6 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Platform%20architecture%20overview"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Platform architecture overview (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Security hardening checklist</span>
-                  <span class="doc-meta">PDF · 4 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Security%20hardening%20checklist"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Security hardening checklist (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Job-matching algorithm: design notes</span>
-                  <span class="doc-meta">PDF · 10 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Job-matching%20algorithm%20design%20notes"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Job-matching algorithm design notes (opens an email)</span></a>
-              </li>
-          </ul>
-        </div>
-        <p class="folder-note">Each button opens an email to <a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a> with the document's name filled in.</p>
-      </section>
 
       <section class="spec-tag spec-tag-end" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>CTO (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: co-founders and who built what</dd></div>
-          <div><dt>Tools</dt><dd>React · Supabase · (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Site posted soon</dd></div>
+          <div><dt>Role</dt><dd data-text="kickstart.details.Role">Chief Technology Officer</dd></div>
+          <div><dt>Dates</dt><dd data-text="kickstart.details.Dates">Aug 2026 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="kickstart.details.Team">Four of us: two business co-founders, one marketer, and me</dd></div>
+          <div><dt>Tools</dt><dd data-text="kickstart.details.Tools">React · TypeScript · Supabase (Postgres, Auth)</dd></div>
+          <div><dt>Links</dt><dd data-text="kickstart.details.Links"><a href="https://kickstart-careers.com/" target="_blank" rel="noopener" aria-label="kickstart-careers.com (opens in a new tab)">kickstart-careers.com</a></dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 2 of 6<span class="station-name"> · Kickstart Careers</span></span>
@@ -247,9 +210,9 @@
           <a class="next-card" href="sibc.html" data-group="sibc">
             <span class="next-thumb"><img src="../images/scenes/sibc-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
             <span class="next-text">
-              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
-              <span class="next-title">Student International Business Council</span>
-              <span class="next-line">Project lead on an AWS app and launch plan for Amazon Campus.</span>
+              <span class="next-label"><span data-text="shared.next_label">Next on the line</span> <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title" data-text="sibc.name">Student International Business Council</span>
+              <span class="next-line" data-text="sibc.card">Co-led the team behind Amazon Campus, a hub for student clubs that we built on AWS.</span>
             </span>
             <span class="next-belt" aria-hidden="true"></span>
           </a>

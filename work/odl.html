@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Management @ ODL · Jordan Boskovich</title>
-<meta name="description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
+<meta name="description" content="Project management at Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.">
 <!-- link previews: this page's header scene, cropped to 1200x630 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jordan Boskovich">
 <meta property="og:title" content="Project Management @ ODL · Jordan Boskovich">
-<meta property="og:description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
+<meta property="og:description" content="Project management at Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.">
 <meta property="og:url" content="https://jordanboskovich.github.io/work/odl.html">
 <meta property="og:image" content="https://jordanboskovich.github.io/images/og/odl.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="A painted scene on a rainy day: Jordan moving a sticky note across a large kanban whiteboard, with rain streaking the tall windows and a clipboard of notes on the table.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Project Management @ ODL · Jordan Boskovich">
-<meta name="twitter:description" content="Project management at ODL: an impact tracker for 215+ projects, an Asana sync, and a team capacity report.">
+<meta name="twitter:description" content="Project management at Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.">
 <meta name="twitter:image" content="https://jordanboskovich.github.io/images/og/odl.jpg">
 <meta name="twitter:image:alt" content="A painted scene on a rainy day: Jordan moving a sticky note across a large kanban whiteboard, with rain streaking the tall windows and a clipboard of notes on the table.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -58,13 +58,13 @@
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
     <header class="project-intro">
-      <h1>Project Management @ ODL</h1>
-      <p class="project-summary">An impact tracker for 215+ projects, an Asana sync, and a team capacity report.</p>
+      <h1 data-text="odl.name">Project Management @ ODL</h1>
+      <p class="project-summary" data-text="odl.summary">ODL is Notre Dame’s Office of Digital Learning. I built the tracker it uses to manage its projects, and the Python scripts that keep it up to date.</p>
       <!-- the outcome, above the fold, set like this page's object -->
       <p class="readout">
-        <span class="readout-label">Done · PM-01</span>
-        <span class="readout-value">215+ projects tracked · ## h saved a week</span>
-        <span class="readout-note">filler: the one result that matters</span>
+        <span class="readout-label" data-text="odl.readout_label">Done · PM-01</span>
+        <span class="readout-value" data-text="odl.readout">215+ projects in one tracker</span>
+        <span class="readout-note" data-text="odl.readout_note">the office’s primary project system for a year</span>
       </p>
     </header>
 
@@ -76,7 +76,7 @@
                under reduced motion. Decorative; the figcaption says it. -->
           <div class="task-head" data-step="done" aria-hidden="true">
             <span class="task-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4"/></svg><span class="task-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-            <span class="task-name">Ship capacity report</span>
+            <span class="task-name" data-text="odl.task_name">Ship capacity report</span>
             <ol class="task-track">
               <li data-step="todo">To do</li>
               <li data-step="doing">In progress</li>
@@ -109,11 +109,10 @@
       <section class="spec-tag spec-tag-aside" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Project manager (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: team size and who used the tools</dd></div>
-          <div><dt>Tools</dt><dd>Asana · spreadsheets · scripting (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Templates on request</dd></div>
+          <div><dt>Role</dt><dd data-text="odl.details.Role">Project Management Fellow</dd></div>
+          <div><dt>Dates</dt><dd data-text="odl.details.Dates">Sep 2025 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="odl.details.Team">An office of about 10 people</dd></div>
+          <div><dt>Tools</dt><dd data-text="odl.details.Tools">Asana · Python · GitHub Actions · Google Sheets · Gemini</dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 5 of 6</span>
@@ -135,98 +134,60 @@
          the full tag follows the article -->
     <div class="spec-slim">
       <dl>
-        <div><dt>Role</dt><dd>Project manager (filler)</dd></div>
-        <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Role</dt><dd data-text="odl.details.Role">Project Management Fellow</dd></div>
+          <div><dt>Dates</dt><dd data-text="odl.details.Dates">Sep 2025 – now</dd></div>
       </dl>
       <p class="slim-station">Station 5 of 6 · Project Management @ ODL</p>
     </div>
 
     <div class="project-body">
       <section aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-          <p>Filler. Two or three sentences on the mess before: 215+ projects, updates in different places, and no clear view of who had time for what.</p>
-          <p>Filler. One sentence on what you were asked to fix, and what you decided to fix as well.</p>
+        <h2 id="problem" data-text="odl.problem_title">The problem</h2>
+          <p data-text="odl.problem.0">The office was tracking more than 215 projects in a spreadsheet about eight pages long. It had so many linked parts that it was hard for most people to follow.</p>
+          <p data-text="odl.problem.1">I built a central impact tracker to replace it, then automated the updates so nobody has to do them by hand.</p>
       </section>
 
       <section aria-labelledby="built">
-        <h2 id="built">What I built</h2>
-        <p>Filler. One sentence on the impact tracker, and the two tools that keep it honest.</p>
+        <h2 id="built" data-text="odl.built_title">What I built</h2>
+        <p data-text="odl.built_intro">The tracker came first. These two scripts keep it current and show who has time for what.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Asana sync</h3>
-              <p>Filler. What it moves between Asana and the tracker, how often, and what happens when they disagree.</p>
+              <h3 data-text="odl.built.0.title">Asana sync</h3>
+              <p data-text="odl.built.0.text">The team already works in Asana, so the tracker reads from there. Every day, a Python script on GitHub Actions copies the latest project data over and logs what changed.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The sync running on a Monday (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="odl.built.0.caption">The daily sync</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Capacity reporting</h3>
-              <p>Filler. What the report shows each week, who reads it, and one decision it changed.</p>
+              <h3 data-text="odl.built.1.title">Capacity reporting</h3>
+              <p data-text="odl.built.1.text">Each week, a Python script pulls the workloads of about 10 people from Asana into Google Sheets, along with a summary written by Gemini. I worked out how to organize the data in a Palantir Foundry prototype, then replaced that with the script.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>One week of the capacity report (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="odl.built.1.caption">A week in the capacity report</figcaption>
             </figure>
           </div>
       </section>
 
         <section aria-labelledby="results">
-          <h2 id="results">Results</h2>
-          <p>Filler. Two or three concrete outcomes with numbers: projects tracked, hours saved, faster status meetings, who still uses it.</p>
+          <h2 id="results" data-text="odl.results_title">Results</h2>
+          <p data-text="odl.results">The tracker has been the office’s primary project management system for a year. In spring 2026 I also led the move of an in-person training course to Canvas: I ran the meetings between designers and professors, tracked the action items, and kept it on schedule.</p>
         </section>
-
-      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
-           email with the document's name in the subject. Public: swap the
-           link for the file and the label for "Download". -->
-      <section class="documents" aria-labelledby="docs-title">
-        <h2 id="docs-title">Attached documents</h2>
-        <div class="folder">
-          <p class="folder-tab">Work order <span>PM-01</span></p>
-          <ul class="doc-list">
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Impact tracker: field guide</span>
-                  <span class="doc-meta">PDF · 5 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Impact%20tracker%20field%20guide"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Impact tracker field guide (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Asana sync: setup notes</span>
-                  <span class="doc-meta">PDF · 4 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Asana%20sync%20setup%20notes"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Asana sync setup notes (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Capacity report: sample week</span>
-                  <span class="doc-meta">PDF · 2 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Capacity%20report%20sample%20week"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Capacity report sample week (opens an email)</span></a>
-              </li>
-          </ul>
-        </div>
-        <p class="folder-note">Each button opens an email to <a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a> with the document's name filled in.</p>
-      </section>
 
       <section class="spec-tag spec-tag-end" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Project manager (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: team size and who used the tools</dd></div>
-          <div><dt>Tools</dt><dd>Asana · spreadsheets · scripting (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Templates on request</dd></div>
+          <div><dt>Role</dt><dd data-text="odl.details.Role">Project Management Fellow</dd></div>
+          <div><dt>Dates</dt><dd data-text="odl.details.Dates">Sep 2025 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="odl.details.Team">An office of about 10 people</dd></div>
+          <div><dt>Tools</dt><dd data-text="odl.details.Tools">Asana · Python · GitHub Actions · Google Sheets · Gemini</dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 5 of 6<span class="station-name"> · Project Management @ ODL</span></span>
@@ -248,9 +209,9 @@
           <a class="next-card" href="../about.html" data-group="personal">
             <span class="next-thumb"><img src="../images/scenes/personal-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
             <span class="next-text">
-              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
-              <span class="next-title">About</span>
-              <span class="next-line">Iced coffee, crochet, and volleyball, for when the workshop closes.</span>
+              <span class="next-label"><span data-text="shared.next_label">Next on the line</span> <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title" data-text="personal.name">About</span>
+              <span class="next-line" data-text="personal.card">My switch to electrical engineering, plus coffee, crochet and volleyball.</span>
             </span>
             <span class="next-belt" aria-hidden="true"></span>
           </a>

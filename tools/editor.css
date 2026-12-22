@@ -1,0 +1,23 @@
+/* The click-to-edit layer from tools/edit_site.py. Never on the published site. */
+[data-text] { cursor: text; border-radius: 3px; }
+[data-text]:hover { outline: 2px dashed #3b7dd8; outline-offset: 3px; }
+[data-text].ed-todo { background: #ffe9a8 !important; color: #5a4300 !important; outline: 2px dashed #c98a00; outline-offset: 2px; }
+[data-text][contenteditable] { outline: 2px solid #3b7dd8 !important; outline-offset: 3px; background: #fff !important; color: #1c1c1c !important; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
+body.ed-browse [data-text] { cursor: inherit; }
+body.ed-browse [data-text]:hover:not(.ed-todo) { outline: none; }
+
+.ed-bar { position: fixed; z-index: 9999; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 8px 12px; border-radius: 12px; background: #1f2430; color: #fff; font: 500 14px/1.3 system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .3); }
+.ed-bar select, .ed-bar button { font: inherit; color: #fff; background: #39415a; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.ed-bar :focus-visible { outline: 2px solid #8fc1ff; outline-offset: 2px; }
+.ed-bar .ed-status { min-width: 12em; text-align: center; }
+.ed-bar .ed-error { color: #ffb3a8; }
+body { padding-bottom: 84px; }
+
+.ed-all { margin: 0; background: #faf7f1; color: #2b2622; font: 400 16px/1.5 system-ui, sans-serif; }
+.ed-all main { max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+.ed-all h2 { margin: 40px 0 12px; scroll-margin-top: 16px; }
+.ed-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; align-items: start; margin: 0 0 10px; }
+.ed-row span { padding-top: 9px; font-size: 14px; color: #6a6058; overflow-wrap: anywhere; }
+.ed-row textarea { font: inherit; padding: 8px 10px; border: 1px solid #cfc6b8; border-radius: 8px; background: #fff; resize: vertical; field-sizing: content; box-sizing: border-box; width: 100%; }
+.ed-row textarea.ed-todo { background: #fff3cf; border-color: #c98a00; }
+@media (max-width: 640px) { .ed-row { grid-template-columns: 1fr; gap: 2px; } }

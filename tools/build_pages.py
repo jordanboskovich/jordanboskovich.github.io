@@ -1,0 +1,571 @@
+"""Build the site's pages from the words in content/site.json.
+
+Usage (from the repo root): python3 tools/build_pages.py
+
+- Writes about.html and work/*.html from the template in this file.
+- Fills the words into index.html and 404.html in place. Those two are
+  hand-made pages: any element with data-text="some.key" gets that text, so
+  their layout can change freely as long as the data-text stays.
+- Writes js/text.js, which js/clips.js reads for the home page machine.
+
+Edit words in content/site.json (or with tools/edit_site.py), not in the HTML.
+Text that starts with TODO, or is empty, is left off the published pages."""
+import html, json, os, re
+from urllib.parse import quote
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(REPO, "content", "site.json")
+SITE = "https://jordanboskovich.github.io/"
+
+DATA = {}
+EDIT = False      # True while tools/edit_site.py is showing a page
+
+# conveyor order (js/clips.js HERO_AUTOPLAY)
+LINE = [
+    ("research", "work/research.html"),
+    ("kickstart", "work/kickstart.html"),
+    ("sibc", "work/sibc.html"),
+    ("technical", "work/technical.html"),
+    ("odl", "work/odl.html"),
+    ("personal", "about.html"),
+]
+
+# ---------- reading the words ----------
+
+def load():
+    global DATA
+    with open(CONTENT, encoding="utf-8") as f:
+        DATA = json.load(f)
+
+def get(key):
+    """The raw text at a dotted key, such as research.built.0.title"""
+    node = DATA
+    for part in key.split("."):
+        node = node[int(part)] if isinstance(node, list) else node[part]
+    return node
+
+def filled(text):
+    return bool(text.strip()) and not text.strip().upper().startswith("TODO")
+
+def show(key):
+    return EDIT or filled(get(key))
+
+def esc(s): return html.escape(s, quote=False).replace('"', "&quot;")
+
+def rich(text):
+    """Escaped text, with [words](address) turned into links"""
+    for name in ("email", "linkedin", "github"):
+        text = text.replace("{" + name + "}", DATA["site"][name])
+    def link(m):
+        words, url = m.group(1), m.group(2)
+        if not re.match(r"(https?://|mailto:)", url):
+            return m.group(0)
+        if url.startswith("mailto:"):
+            return f'<a href="{url}">{words}</a>'
+        return f'<a href="{url}" target="_blank" rel="noopener" aria-label="{words} (opens in a new tab)">{words}</a>'
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, esc(text))
+
+def el(tag, key, cls="", attrs=""):
+    """An element holding one piece of text, or nothing if it isn't written yet"""
+    if not show(key):
+        return ""
+    c = f' class="{cls}"' if cls else ""
+    a = f" {attrs}" if attrs else ""
+    return f'<{tag}{c}{a} data-text="{key}">{rich(get(key))}</{tag}>'
+
+HOLD = '''<button class="frame-hold" type="button" aria-pressed="false" aria-label="Pause animation" hidden>
+              <span class="hold-led" aria-hidden="true"></span><span class="hold-label" aria-hidden="true">Pause</span>
+            </button>'''
+
+def screen(P, scene, alt):
+    return f'''<div class="frame-screen">
+            <img src="{P}images/scenes/{scene}-1440.webp"
+                 srcset="{P}images/scenes/{scene}-720.webp 720w, {P}images/scenes/{scene}-1440.webp 1440w"
+                 sizes="(max-width: 899px) 100vw, 45vw"
+                 width="1440" height="810" fetchpriority="high"
+                 alt="{esc(alt)}">
+            <video data-src="{P}video/scenes/{scene}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="frame-glass" aria-hidden="true"></span>
+          </div>'''
+
+# ---------- frames: the only markup that differs between pages ----------
+
+def frame_monitor(P, scene, alt):
+    return f'''<figure class="scene-frame" data-frame="monitor">
+        <div class="frame-body">
+          {screen(P, scene, alt)}
+          <!-- instrument panel: the trace and knobs are decoration; Hold is a
+               real control (pauses the loop; js/scene.js shows it) -->
+          <div class="frame-panel">
+            <svg class="frame-trace" viewBox="0 0 80 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 34 L14 33 L20 32 L24 30 L27 24 L29 9 L31 22 L34 29 L40 31 L48 30 L52 27 L54 21 L56 28 L62 32 L80 33"/>
+            </svg>
+            <span class="control" aria-hidden="true"><span class="knob"></span><span class="knob-label">Freq</span></span>
+            <span class="control" aria-hidden="true"><span class="knob knob-b"></span><span class="knob-label">Span</span></span>
+            {HOLD}
+          </div>
+        </div>
+      </figure>'''
+
+def frame_laptop(P, scene, alt):
+    return f'''<figure class="scene-frame" data-frame="laptop">
+        <div class="frame-body">
+          <!-- browser chrome: the three dots are decoration; the address
+               links to the live site, and Hold is a real control (pauses the loop; js/scene.js shows it) -->
+          <div class="frame-chrome">
+            <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <a class="chrome-url" href="https://kickstart-careers.com/" target="_blank" rel="noopener" aria-label="kickstart-careers.com (opens in a new tab)">https://<span>kickstart-careers</span>.com/</a>
+            {HOLD}
+          </div>
+          {screen(P, scene, alt)}
+        </div>
+        <span class="frame-base" aria-hidden="true"></span>
+      </figure>'''
+
+def frame_projector(P, scene, alt):
+    return f'''<figure class="scene-frame" data-frame="projector">
+        <div class="frame-body">
+          <span class="frame-roller" aria-hidden="true"></span>
+          <div class="frame-sheet">
+            {screen(P, scene, alt)}
+          </div>
+          <span class="frame-slat" aria-hidden="true"></span>
+          <!-- the pull cord's ring is the Hold control (js/scene.js shows it) -->
+          <div class="frame-cord">
+            {HOLD}
+          </div>
+        </div>
+      </figure>'''
+
+def frame_night_window(P, scene, alt):
+    return f'''<figure class="scene-frame" data-frame="night-window">
+        <div class="frame-body">
+          <div class="frame-casing">
+            {screen(P, scene, alt)}
+            <span class="casing-lock" aria-hidden="true"></span>
+          </div>
+          <!-- the sill's front: a brass switch is the Hold control (js/scene.js shows it) -->
+          <div class="frame-sill">
+            {HOLD}
+          </div>
+        </div>
+      </figure>'''
+
+def frame_kanban(P, scene, alt):
+    return f'''<figure class="scene-frame" data-frame="kanban">
+        <div class="frame-body">
+          <!-- a task header like a project tool's: the step advances with the
+               loop (js/scene.js). Static "Done" without JS, when paused or
+               under reduced motion. Decorative; the figcaption says it. -->
+          <div class="task-head" data-step="done" aria-hidden="true">
+            <span class="task-check"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.4"/></svg><span class="task-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            {el("span", "odl.task_name", "task-name")}
+            <ol class="task-track">
+              <li data-step="todo">To do</li>
+              <li data-step="doing">In progress</li>
+              <li data-step="done">Done</li>
+            </ol>
+          </div>
+          <div class="frame-card">
+            <span class="card-tape" aria-hidden="true"></span><span class="card-tape" aria-hidden="true"></span>
+            {screen(P, scene, alt)}
+          </div>
+          <!-- the marker tray: a sticky note in it is the Hold control (js/scene.js shows it) -->
+          <div class="board-tray">
+            <span class="tray-marker" aria-hidden="true"></span>
+            {HOLD}
+          </div>
+        </div>
+        <figcaption class="visually-hidden">A task card for this project, {esc(get("odl.task_name"))}, marked done.</figcaption>
+      </figure>'''
+
+def frame_curtain_window(P, scene, alt):
+    return f'''<figure class="scene-frame" data-frame="curtain-window">
+        <div class="frame-body">
+          <div class="frame-casing">
+            <span class="curtain-rod" aria-hidden="true"></span>
+            {screen(P, scene, alt)}
+            <span class="curtain curtain-l" aria-hidden="true"></span><span class="curtain curtain-r" aria-hidden="true"></span>
+          </div>
+          <!-- the sill: a stitched fabric tag on it is the Hold control (js/scene.js shows it) -->
+          <div class="frame-sill">
+            <span class="sill-yarn" aria-hidden="true"></span>
+            {HOLD}
+          </div>
+        </div>
+      </figure>'''
+
+FRAMES = {"curtain-window": frame_curtain_window, "monitor": frame_monitor, "laptop": frame_laptop, "projector": frame_projector,
+          "night-window": frame_night_window, "kanban": frame_kanban}
+
+# ---------- per-page settings that are not words ----------
+
+PAGES = {
+  "research": dict(frame="monitor"),
+  "kickstart": dict(frame="laptop"),
+  "sibc": dict(frame="projector"),
+  "technical": dict(frame="night-window"),
+  "odl": dict(frame="kanban"),
+  "personal": dict(frame="curtain-window", problem_id="story", built_id="off-clock", details_label="About details"),
+}
+
+def build(slug):
+    d = PAGES[slug]
+    c = DATA[slug]
+    K = slug + "."
+    EMAIL, LINKEDIN, GITHUB, NAME = (esc(DATA["site"][k]) for k in ("email", "linkedin", "github", "name"))
+    title = c["name"]
+    meta, alt = c["search_description"], c["image_description"]
+    idx = [s for s, _ in LINE].index(slug)
+    path = LINE[idx][1]
+    root = path.count("/") == 0           # about.html lives at the root
+    P = "" if root else "../"
+    W = "work/" if root else ""          # prefix for sibling project pages
+    def href(i):
+        s, p = LINE[i]
+        if root: return p
+        return "../about.html" if s == "personal" else p.split("/")[1]
+    nxt = (idx + 1) % 6
+    prv = idx - 1
+    current_nav = "about" if slug == "personal" else "work"
+
+    menu = f'''<li><a href="{P or './'}#work"{' aria-current="true"' if current_nav == "work" else ""}>Work</a></li>
+      <li><a href="{P}about.html"{' aria-current="page"' if current_nav == "about" else ""}>About</a></li>
+      <li><a href="{P}resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in a new tab)">Résumé</a></li>
+      <li><a href="mailto:{EMAIL}">Email</a></li>'''
+
+    prints = ""
+    for n, item in enumerate(c["built"]):
+        k = f"{K}built.{n}."
+        more = "\n              " + el("p", k + "more") if "more" in item and show(k + "more") else ""
+        prints += f'''
+          <div class="deliverable">
+            <div class="deliverable-text">
+              {el("h3", k + "title")}
+              {el("p", k + "text")}{more}
+            </div>
+            <figure class="print">
+              <span class="print-clip" aria-hidden="true"></span>
+              <div class="print-photo" aria-hidden="true">{el("span", "shared.photo_placeholder")}</div>
+              {el("figcaption", k + "caption")}
+            </figure>
+          </div>
+'''
+    docs = ""
+    for n, doc in enumerate(c["documents"]):
+        k = f"{K}documents.{n}."
+        if not show(k + "name"):
+            continue
+        plain = doc["name"].replace(": ", " ")
+        subj = quote("Request: " + plain, safe="")
+        deck = " doc-icon-deck" if doc["kind"] == "Slides" else ""
+        docs += f'''
+              <li class="doc">
+                <span class="doc-icon{deck}" aria-hidden="true"><span>{esc(doc["kind"])}</span></span>
+                <span class="doc-text">
+                  {el("span", k + "name", "doc-name")}
+                  {el("span", k + "note", "doc-meta")}
+                </span>
+                <a class="doc-ask" href="mailto:{EMAIL}?subject={subj}"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>{el("span", "shared.documents_button")}<span class="visually-hidden">: {esc(plain)} (opens an email)</span></a>
+              </li>'''
+    documents = "" if not docs else f'''
+      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
+           email with the document's name in the subject. Public: swap the
+           link for the file and the label for "Download". -->
+      <section class="documents" aria-labelledby="docs-title">
+        {el("h2", "shared.documents_title", attrs='id="docs-title"')}
+        <div class="folder">
+          <p class="folder-tab">Work order {el("span", K + "documents_code")}</p>
+          <ul class="doc-list">{docs}
+          </ul>
+        </div>
+        <p class="folder-note">Each button opens an email to <a href="mailto:{EMAIL}">{EMAIL}</a> with the document's name filled in.</p>
+      </section>
+'''
+
+    results = "" if "results" not in c or not show(K + "results") else f'''
+        <section aria-labelledby="results">
+          {el("h2", K + "results_title", attrs='id="results"')}
+          {el("p", K + "results")}
+        </section>
+'''
+    # courses: a plain box for now, to be designed later
+    courses = "" if "courses" not in c or not show(K + "courses") else f'''
+        <section aria-labelledby="courses">
+          {el("h2", K + "courses_title", attrs='id="courses"')}
+          <div class="placeholder-box">
+            {el("p", K + "courses_label", "placeholder-flag")}
+            {el("p", K + "courses")}
+          </div>
+        </section>
+'''
+    prev_link = ""
+    if prv >= 0:
+        prev_link = f'''
+          <a class="prev-link" href="{href(prv)}"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M19 6H3M8 1L3 6l5 5"/></svg> Previous: {esc(DATA[LINE[prv][0]]["name"])}</a>'''
+    ns = LINE[nxt][0]
+    if nxt:
+        line_end = f'''
+        <nav class="line-nav" aria-label="More projects">{prev_link}
+          <a class="next-card" href="{href(nxt)}" data-group="{ns}">
+            <span class="next-thumb"><img src="{P}images/scenes/{ns}-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
+            <span class="next-text">
+              <span class="next-label">{el("span", "shared.next_label")} <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              {el("span", ns + ".name", "next-title")}
+              {el("span", ns + ".card", "next-line")}
+            </span>
+            <span class="next-belt" aria-hidden="true"></span>
+          </a>
+        </nav>'''
+    else:
+        # end of the line: a shipping dock, where the visitor gets in touch
+        line_end = f'''
+        <section class="dock" aria-labelledby="dock-title">
+          {el("h2", K + "contact_title", attrs='id="dock-title"')}
+          {el("p", K + "contact")}
+          <div class="dock-actions">
+            <a class="dock-email" href="mailto:{EMAIL}"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Email me</a>
+            <a class="dock-resume" href="{P}resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF) (opens in a new tab)">Résumé (PDF)</a>
+          </div>
+          <p class="dock-address">or write to {EMAIL}</p>
+          <span class="next-belt dock-belt" aria-hidden="true"></span>
+        </section>
+
+        <nav class="line-nav" aria-label="More projects">{prev_link}
+          <a class="restart-link" href="{href(nxt)}">Back to the start of the line: {esc(DATA[ns]["name"])} <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+        </nav>'''
+
+    stations = ""
+    for i, (s, _) in enumerate(LINE):
+        t = DATA[s]["name"]
+        cur = ' aria-current="page"' if i == idx else ""
+        stations += f'''
+              <li><a href="{href(i)}" data-group="{s}"{cur} title="{esc(t)}"><span class="visually-hidden">{i+1}: {esc(t)}</span></a></li>'''
+
+    def rows(names):
+        return "".join(f'''
+          <div><dt>{esc(n)}</dt>{el("dd", K + "details." + n)}</div>''' for n in names if show(K + "details." + n))
+    spec = rows(c["details"])
+
+    pid = d.get("problem_id", "problem")
+    bid = d.get("built_id", "built")
+    details = d.get("details_label", "Project details")
+    station_name = title
+
+    # the spec tag appears twice: in the sticky column (two columns) and
+    # after the article (one column). CSS shows exactly one of them.
+    def spec_tag(where):
+        name = f'<span class="station-name"> · {esc(station_name)}</span>' if where == "end" else ""
+        return f'''<section class="spec-tag spec-tag-{where}" aria-label="{details}">
+        <span class="spec-hole" aria-hidden="true"></span>
+        <dl class="spec-list">{spec}
+        </dl>
+        <div class="spec-foot">
+          <span>Station {idx+1} of 6{name}</span>
+          <nav aria-label="Stations">
+            <ol class="stations">{stations}
+            </ol>
+          </nav>
+        </div>
+      </section>'''
+    slim = f'''<!-- one column only: the two lines that matter, then the story;
+         the full tag follows the article -->
+    <div class="spec-slim">
+      <dl>{rows(list(c["details"])[:2])}
+      </dl>
+      <p class="slim-station">Station {idx+1} of 6 · {esc(station_name)}</p>
+    </div>'''
+    paras = "".join("\n          " + el("p", f"{K}problem.{n}") for n in range(len(c["problem"])) if show(f"{K}problem.{n}"))
+    frame = FRAMES[d["frame"]](P, slug, alt)
+
+    out = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} · {NAME}</title>
+<meta name="description" content="{esc(meta)}">
+<!-- link previews: this page's header scene, cropped to 1200x630 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{esc(title)} · {NAME}">
+<meta property="og:description" content="{esc(meta)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}images/og/{slug}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)} · {NAME}">
+<meta name="twitter:description" content="{esc(meta)}">
+<meta name="twitter:image" content="{SITE}images/og/{slug}.jpg">
+<meta name="twitter:image:alt" content="{esc(alt)}">
+<link rel="icon" href="{P}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- One request per family: Fontshare's CDN returns the wrong families for a combined request -->
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="{P}css/styles.css">
+<link rel="stylesheet" href="{P}css/project.css">
+<link rel="stylesheet" href="{P}css/scenes/{slug}.css">
+<script src="{P}js/scene.js" defer></script>
+<script src="{P}js/prints.js" defer></script>
+</head>
+<body class="project" data-scene="{slug}">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="{P or './'}">{NAME}</a>
+  <nav aria-label="Main">
+    <ul class="menu">
+      {menu}
+    </ul>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+  <!-- Shared template (all six project pages). Source order is reading
+       order: title, scene, story. From 900px two columns: the intro and the
+       story on the left, the scene and the spec tag on the right, sticky.
+       Below 900px one column: title, scene, a slim tag, the story, then the
+       full tag. Per page, only css/scenes/<page>.css and the frame change. -->
+  <div class="project-layout">
+    <header class="project-intro">
+      {el("h1", K + "name")}
+      {el("p", K + "summary", "project-summary")}
+      <!-- the outcome, above the fold, set like this page's object -->
+      <p class="readout">
+        {el("span", K + "readout_label", "readout-label")}
+        {el("span", K + "readout", "readout-value")}
+        {el("span", K + "readout_note", "readout-note")}
+      </p>
+    </header>
+
+    <div class="project-aside">
+      {frame}
+
+      {spec_tag("aside")}
+    </div>
+
+    {slim}
+
+    <div class="project-body">
+      <section aria-labelledby="{pid}">
+        {el("h2", K + "problem_title", attrs=f'id="{pid}"')}{paras}
+      </section>
+
+      <section aria-labelledby="{bid}">
+        {el("h2", K + "built_title", attrs=f'id="{bid}"')}
+        {el("p", K + "built_intro")}
+{prints}      </section>
+{results}{courses}{documents}
+      {spec_tag("end")}
+{line_end}
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p class="foot-name">{NAME}</p>
+  <ul class="foot-links">
+    <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+    <li><a href="{P}resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in a new tab)">Résumé</a></li>
+    <li><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
+    <li><a href="{GITHUB}" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a></li>
+  </ul>
+</footer>
+</body>
+</html>
+'''
+    return out
+
+# ---------- index.html and 404.html: words filled in place ----------
+
+def fill(name):
+    with open(os.path.join(REPO, name), encoding="utf-8") as f:
+        page = f.read()
+    site = DATA["site"]
+
+    def text(m):
+        words = rich(get(m.group(3))) if show(m.group(3)) else ""
+        return m.group(1) + words + m.group(4)
+    # data-text elements hold only text, so the first matching close tag ends them
+    page = re.sub(r'(<(\w+)\b[^>]*\bdata-text="([^"]+)"[^>]*>).*?(</\2>)', text, page, flags=re.S)
+    # data-text-attrs="attribute=key; attribute=key" fills attributes
+    def attributes(m):
+        tag = m.group(0)
+        for pair in m.group(1).split(";"):
+            attr, key = pair.strip().split("=")
+            value = esc(get(key))
+            tag = re.sub(rf'(\s{re.escape(attr)}=")[^"]*"', lambda a: a.group(1) + value + '"', tag)
+        return tag
+    page = re.sub(r'<\w+\b[^>]*\bdata-text-attrs="([^"]+)"[^>]*>', attributes, page)
+    page = re.sub(r'href="mailto:[^"?]*"', lambda m: f'href="mailto:{esc(site["email"])}"', page)
+    page = re.sub(r'href="https://www\.linkedin\.com/[^"]*"', lambda m: f'href="{esc(site["linkedin"])}"', page)
+    page = re.sub(r'href="https://github\.com/[^"]*"', lambda m: f'href="{esc(site["github"])}"', page)
+    return page
+
+def machine_text():
+    """js/text.js: the words js/clips.js needs"""
+    out = {}
+    for slug, _ in LINE:
+        c = DATA[slug]
+        words = lambda x: {"screen": x["machine_screen"], "description": x["machine"]}
+        out[slug] = {"label": c.get("machine_label", c["name"]), "button": c["machine_button"]}
+        out[slug].update({k: words(v) for k, v in c["items"].items()} if "items" in c else words(c))
+    return ("// Written by tools/build_pages.py from content/site.json. Don't edit here.\n"
+            "window.SITE_TEXT = " + json.dumps(out, ensure_ascii=False, indent=2) + ";\n")
+
+def render(path):
+    """One page as it should be served, from its path in the repo"""
+    for slug, p in LINE:
+        if p == path:
+            return build(slug)
+    return fill(path)
+
+FILES = ["index.html", "404.html"] + [p for _, p in LINE]
+
+def build_all():
+    global EDIT
+    was, EDIT = EDIT, False
+    try:
+        pages = {p: render(p) for p in FILES}
+        pages["js/text.js"] = machine_text()
+    finally:
+        EDIT = was
+    changed = []
+    for path, text in pages.items():
+        full = os.path.join(REPO, path)
+        old = open(full, encoding="utf-8").read() if os.path.exists(full) else None
+        if text != old:
+            with open(full, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            changed.append(path)
+    return changed
+
+def walk(node=None, prefix=""):
+    """Every (key, text) in the content file, in order"""
+    node = DATA if node is None else node
+    items = enumerate(node) if isinstance(node, list) else node.items()
+    for k, v in items:
+        if str(k).startswith("_"):
+            continue
+        key = f"{prefix}{k}"
+        if isinstance(v, str):
+            yield key, v
+        else:
+            yield from walk(v, key + ".")
+
+if __name__ == "__main__":
+    load()
+    changed = build_all()
+    print("Updated: " + ", ".join(changed) if changed else "Everything is already up to date.")
+    todo = [(k, v) for k, v in walk() if not filled(v)]
+    if todo:
+        print(f"\nStill to write ({len(todo)}, hidden on the site):")
+        for k, v in todo:
+            print(f"  {k}: {v}")

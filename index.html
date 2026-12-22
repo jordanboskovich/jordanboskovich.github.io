@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jordan Boskovich</title>
-<meta name="description" content="Jordan Boskovich: engineer at Notre Dame working across hardware and software. RF sensor networks, startup engineering, robotics.">
+<title data-text="site.name">Jordan Boskovich</title>
+<meta name="description" content="Jordan Boskovich: engineering student at Notre Dame working across hardware and software. RF sensors, a startup, and robots that play football." data-text-attrs="content=home.search_description">
 <!-- link previews: og.png is a still of the machine with the name and tagline -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jordan Boskovich">
 <meta property="og:title" content="Jordan Boskovich">
-<meta property="og:description" content="You can find me somewhere between software, hardware, and the planning that holds projects together!">
+<meta property="og:description" content="You can find me somewhere between software, hardware, and the planning that holds projects together!" data-text-attrs="content=home.tagline">
 <meta property="og:url" content="https://jordanboskovich.github.io/">
 <meta property="og:image" content="https://jordanboskovich.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Jordan Boskovich, beside a cream retro machine whose screen shows a cozy painted workshop with a claw over a conveyor belt.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jordan Boskovich">
-<meta name="twitter:description" content="You can find me somewhere between software, hardware, and the planning that holds projects together!">
+<meta name="twitter:description" content="You can find me somewhere between software, hardware, and the planning that holds projects together!" data-text-attrs="content=home.tagline">
 <meta name="twitter:image" content="https://jordanboskovich.github.io/og.png">
 <meta name="twitter:image:alt" content="Jordan Boskovich, beside a cream retro machine whose screen shows a cozy painted workshop with a claw over a conveyor belt.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <!-- without JavaScript the deck is a plain list of links; hide the controls that need script -->
 <noscript><style>.readout, .switches, .description { display: none; }</style></noscript>
+<script src="js/text.js" defer></script>
 <script src="js/clips.js" defer></script>
 <script src="js/hero.js" defer></script>
 <script src="js/tags.js" defer></script>
@@ -43,7 +44,7 @@
 <a class="skip" href="#machine">Skip to projects</a>
 
 <header class="topbar">
-  <a class="brand" href="./">Jordan Boskovich</a>
+  <a class="brand" href="./" data-text="site.name">Jordan Boskovich</a>
   <nav aria-label="Main">
     <ul class="menu">
       <li><a href="#work">Work</a></li>
@@ -54,12 +55,15 @@
   </nav>
 </header>
 
+<!-- The words on this page come from content/site.json. Elements with
+     data-text are filled by tools/build_pages.py: keep the attribute when
+     you change the layout, and edit the words there. -->
 <main>
   <section class="hero" aria-labelledby="tagline">
     <div class="intro">
       <!-- the waving avatar is the wave emoji: decorative, so the heading reads "Hi, I’m Jordan" -->
-      <h1 id="tagline">Hi, I’m <span class="hello">Jordan<span class="wave" aria-hidden="true"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" poster="images/avatar/wave.webp" width="200" height="200"><source src="images/avatar/wave.mp4" type="video/mp4"></video></span></span></h1>
-      <p class="proof">You can find me somewhere between software, hardware, and the planning that holds projects together!</p>
+      <h1 id="tagline"><span data-text="home.greeting">Hi, I’m</span> <span class="hello"><span data-text="home.first_name">Jordan</span><span class="wave" aria-hidden="true"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" poster="images/avatar/wave.webp" width="200" height="200"><source src="images/avatar/wave.mp4" type="video/mp4"></video></span></span></h1>
+      <p class="proof" data-text="home.tagline">You can find me somewhere between software, hardware, and the planning that holds projects together!</p>
       <p class="actions">
         <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in a new tab)">Résumé</a>
         <a class="btn btn-ghost" href="mailto:jboskovi@nd.edu">Get in touch</a>
@@ -121,17 +125,17 @@
         <ul class="buttons"></ul>
         <noscript>
           <ul class="noscript-links">
-            <li><a href="work/research.html">Wireless Institute Research</a></li>
-            <li><a href="work/kickstart.html">Kickstart Careers</a></li>
-            <li><a href="work/sibc.html">Student International Business Council</a></li>
-            <li><a href="work/technical.html">Technical Projects</a></li>
-            <li><a href="work/odl.html">Project Management @ ODL</a></li>
+            <li><a href="work/research.html" data-text="research.name">Wireless Institute Research</a></li>
+            <li><a href="work/kickstart.html" data-text="kickstart.name">Kickstart Careers</a></li>
+            <li><a href="work/sibc.html" data-text="sibc.name">Student International Business Council</a></li>
+            <li><a href="work/technical.html" data-text="technical.name">Technical Projects</a></li>
+            <li><a href="work/odl.html" data-text="odl.name">Project Management @ ODL</a></li>
             <li><a href="about.html">Personal</a></li>
           </ul>
         </noscript>
       </nav>
 
-      <p class="description">Press a button and the claw fetches that project.</p>
+      <p class="description" data-text="home.machine_hint">Press a button and the claw fetches that project.</p>
 
       <p class="visually-hidden" id="hero-status" role="status"></p>
     </section>
@@ -151,9 +155,9 @@
               <img src="images/badge/headshot.jpg" width="336" height="448" alt="Jordan Boskovich" decoding="async" draggable="false">
             </picture>
           </span>
-          <p class="badge-name">Jordan Boskovich</p>
-          <p class="badge-meta badge-major"><span class="nowrap">Computer Science <span aria-hidden="true">→</span><span class="visually-hidden">to</span></span> <span class="nowrap">Electrical Engineering</span></p>
-          <p class="badge-meta badge-school">Notre Dame · Class of 2029</p>
+          <p class="badge-name" data-text="site.name">Jordan Boskovich</p>
+          <p class="badge-meta badge-major"><span class="nowrap"><span data-text="home.badge_major_from">Computer Science</span> <span aria-hidden="true">→</span><span class="visually-hidden">to</span></span> <span class="nowrap" data-text="home.badge_major_to">Electrical Engineering</span></p>
+          <p class="badge-meta badge-school" data-text="home.badge_school">Notre Dame · Class of 2029</p>
           <span class="badge-strip" aria-hidden="true"><span class="badge-code"></span></span>
         </div>
       </div>
@@ -164,50 +168,50 @@
        Multi-item groups are fanned stacks: the front tag opens the page,
        a back tag (or the counter button) brings it to the front. -->
   <section class="work" id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Work</h2>
+    <h2 id="work-title" data-text="home.work_title">Work</h2>
     <ul class="tags">
       <li class="slot">
         <a class="tag" href="work/research.html" data-group="research">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/board.webp" width="512" height="376" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Wireless Institute Research</h3>
-          <p class="tag-line">RadioHound: RF sensor networks, a Python client library, and a key-fob dashboard.</p>
-          <p class="tag-spec"><span class="tag-role">Undergrad researcher&nbsp;· <span class="tag-dates">2025–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="research.name">Wireless Institute Research</h3>
+          <p class="tag-line" data-text="research.card">RadioHound: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="research.card_role">Undergrad researcher</span>&nbsp;· <span class="tag-dates" data-text="research.card_dates">2026–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
       </li>
       <li class="slot">
         <a class="tag" href="work/kickstart.html" data-group="kickstart">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/laptop.webp" width="512" height="428" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Kickstart Careers</h3>
-          <p class="tag-line">CTO: platform work, security hardening, and a job-matching algorithm.</p>
-          <p class="tag-spec"><span class="tag-role">CTO&nbsp;· <span class="tag-dates">2025–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="kickstart.name">Kickstart Careers</h3>
+          <p class="tag-line" data-text="kickstart.card">CTO and sole engineer of a platform that helps teens and young adults find their first jobs.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="kickstart.card_role">CTO</span>&nbsp;· <span class="tag-dates" data-text="kickstart.card_dates">2026–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
       </li>
       <li class="slot">
         <a class="tag" href="work/sibc.html" data-group="sibc">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/report.webp" width="512" height="401" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Student International Business Council</h3>
-          <p class="tag-line">Project lead on an AWS app and launch plan for Amazon Campus.</p>
-          <p class="tag-spec"><span class="tag-role">Project lead&nbsp;· <span class="tag-dates">2024–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="sibc.name">Student International Business Council</h3>
+          <p class="tag-line" data-text="sibc.card">Co-led the team behind Amazon Campus, a hub for student clubs that we built on AWS.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="sibc.card_role">Project leader</span>&nbsp;· <span class="tag-dates" data-text="sibc.card_dates">2025–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
       </li>
       <li class="slot slot-stack">
-        <div class="stack" data-stack="technical" data-label="Technical Projects">
-        <a class="tag" href="work/technical.html" data-group="technical" data-item="Robotic Football" data-pos="0">
+        <div class="stack" data-stack="technical" data-label="Technical Projects" data-text-attrs="data-label=technical.name">
+        <a class="tag" href="work/technical.html" data-group="technical" data-item="Robotic Football" data-text-attrs="data-item=technical.items.football.name" data-pos="0">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/robot.webp" width="512" height="385" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Robotic Football</h3>
-          <p class="tag-line">Mechanical redesigns, rewiring, and automated plays. 2nd at nationals.</p>
-          <p class="tag-spec"><span class="tag-role">Builder&nbsp;· <span class="tag-dates">2024–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="technical.items.football.name">Robotic Football</h3>
+          <p class="tag-line" data-text="technical.items.football.card">Building, repairing and coding four-wheeled robots. 2nd at nationals.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="technical.items.football.card_role">Builder</span>&nbsp;· <span class="tag-dates" data-text="technical.items.football.card_dates">2025–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
-        <a class="tag" href="work/technical.html" data-group="technical" data-item="Caltech Plasma Lab" data-pos="1">
+        <a class="tag" href="work/technical.html" data-group="technical" data-item="Caltech Plasma Lab" data-text-attrs="data-item=technical.items.plasma.name" data-pos="1">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/plasma.webp" width="417" height="512" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Caltech Plasma Lab</h3>
-          <p class="tag-line">Plasma physics research: building probes and the circuits behind them.</p>
-          <p class="tag-spec"><span class="tag-role">Research intern&nbsp;· <span class="tag-dates">Summer 2025</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="technical.items.plasma.name">Caltech Plasma Lab</h3>
+          <p class="tag-line" data-text="technical.items.plasma.card">A custom plasma probe, and the circuits that connect it.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="technical.items.plasma.card_role">Research intern</span>&nbsp;· <span class="tag-dates" data-text="technical.items.plasma.card_dates">2024–2025</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
         </div>
         <button class="stack-turn" type="button" hidden><span class="stack-group">Technical</span><span class="stack-count">1/2</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 8.5A6 6 0 1 0 16 12"/><path d="M16 4v4.5h-4.5"/></svg></button>
@@ -216,33 +220,33 @@
         <a class="tag" href="work/odl.html" data-group="odl">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/kanban.webp" width="499" height="512" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Project Management @ ODL</h3>
-          <p class="tag-line">An impact tracker for 215+ projects, an Asana sync, and a capacity report.</p>
-          <p class="tag-spec"><span class="tag-role">Project manager&nbsp;· <span class="tag-dates">2025–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="odl.name">Project Management @ ODL</h3>
+          <p class="tag-line" data-text="odl.card">An impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="odl.card_role">PM Fellow</span>&nbsp;· <span class="tag-dates" data-text="odl.card_dates">2025–now</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
       </li>
       <li class="slot slot-stack">
-        <div class="stack" data-stack="personal" data-label="Personal">
-        <a class="tag" href="about.html" data-group="personal" data-item="Iced Coffee" data-pos="0">
+        <div class="stack" data-stack="personal" data-label="Personal" data-text-attrs="data-label=personal.machine_label">
+        <a class="tag" href="about.html" data-group="personal" data-item="Iced Coffee" data-text-attrs="data-item=personal.items.coffee.name" data-pos="0">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/coffee.webp" width="316" height="512" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Iced Coffee</h3>
-          <p class="tag-line">The fuel behind most of the projects above.</p>
-          <p class="tag-spec"><span class="tag-role">Fuel&nbsp;· <span class="tag-dates">Daily</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="personal.items.coffee.name">Iced Coffee</h3>
+          <p class="tag-line" data-text="personal.items.coffee.card">The fuel behind most of the projects above.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="personal.items.coffee.card_role">Fuel</span>&nbsp;· <span class="tag-dates" data-text="personal.items.coffee.card_dates">Daily</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
-        <a class="tag" href="about.html" data-group="personal" data-item="Crochet" data-pos="1">
+        <a class="tag" href="about.html" data-group="personal" data-item="Crochet" data-text-attrs="data-item=personal.items.crochet.name" data-pos="1">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/bear.webp" width="512" height="441" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Crochet</h3>
-          <p class="tag-line">Small plush animals, one row at a time.</p>
-          <p class="tag-spec"><span class="tag-role">Crochet&nbsp;· <span class="tag-dates">Weekends</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="personal.items.crochet.name">Crochet</h3>
+          <p class="tag-line" data-text="personal.items.crochet.card">Small stuffed animals, one row at a time.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="personal.items.crochet.card_role">Crochet</span>&nbsp;· <span class="tag-dates" data-text="personal.items.crochet.card_dates">Off hours</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
-        <a class="tag" href="about.html" data-group="personal" data-item="Volleyball" data-pos="2">
+        <a class="tag" href="about.html" data-group="personal" data-item="Volleyball" data-text-attrs="data-item=personal.items.volleyball.name" data-pos="2">
           <span class="tag-hole" aria-hidden="true"></span>
           <span class="tag-art"><img src="images/objects/volleyball.webp" width="487" height="512" alt="" loading="lazy" decoding="async"></span>
-          <h3 class="tag-title">Volleyball</h3>
-          <p class="tag-line">For when the workshop closes.</p>
-          <p class="tag-spec"><span class="tag-role">Volleyball&nbsp;· <span class="tag-dates">Intramural</span></span><span class="tag-code" aria-hidden="true"></span></p>
+          <h3 class="tag-title" data-text="personal.items.volleyball.name">Volleyball</h3>
+          <p class="tag-line" data-text="personal.items.volleyball.card">For when the workshop closes.</p>
+          <p class="tag-spec"><span class="tag-role"><span data-text="personal.items.volleyball.card_role">Volleyball</span>&nbsp;· <span class="tag-dates" data-text="personal.items.volleyball.card_dates">Off hours</span></span><span class="tag-code" aria-hidden="true"></span></p>
         </a>
         </div>
         <button class="stack-turn" type="button" hidden><span class="stack-group">Personal</span><span class="stack-count">1/3</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 8.5A6 6 0 1 0 16 12"/><path d="M16 4v4.5h-4.5"/></svg></button>
@@ -253,9 +257,9 @@
 </main>
 
 <footer class="site-foot">
-  <p class="foot-name">Jordan Boskovich</p>
+  <p class="foot-name" data-text="site.name">Jordan Boskovich</p>
   <ul class="foot-links">
-    <li><a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a></li>
+    <li><a href="mailto:jboskovi@nd.edu" data-text="site.email">jboskovi@nd.edu</a></li>
     <li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in a new tab)">Résumé</a></li>
     <li><a href="https://www.linkedin.com/in/jordan-boskovich-9585b135b/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
     <li><a href="https://github.com/jordanboskovich" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a></li>

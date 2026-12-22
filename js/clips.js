@@ -13,95 +13,100 @@
 // description: the one line shown under the control deck.
 // timing (optional, seconds into the clip): when the readout changes.
 //   Defaults: scan 4.5 ("SCANNING..."), name 5.6, clear 7.0.
+//
+// The words (label, engrave, monitor, description) come from content/site.json
+// by way of js/text.js. Edit them there, then run tools/build_pages.py.
+
+const siteText = window.SITE_TEXT;
 
 window.HERO_GROUPS = [
   {
     id: "research",
-    label: "Wireless Institute Research",
-    engrave: "Wireless Research",
+    label: siteText.research.label,
+    engrave: siteText.research.button,
     page: "work/research.html",
     items: [
       {
         name: "Single-board computer",
         src: "video/research.mp4",
         webm: "video/research.webm",
-        monitor: ["WIRELESS", "RESEARCH"],
-        description: "RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.",
+        monitor: siteText.research.screen,
+        description: siteText.research.description,
       },
     ],
   },
   {
     id: "odl",
-    label: "Project Management @ ODL",
-    engrave: "ODL Proj. Mgmt",
+    label: siteText.odl.label,
+    engrave: siteText.odl.button,
     page: "work/odl.html",
     items: [
       {
         name: "Clipboard with a sticky-note kanban",
         src: "video/odl.mp4", webm: "video/odl.webm",
-        monitor: ["ODL", "PROJECT MGMT"],
-        description: "An impact tracker for 215+ projects, an Asana sync, and a team capacity report.",
+        monitor: siteText.odl.screen,
+        description: siteText.odl.description,
       },
     ],
   },
   {
     id: "sibc",
-    label: "Student International Business Council",
-    engrave: "SIBC",
+    label: siteText.sibc.label,
+    engrave: siteText.sibc.button,
     page: "work/sibc.html",
     items: [
       {
         name: "Slide stack",
         src: "video/sibc.mp4", webm: "video/sibc.webm",
-        monitor: ["SIBC", "CONSULTING"],
-        description: "Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.",
+        monitor: siteText.sibc.screen,
+        description: siteText.sibc.description,
       },
     ],
   },
   {
     id: "kickstart",
-    label: "Kickstart Careers",
-    engrave: "Kickstart Careers",
+    label: siteText.kickstart.label,
+    engrave: siteText.kickstart.button,
     page: "work/kickstart.html",
     items: [
       {
         name: "Laptop",
         src: "video/kickstart.mp4", webm: "video/kickstart.webm",
-        monitor: ["KICKSTART", "CTO"],
-        description: "CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.",
+        monitor: siteText.kickstart.screen,
+        description: siteText.kickstart.description,
       },
     ],
   },
   {
     id: "technical",
-    label: "Technical Projects",
-    engrave: "Technical Projects",
+    label: siteText.technical.label,
+    engrave: siteText.technical.button,
     page: "work/technical.html",
     items: [
       {
         name: "Four-wheeled robot",
         src: "video/technical-robot.mp4", webm: "video/technical-robot.webm",
-        monitor: ["ROBOTIC", "FOOTBALL"],
-        description: "Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals.",
+        monitor: siteText.technical.football.screen,
+        description: siteText.technical.football.description,
       },
       {
         name: "Glass plasma sphere",
         src: "video/technical-plasma.mp4", webm: "video/technical-plasma.webm",
-        monitor: ["TECHNICAL", "PLASMA RESEARCH"],
-        description: "Caltech: plasma physics research intern, building probes and the circuits behind them.",
+        monitor: siteText.technical.plasma.screen,
+        description: siteText.technical.plasma.description,
       },
     ],
   },
   {
     id: "personal",
-    label: "Personal",
-    engrave: "Personal",
+    label: siteText.personal.label,
+    engrave: siteText.personal.button,
     page: "about.html",
     linkText: "About me",
     items: [
-      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", monitor: ["OFF THE CLOCK", "COFFEE"], description: "Iced coffee. Fuel, daily, not optional." },
-      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", monitor: ["OFF THE CLOCK", "CROCHET"], description: "A crochet bear. Handmade by me, not by a robot." },
-      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", monitor: ["OFF THE CLOCK", "VOLLEYBALL"], description: "A volleyball, for when the workshop closes." },
+      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", monitor: siteText.personal.coffee.screen, description: siteText.personal.coffee.description },
+      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", monitor: siteText.personal.crochet.screen, description: siteText.personal.crochet.description },
+      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", monitor: siteText.personal.volleyball.screen, description: siteText.personal.volleyball.description },
     ],
   },
 ];
