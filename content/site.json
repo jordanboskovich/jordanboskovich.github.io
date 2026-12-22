@@ -162,14 +162,14 @@
     ],
     "machine": "Amazon Campus: a hub for student clubs, built on AWS by a team I co-led and presented at Amazon in Seattle.",
     "search_description": "Student International Business Council: Jordan co-led the student team that built Amazon Campus on AWS and presented it at Amazon in Seattle.",
-    "summary": "SIBC runs student projects for real companies. I co-led the team that built Amazon Campus, a hub for student clubs, and presented it at Amazon in Seattle.",
+    "summary": "SIBC runs student projects for real companies. I co-led the eight-person team that built Amazon Campus, a hub for student clubs, and presented it at Amazon in Seattle.",
     "readout_label": "Slide 01 · Summary",
     "readout": "Working MVP, presented at Amazon",
     "readout_note": "Seattle, November 2026",
     "details": {
       "Role": "Project leader, Amazon Campus · Tech division co-leader",
       "Dates": "Sep 2025 – now",
-      "Team": "A student team split between development and business",
+      "Team": "Eight students: two project leaders (I was one) and six members",
       "Tools": "AWS: Amplify, Cognito, AppSync, DynamoDB, S3, Lambda",
       "Links": "TODO: a link, or \"Deck on request\" once Amazon’s deck is cleared to share"
     },
