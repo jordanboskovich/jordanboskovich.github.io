@@ -7,12 +7,12 @@
 // an item without one is shown as a readout over the rest image only.
 // When a group has several clips, one is picked at random each time.
 //
-// monitor: up to two short lines for the amber LCD under the screen.
 // webm (optional): a VP9 copy of src, preferred by browsers that play it.
 // engrave: the short name printed under the group's button on the deck.
-// description: the one line shown under the control deck.
-// timing (optional, seconds into the clip): when the readout changes.
-//   Defaults: scan 4.5 ("SCANNING..."), name 5.6, clear 7.0.
+// label: the full group name, shown in capitals on the LCD.
+// description: the item's sentence on the LCD (wide cabinets).
+// short: about one line, used instead whenever the cabinet is narrower
+//   than about 670px (phones, and laptop screens under about 870px tall).
 
 window.HERO_GROUPS = [
   {
@@ -25,8 +25,8 @@ window.HERO_GROUPS = [
         name: "Single-board computer",
         src: "video/research.mp4",
         webm: "video/research.webm",
-        monitor: ["WIRELESS", "RESEARCH"],
         description: "RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.",
+        short: "RadioHound: RF sensor network research.",
       },
     ],
   },
@@ -39,8 +39,8 @@ window.HERO_GROUPS = [
       {
         name: "Clipboard with a sticky-note kanban",
         src: "video/odl.mp4", webm: "video/odl.webm",
-        monitor: ["ODL", "PROJECT MGMT"],
         description: "An impact tracker for 215+ projects, an Asana sync, and a team capacity report.",
+        short: "An impact tracker for 215+ projects.",
       },
     ],
   },
@@ -53,8 +53,8 @@ window.HERO_GROUPS = [
       {
         name: "Slide stack",
         src: "video/sibc.mp4", webm: "video/sibc.webm",
-        monitor: ["SIBC", "CONSULTING"],
         description: "Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.",
+        short: "An AWS app and launch plan for Amazon.",
       },
     ],
   },
@@ -67,8 +67,8 @@ window.HERO_GROUPS = [
       {
         name: "Laptop",
         src: "video/kickstart.mp4", webm: "video/kickstart.webm",
-        monitor: ["KICKSTART", "CTO"],
         description: "CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.",
+        short: "CTO: platform, security, job matching.",
       },
     ],
   },
@@ -81,14 +81,14 @@ window.HERO_GROUPS = [
       {
         name: "Four-wheeled robot",
         src: "video/technical-robot.mp4", webm: "video/technical-robot.webm",
-        monitor: ["ROBOTIC", "FOOTBALL"],
         description: "Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals.",
+        short: "Robotic Football: 2nd at nationals.",
       },
       {
         name: "Glass plasma sphere",
         src: "video/technical-plasma.mp4", webm: "video/technical-plasma.webm",
-        monitor: ["TECHNICAL", "PLASMA RESEARCH"],
         description: "Caltech: plasma physics research intern, building probes and the circuits behind them.",
+        short: "Caltech: plasma probes and circuits.",
       },
     ],
   },
@@ -99,9 +99,9 @@ window.HERO_GROUPS = [
     page: "about.html",
     linkText: "About me",
     items: [
-      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", monitor: ["OFF THE CLOCK", "COFFEE"], description: "Iced coffee. Fuel, daily, not optional." },
-      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", monitor: ["OFF THE CLOCK", "CROCHET"], description: "A crochet bear. Handmade by me, not by a robot." },
-      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", monitor: ["OFF THE CLOCK", "VOLLEYBALL"], description: "A volleyball, for when the workshop closes." },
+      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", description: "Iced coffee. Fuel, daily, not optional.", short: "Iced coffee. Fuel, daily." },
+      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", description: "A crochet bear. Handmade by me, not by a robot.", short: "A crochet bear, handmade by me." },
+      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", description: "A volleyball, for when the workshop closes.", short: "For when the workshop closes." },
     ],
   },
 ];
