@@ -26,9 +26,9 @@
   },
   "research": {
     "name": "Wireless Institute Research",
-    "card": "RadioHound: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study.",
+    "card": "Built a Python module, key-fob detector, and ray-tracing dataset for RadioHound (a wireless distributed RF sensor network we're designing here at ND)",
     "card_role": "Undergrad researcher",
-    "card_dates": "2026–now",
+    "card_dates": "jan.2026–now",
     "machine_button": "Wireless Research",
     "machine": "RadioHound: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of where sensors should go.",
     "machine_short": "RadioHound: RF sensor network research.",
@@ -92,9 +92,9 @@
   },
   "kickstart": {
     "name": "Kickstart Careers",
-    "card": "CTO and sole engineer of a platform that helps teens and young adults find their first jobs.",
+    "card": "CTO and sole engineer of a platform that helps teens and young adults find their first jobs. Semi-finalists of America's Startup competition in Washington, D.C.",
     "card_role": "CTO",
-    "card_dates": "2026–now",
+    "card_dates": "Aug.2026–now",
     "machine_button": "Kickstart Careers",
     "machine": "I’m CTO and sole engineer of a startup that helps teens and young adults find their first jobs and internships.",
     "machine_short": "CTO and sole engineer of a jobs startup.",
@@ -148,9 +148,9 @@
   },
   "sibc": {
     "name": "Student International Business Council",
-    "card": "Co-led the team behind Amazon Campus, a hub for student clubs that we built on AWS.",
-    "card_role": "Project leader",
-    "card_dates": "2025–now",
+    "card": "Student consulting and software for real companies, most recently an AWS app I led for Amazon. Now division lead.",
+    "card_role": "Tech division leader",
+    "card_dates": "Sep.2025–now",
     "machine_button": "SIBC",
     "machine": "Amazon Campus: a hub for student clubs, built on AWS by a team I co-led and presented at Amazon in Seattle.",
     "machine_short": "Amazon Campus: a hub for student clubs.",
@@ -214,15 +214,15 @@
     "items": {
       "football": {
         "name": "Robotic Football",
-        "card": "Building, repairing and coding four-wheeled robots. 2nd at nationals.",
+        "card": "Designing, manufacturing, programming, and repairing robots to play 7v7 football. Placed 2nd at nationals",
         "card_role": "Builder",
-        "card_dates": "2025–now",
+        "card_dates": "Sep.2025–now",
         "machine": "Robotic Football: I build, repair and help code four-wheeled robots. We placed 2nd at nationals.",
         "machine_short": "Robotic Football: 2nd at nationals."
       },
       "plasma": {
         "name": "Caltech Plasma Lab",
-        "card": "A custom plasma probe, and the circuits that connect it.",
+        "card": "Designed a modified Langmuir probe to detect negatively charged ions in Argon plasma with Prof. Bellan Lab.",
         "card_role": "Research intern",
         "card_dates": "2024–2025",
         "machine": "Caltech: I built a modified Langmuir probe for studying plasma, and the custom circuits that connect it.",
@@ -269,9 +269,9 @@
   },
   "odl": {
     "name": "Project Management @ ODL",
-    "card": "An impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.",
+    "card": "Oversee cross-team communication and build automation tools for Notre Dame's Office of Digital Learning.",
     "card_role": "PM Fellow",
-    "card_dates": "2025–now",
+    "card_dates": "Sep.2025–now",
     "machine_button": "ODL Proj. Mgmt",
     "machine": "For Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.",
     "machine_short": "An impact tracker for 215+ projects.",
@@ -332,7 +332,7 @@
     "items": {
       "coffee": {
         "name": "Iced Coffee",
-        "card": "The fuel behind most of the projects above.",
+        "card": "The fuel behind every project on this page! I've probably tried every latte flavor in existence, email me for the list ;)",
         "card_role": "Fuel",
         "card_dates": "Daily",
         "machine": "Iced coffee: the fuel behind most of these projects. I also co-hosted a radio show called A Whole Latte Nothing.",
@@ -340,7 +340,7 @@
       },
       "crochet": {
         "name": "Crochet",
-        "card": "Small stuffed animals, one row at a time.",
+        "card": "Owned a small crochet shop, but now craft stuffed animals, bags, and hats just for fun!",
         "card_role": "Crochet",
         "card_dates": "Off hours",
         "machine": "Crochet: small stuffed animals, one row at a time.",
@@ -348,7 +348,7 @@
       },
       "volleyball": {
         "name": "Volleyball",
-        "card": "For when the workshop closes.",
+        "card": "Played club volleyball for 8 years, but now represent Notre Dame's Cavanaugh Hall in intramural competitions!",
         "card_role": "Volleyball",
         "card_dates": "Off hours",
         "machine": "Volleyball, for when the workshop closes.",
