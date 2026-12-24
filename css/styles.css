@@ -77,7 +77,9 @@ h1, h2 {
 }
 h2 { font-weight: 600; }
 
-img { display: block; max-width: 100%; }
+/* height: auto keeps an image's shape when max-width shrinks it below its
+   width/height attributes */
+img { display: block; max-width: 100%; height: auto; }
 
 ::selection { background: #ffd98a; color: var(--ink); }
 h1, h2, p { margin: 0; }

@@ -468,6 +468,20 @@
 .photo-set .print:first-child { grid-column: 1 / -1; --tilt: -0.7deg; }
 .photo-set .print:nth-child(even) { --tilt: -1.5deg; }
 .print img { display: block; width: 100%; height: auto; }
+/* the pair below the large print hang level: both prints share the row's
+   height, set by the Polaroid, and a captioned photo crops to fill it */
+.photo-set .print:not(:first-child) {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.photo-set .print:not(:first-child):not(.print-own) img {
+  flex: 1 1 auto;
+  height: 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 75%;
+}
 /* a Polaroid is its own card: only the strip the clip holds is added */
 .print-own { padding: 0.55rem 0 0; background: #cfcdc4; }
 
@@ -865,6 +879,14 @@
   /* one column of prints, never wider than a hand-held photo */
   .deliverable { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .print { width: min(100%, 20rem); margin-top: 0.75rem; }
+
+  /* photos stack too, each at hand-held size, nudged off-centre in turn */
+  .photo-set { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .photo-set .print,
+  .photo-set .print:first-child { width: min(100%, 20rem); }
+  .photo-set .print:nth-child(even) { justify-self: end; }
+  .photo-set .print:not(:first-child) { display: block; }
+  .photo-set .print:not(:first-child):not(.print-own) img { height: auto; }
 
   .folder { padding: 0.5rem 0.5rem 0.65rem; }
   .doc-list { padding: 0.1rem 0.85rem; }
