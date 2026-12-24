@@ -202,7 +202,14 @@ FRAMES = {"curtain-window": frame_curtain_window, "monitor": frame_monitor, "lap
 
 PAGES = {
   "research": dict(frame="monitor"),
-  "kickstart": dict(frame="laptop"),
+  # photos: files in images/photos, in the order of "photos" in content/site.json.
+  # The first is shown large, the rest in pairs. own_border: the picture already
+  # shows its own white card, like a Polaroid, so it gets no second one.
+  "kickstart": dict(frame="laptop", photos=[
+      dict(file="kickstart-team", widths=(640, 1200), size=(1200, 900)),
+      dict(file="kickstart-polaroid", widths=(640,), size=(640, 766), own_border=True),
+      dict(file="kickstart-sign", widths=(640,), size=(640, 853)),
+  ]),
   "sibc": dict(frame="projector"),
   "technical": dict(frame="night-window"),
   "odl": dict(frame="kanban"),
@@ -238,17 +245,19 @@ def build(slug):
     for n, item in enumerate(c["built"]):
         k = f"{K}built.{n}."
         more = "\n              " + el("p", k + "more") if "more" in item and show(k + "more") else ""
-        prints += f'''
-          <div class="deliverable">
-            <div class="deliverable-text">
-              {el("h3", k + "title")}
-              {el("p", k + "text")}{more}
-            </div>
+        # an item with a caption has a photo spot beside it; without one it is just text
+        spot = "" if "caption" not in item else f'''
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
               <div class="print-photo" aria-hidden="true">{el("span", "shared.photo_placeholder")}</div>
               {el("figcaption", k + "caption")}
-            </figure>
+            </figure>'''
+        prints += f'''
+          <div class="deliverable{"" if spot else " deliverable-plain"}">
+            <div class="deliverable-text">
+              {el("h3", k + "title")}
+              {el("p", k + "text")}{more}
+            </div>{spot}
           </div>
 '''
     docs = ""
@@ -287,6 +296,29 @@ def build(slug):
         <section aria-labelledby="results">
           {el("h2", K + "results_title", attrs='id="results"')}
           {el("p", K + "results")}
+        </section>
+'''
+    # photos of one moment, in a section of their own
+    photos = ""
+    for n, photo in enumerate(d.get("photos", [])):
+        k = f"{K}photos.{n}."
+        src = [f"{P}images/photos/{photo['file']}-{w}.webp" for w in photo["widths"]]
+        srcset = "" if len(src) == 1 else f'''
+                   srcset="{", ".join(f"{u} {w}w" for u, w in zip(src, photo["widths"]))}"
+                   sizes="(max-width: 899px) 92vw, 45vw"'''
+        caption = "\n              " + el("figcaption", k + "caption") if "caption" in c["photos"][n] else ""
+        photos += f'''
+            <figure class="print{" print-own" if photo.get("own_border") else ""}">
+              <span class="print-clip" aria-hidden="true"></span>
+              <img src="{src[-1]}"{srcset} width="{photo["size"][0]}" height="{photo["size"][1]}" alt="{esc(c["photos"][n]["image_description"])}" loading="lazy" decoding="async">{caption}
+            </figure>'''
+    if photos:
+        photos = f'''
+        <section aria-labelledby="photos">
+          {el("h2", K + "photos_title", attrs='id="photos"')}
+          {el("p", K + "photos_intro")}
+          <div class="photo-set">{photos}
+          </div>
         </section>
 '''
     # courses: a plain box for now, to be designed later
@@ -462,7 +494,7 @@ def build(slug):
         {el("h2", K + "built_title", attrs=f'id="{bid}"')}
         {el("p", K + "built_intro")}
 {prints}      </section>
-{results}{courses}{documents}
+{results}{photos}{courses}{documents}
       {spec_tag("end")}
 {line_end}
     </div>

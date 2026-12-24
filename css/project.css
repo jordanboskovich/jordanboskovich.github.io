@@ -452,6 +452,25 @@
   text-wrap: balance;
 }
 
+/* an item with no photo of its own: text across the column */
+.deliverable-plain { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Photos of one moment: the first large, the rest in pairs ---------- */
+
+.photo-set {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2.25rem, 4vw, 3rem) clamp(1.1rem, 3vw, 2.25rem);
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+.photo-set .print { width: auto; margin: 0; --tilt: 1.3deg; }
+.photo-set .print:first-child { grid-column: 1 / -1; --tilt: -0.7deg; }
+.photo-set .print:nth-child(even) { --tilt: -1.5deg; }
+.print img { display: block; width: 100%; height: auto; }
+/* a Polaroid is its own card: only the strip the clip holds is added */
+.print-own { padding: 0.55rem 0 0; background: #cfcdc4; }
+
 /* ---------- Placeholder: a section that is still to be designed ---------- */
 
 .placeholder-box {
