@@ -259,12 +259,14 @@
       {
         "title": "Robotic Football",
         "text": "Our robots play 7v7. I’ve redesigned base plates that broke in tournaments, added bumpers and rewired circuits. Now I’m helping design a swerve-drive robot, updating the old code and Bluetooth pairing, and prototyping an algorithm so receivers can run plays on their own.",
-        "caption": "One of our robots"
+        "caption": "My robot and its controller at drive practice",
+        "image_description": "Jordan’s robot, a gold box with shamrock cutouts and a black bumper, on green turf with a game controller on top, orange cones and another robot behind it."
       },
       {
         "title": "Caltech plasma lab",
         "text": "I designed and built a modified Langmuir probe, a tool for measuring how plasma behaves. I also developed and soldered the custom circuits that connect it to voltage sources and data acquisition tools.",
-        "caption": "The probe and its circuits"
+        "caption": "My modified Langmuir probe in the plasma",
+        "image_description": "Inside the vacuum chamber, the probe on a white ceramic rod reaches into a violet argon glow between two round electrodes."
       }
     ],
     "results_title": "Results",
@@ -277,7 +279,45 @@
         "note": "PDF"
       }
     ],
-    "image_description": "A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window."
+    "image_description": "A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window.",
+    "bands": [
+      {
+        "title": "On the robotics team",
+        "intro": "From our weekly meetings to Nationals in Ohio.",
+        "photos": [
+          {
+            "caption": "With a friend at one of our weekly meetings",
+            "image_description": "Jordan and a friend, safety glasses on, grin while holding a hammer over a circuit board on a workbench, beside a box of circuit boards."
+          },
+          {
+            "caption": "Fixing robots at Nationals in Ohio",
+            "image_description": "Jordan and her teammates sit on a Notre Dame blanket on a gym floor, soldering wires beside open robot chassis full of wiring and loose green base plates."
+          },
+          {
+            "caption": "The team after the tournament",
+            "image_description": "The Notre Dame Robotic Football team, most in navy club polos, poses with a gold-on-navy IRISH flag and one of their robots in front of the Ohio Northern University seal."
+          }
+        ]
+      },
+      {
+        "title": "At the Caltech lab",
+        "intro": "The plasma chamber in Prof. Bellan’s lab, my probe inside it, and my poster on it.",
+        "photos": [
+          {
+            "caption": "The lab’s plasma chamber",
+            "image_description": "A steel vacuum chamber ringed with bolted flanges, with a pink plasma glow and the probe visible through its round viewport."
+          },
+          {
+            "caption": "The probe in weakly ionized argon plasma",
+            "image_description": "Inside the chamber, the probe on a white ceramic rod reaches into a red-pink argon glow between two round electrodes."
+          },
+          {
+            "caption": "Presenting my poster at the lab’s poster session",
+            "image_description": "Jordan smiles beside her poster, “Modified Langmuir Probe with Applied Magnetic Field More Accurately Measures Ion Density in Plasma,” at an outdoor poster session."
+          }
+        ]
+      }
+    ]
   },
   "odl": {
     "name": "Project Management @ ODL",
@@ -339,8 +379,8 @@
     "search_description": "About Jordan Boskovich: the move from computer science to electrical engineering, and iced coffee, crochet and volleyball off the clock.",
     "summary": "Moving from computer science to electrical engineering, with a lot of iced coffee along the way.",
     "readout_label": "Fun fact",
-    "readout": "I co-hosted a radio show called A Whole Latte Nothing",
-    "readout_note": "on WVFI, Notre Dame’s student station",
+    "readout": "I ran my residence hall’s Instagram account, @cavanaughall",
+    "readout_note": "",
     "items": {
       "coffee": {
         "name": "Iced Coffee",
@@ -386,19 +426,22 @@
         "title": "Coffee",
         "text": "Iced, please. A friend and I also co-hosted a campus radio show called A Whole Latte Nothing, where we interviewed students from different dorms about their traditions.",
         "more": "TODO: your usual order and your favorite spot",
-        "caption": "The usual"
+        "caption": "A caramelized banana latte at Equator Coffees in San Francisco",
+        "image_description": "Jordan smiling down at an iced latte in an Equator Coffees cup, by a window looking out at the Golden Gate Bridge on a clear day."
       },
       {
         "title": "Crochet",
         "text": "I make small stuffed animals, one row at a time.",
         "more": "TODO: the first thing you crocheted, and whether the bear on this site is a real one",
-        "caption": "A bear in progress"
+        "caption": "Frogs inspired by Taylor Swift’s albums",
+        "image_description": "A black bowl held out over a wooden floor, full of ten small crocheted frogs, each a different color, each with black bead eyes, a stitched smile and a round belly patch in a second color."
       },
       {
         "title": "Volleyball",
         "text": "For when the workshop closes and I’ve been sitting for too long.",
-        "more": "TODO: where you play, your position, or a favorite game",
-        "caption": "Game day"
+        "more": "I played club volleyball for eight years as a setter. Now I play intramurals for Notre Dame’s Cavanaugh Hall.",
+        "caption": "Setting for my club team",
+        "image_description": "Jordan, number 18 in a white jersey, jumping to set a red, white and blue volleyball at the net, as two players in red watch from the other side."
       }
     ],
     "courses_title": "Courses",
@@ -414,7 +457,71 @@
     ],
     "contact_title": "That’s the whole line. Let’s talk.",
     "contact": "I’m looking for a summer 2027 internship working on hardware, software, or both. If your team could use someone like that, I’d love to hear from you.",
-    "image_description": "A painted scene at sunset: Jordan curled up on a window seat crocheting a small bear, with an iced coffee on the sill, a volleyball on the floor and crochet animals on the shelf behind."
+    "image_description": "A painted scene at sunset: Jordan curled up on a window seat crocheting a small bear, with an iced coffee on the sill, a volleyball on the floor and crochet animals on the shelf behind.",
+    "bands": [
+      {
+        "title": "Coffee shops I’ve tried",
+        "intro": "From Pasadena to Sorrento, Italy.",
+        "photos": [
+          {
+            "caption": "Brown sugar peach matcha and a brown butter maple latte, Salted Butter Company, Pasadena",
+            "image_description": "Two iced drinks in Salted Butter Company cups on a marble counter: a layered matcha with brown sugar at the bottom and matcha powder on top, and a caramel-colored latte."
+          },
+          {
+            "caption": "A coffee flight at Stockyard Coffee in Chicago",
+            "image_description": "A wooden flight board with four iced drinks topped with whipped cream, labeled in chalk: Café de Olla, Horchata, Coquito and Mexican Mocha, with dried rose petals and a potted pink kalanchoe beside it."
+          },
+          {
+            "caption": "Hazelnut cloud lattes, Orbit Coffee, Sorrento, Italy",
+            "image_description": "Two iced lattes with lids and round coral Orbit stickers, espresso swirling through milk, against a black pegboard."
+          },
+          {
+            "caption": "A horchata latte and a banana latte, Better Buzz Coffee, Irvine",
+            "image_description": "Two iced lattes in clear Better Buzz cups printed “Life’s better buzzed” on a wooden table, one layered espresso over milk, one mixed."
+          }
+        ]
+      },
+      {
+        "title": "Things I’ve crocheted",
+        "intro": "Stuffed animals, then bags for me, my friends and a customer.",
+        "photos": [
+          {
+            "caption": "A Charmander and a Poké Ball",
+            "image_description": "A crocheted orange Charmander with a cream belly and a red and yellow yarn flame on its tail, sitting beside a crocheted red and white Poké Ball on a fluffy white blanket."
+          },
+          {
+            "caption": "Hello Kitty in a Minions hat",
+            "image_description": "A round crocheted Hello Kitty head with pink cheeks and a yellow felt nose, wearing a yellow and blue hat with grey Minion goggles on top."
+          },
+          {
+            "caption": "A strawberry granny-square bag",
+            "image_description": "A crocheted shoulder bag of four granny squares, two sage green and two cream with red strawberries, with a red top band and a long cream strap coiled on the grass."
+          },
+          {
+            "caption": "Five totes I made for my friends",
+            "image_description": "Five crocheted granny-square tote bags laid out on a wooden floor: cream with rainbow squares, purple with hearts, green with sunflowers, pink and black, and green with pink flowers. Each has a small crocheted animal on its strap."
+          },
+          {
+            "caption": "A custom bag for a customer from Switzerland",
+            "image_description": "A hand holding up a dark green crocheted bag by its round wooden handle; on its front, six circles in rings of yellow, red, green and black."
+          }
+        ]
+      },
+      {
+        "title": "On the court",
+        "intro": "Eight years of club volleyball, and the teammates I played with.",
+        "photos": [
+          {
+            "caption": "A high five with a teammate",
+            "image_description": "Jordan and a teammate in dark long-sleeved jerseys high-fiving at the net, with a scoreboard reading 17 to 9 behind them."
+          },
+          {
+            "caption": "Celebrating with my team",
+            "image_description": "Jordan, number 18, laughing with her teammates in white jerseys on a red court as they crowd around a teammate in a dark jersey."
+          }
+        ]
+      }
+    ]
   },
   "shared": {
     "photo_placeholder": "Photo to come",

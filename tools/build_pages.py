@@ -211,9 +211,51 @@ PAGES = {
       dict(file="kickstart-sign", widths=(640,), size=(640, 853)),
   ]),
   "sibc": dict(frame="projector"),
-  "technical": dict(frame="night-window"),
+  # built_photos: a real photo in the spot beside "What I built" item n (it must
+  # show that item); the words are that item's caption and image_description.
+  # bands: rows of photos across the full page width, after Results, in the
+  # order of "bands" in content/site.json. A row's photos share one height,
+  # so each takes width in proportion to its shape.
+  "technical": dict(frame="night-window",
+      built_photos={
+          0: dict(file="technical-bot", widths=(640,), size=(640, 853)),
+          1: dict(file="technical-probe", widths=(640,), size=(640, 853)),
+      },
+      bands=[
+          [dict(file="technical-meeting", widths=(480, 960), size=(960, 1440)),
+           dict(file="technical-pit", widths=(640, 1200), size=(1200, 900)),
+           dict(file="technical-team", widths=(640, 1200), size=(1200, 900))],
+          [dict(file="technical-chamber", widths=(480, 960), size=(960, 1280)),
+           dict(file="technical-probe-red", widths=(480, 960), size=(960, 1280)),
+           dict(file="technical-poster", widths=(480, 960), size=(960, 1224))],
+      ]),
   "odl": dict(frame="kanban"),
-  "personal": dict(frame="curtain-window", problem_id="story", built_id="off-clock", details_label="About details"),
+  "personal": dict(frame="curtain-window", problem_id="story", built_id="off-clock", details_label="About details",
+      built_photos={
+          0: dict(file="about-coffee-equator", widths=(640,), size=(640, 853)),
+          1: dict(file="about-crochet-frogs", widths=(640,), size=(640, 853)),
+          2: dict(file="about-volleyball-set", widths=(640,), size=(640, 853)),
+      },
+      # bands in the order of the items above: coffee, crochet, volleyball
+      bands=[
+          dict(row_h=26, rows=[
+              [dict(file="about-salted-butter", widths=(480, 960), size=(960, 1280)),
+               dict(file="about-stockyard", widths=(640, 1200), size=(1200, 900)),
+               dict(file="about-orbit", widths=(480, 960), size=(960, 1280)),
+               dict(file="about-better-buzz", widths=(480, 960), size=(960, 1280))],
+          ]),
+          dict(row_h=26, rows=[
+              [dict(file="about-charmander", widths=(480, 960), size=(960, 1280)),
+               dict(file="about-hello-kitty", widths=(480, 960), size=(960, 1280))],
+              [dict(file="about-strawberry-bag", widths=(480, 960), size=(960, 1280)),
+               dict(file="about-totes", widths=(480, 960), size=(960, 1280)),
+               dict(file="about-swiss-bag", widths=(480, 960), size=(960, 1280))],
+          ]),
+          dict(row_h=26, rows=[
+              [dict(file="about-volleyball-high-five", widths=(480, 960), size=(960, 1440)),
+               dict(file="about-volleyball-team", widths=(480, 960), size=(960, 1440))],
+          ]),
+      ]),
 }
 
 def build(slug):
@@ -246,10 +288,13 @@ def build(slug):
         k = f"{K}built.{n}."
         more = "\n              " + el("p", k + "more") if "more" in item and show(k + "more") else ""
         # an item with a caption has a photo spot beside it; without one it is just text
+        bp = d.get("built_photos", {}).get(n)
+        picture = f'''<div class="print-photo" aria-hidden="true">{el("span", "shared.photo_placeholder")}</div>''' if not bp else \
+            f'''<img src="{P}images/photos/{bp['file']}-{bp['widths'][-1]}.webp" width="{bp["size"][0]}" height="{bp["size"][1]}" alt="{esc(item["image_description"])}" loading="lazy" decoding="async">'''
         spot = "" if "caption" not in item else f'''
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true">{el("span", "shared.photo_placeholder")}</div>
+              {picture}
               {el("figcaption", k + "caption")}
             </figure>'''
         prints += f'''
@@ -321,6 +366,58 @@ def build(slug):
           </div>
         </section>
 '''
+    # bands: full-width rows of photos after Results, under the sticky column.
+    # A band is one row (a list of photos), or dict(rows=[...], row_h=rem):
+    # several rows, each no taller than row_h, so a short row stays in scale.
+    def band_row(kb, b, row, n0):
+        total = sum(ph["size"][0] / ph["size"][1] for ph in row)
+        figs = ""
+        for i, ph in enumerate(row):
+            n = n0 + i
+            words = c["bands"][b]["photos"][n]
+            ar = ph["size"][0] / ph["size"][1]
+            share = ar / total
+            src = [f"{P}images/photos/{ph['file']}-{w}.webp" for w in ph["widths"]]
+            shape = "wide" if ar > 1 else "tall"
+            figs += f'''
+            <figure class="print print-{shape}" style="--ar: {ar:.4f}">
+              <span class="print-clip" aria-hidden="true"></span>
+              <img src="{src[-1]}"
+                   srcset="{", ".join(f"{u} {w}w" for u, w in zip(src, ph["widths"]))}"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) {"28rem" if ar > 1 else "20rem"}, min({share * 100:.0f}vw, {share * 84:.1f}rem)"
+                   width="{ph["size"][0]}" height="{ph["size"][1]}" alt="{esc(words["image_description"])}" loading="lazy" decoding="async">
+              {el("figcaption", f"{kb}photos.{n}.caption")}
+            </figure>'''
+        return figs, total
+    bands = ""
+    for b, band in enumerate(d.get("bands", [])):
+        kb = f"{K}bands.{b}."
+        rows = band["rows"] if isinstance(band, dict) else [band]
+        row_h = band.get("row_h") if isinstance(band, dict) else None
+        rows_html, n0 = "", 0
+        for row in rows:
+            figs, total = band_row(kb, b, row, n0)
+            n0 += len(row)
+            # widest the row can be with its photos row_h tall: photos, borders, gaps
+            cap = "" if not row_h else \
+                f' style="max-width: min(84rem, calc({row_h * total + 1.1 * len(row):.2f}rem + {len(row) - 1} * var(--row-gap)))"'
+            rows_html += f'''
+        <div class="photo-row"{cap}>{figs}
+        </div>'''
+        bands += f'''
+      <section class="band" aria-labelledby="band-{b}">
+        {el("h2", kb + "title", attrs=f'id="band-{b}"')}
+        {el("p", kb + "intro")}{rows_html}
+      </section>
+'''
+    if bands:
+        bands = f'''
+    </div>
+
+    <!-- photos across the page, under the sticky column -->
+    <div class="photo-band">{bands}    </div>
+
+    <div class="project-body project-end">'''
     # courses: a plain box for now, to be designed later
     courses = "" if "courses" not in c or not show(K + "courses") else f'''
         <section aria-labelledby="courses">
@@ -478,9 +575,11 @@ def build(slug):
     </header>
 
     <div class="project-aside">
+      <div class="aside-sticky">
       {frame}
 
       {spec_tag("aside")}
+      </div>
     </div>
 
     {slim}
@@ -494,7 +593,7 @@ def build(slug):
         {el("h2", K + "built_title", attrs=f'id="{bid}"')}
         {el("p", K + "built_intro")}
 {prints}      </section>
-{results}{photos}{courses}{documents}
+{results}{bands}{photos}{courses}{documents}
       {spec_tag("end")}
 {line_end}
     </div>

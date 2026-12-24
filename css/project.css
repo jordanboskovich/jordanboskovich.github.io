@@ -48,10 +48,14 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside));
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto 1fr auto auto;
+  /* band and end: only on pages with a photo band (technical). The band
+     runs under the sticky column, which stops at the end of the story. */
   grid-template-areas:
     "intro aside"
-    "body  aside";
+    "body  aside"
+    "band  band"
+    "end   .";
   align-items: start;
   column-gap: clamp(2.5rem, 4.5vw, 4.5rem);
   max-width: var(--wrap);
@@ -61,6 +65,8 @@
 .project-intro { grid-area: intro; }
 .project-body { grid-area: body; }
 .project-aside { grid-area: aside; }
+.photo-band { grid-area: band; }
+.project-body.project-end { grid-area: end; }
 /* one-column pieces: hidden while the sticky column shows the full tag */
 .spec-slim,
 .spec-tag-end { display: none; }
@@ -80,14 +86,21 @@
 .project-intro,
 .project-body { min-width: 0; }
 
+/* the column fills its grid area (beside the intro and the story), and the
+   sticky part inside it stops at the area's end. Sticky on the column itself
+   would ride on until the end of the whole grid, over a photo band. */
 .project-aside {
+  align-self: stretch;
+  min-width: 0;
+}
+.aside-sticky {
   display: grid;
   gap: clamp(1.75rem, 2.5vw, 2.25rem);
   min-width: 0;
 }
 /* sticky only where the whole column fits in the window */
 @media (min-width: 900px) and (min-height: 700px) {
-  .project-aside {
+  .aside-sticky {
     position: sticky;
     top: 1.5rem;
   }
@@ -351,11 +364,13 @@
 .project-body > section + section { margin-top: clamp(3rem, 5.5vw, 4.25rem); }
 
 /* every section heading: a short trace-coloured tick, then Gambetta */
-.project-body h2 {
+.project-body h2,
+.photo-band h2 {
   margin-bottom: 0.85rem;
   font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem);
 }
-.project-body h2::before {
+.project-body h2::before,
+.photo-band h2::before {
   content: "";
   display: block;
   width: 2rem;
@@ -371,6 +386,7 @@
   line-height: 1.3;
 }
 .project-body section > p,
+.photo-band section > p,
 .deliverable-text p {
   font-size: 1.0625rem;
   text-wrap: pretty;
@@ -837,6 +853,38 @@
 
 /* under 900px: one column, in source order. Title, the scene, the slim
    tag, the story; the full tag (with the station dots) after the article. */
+/* ---------- Photo band: rows across the full page width ---------- */
+
+.photo-band {
+  min-width: 0;
+  margin-top: clamp(3rem, 5.5vw, 4.25rem);
+}
+.photo-band .band + .band { margin-top: clamp(3.5rem, 6vw, 4.75rem); }
+.photo-band h2,
+.photo-band .band > p { max-width: var(--read); }
+/* a row's prints share one height: each takes width in proportion to its
+   shape (--ar), after an equal share for its white border */
+.photo-row {
+  --row-gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--row-gap);
+  max-width: 84rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+.photo-row .print {
+  flex: var(--ar) 1 1.1rem;
+  min-width: 0;
+  margin: 0;
+  --tilt: 0.9deg;
+}
+.photo-row .print:nth-child(2) { --tilt: -0.7deg; }
+.photo-row .print:nth-child(3) { --tilt: 0.5deg; }
+.photo-row .print:nth-child(4) { --tilt: -0.4deg; }
+/* after the band: the line nav keeps its own space; a section gets the band's */
+.project-body.project-end { margin-top: 0; }
+.project-end > section:first-child { margin-top: clamp(3.5rem, 6vw, 4.75rem); }
+
 @media (max-width: 899px) {
   .project-layout {
     display: flex;
@@ -849,6 +897,18 @@
   .spec-slim { display: block; max-width: 34rem; }
   .spec-tag-end { display: block; max-width: 34rem; margin-top: clamp(3rem, 6vw, 4rem); }
   .project-body { margin-top: clamp(0.25rem, 2vw, 1rem); }
+  .project-end > section:first-child { margin-top: clamp(1.5rem, 4vw, 2.25rem); }
+  .photo-band { margin-top: clamp(1.5rem, 4vw, 2.25rem); }
+
+  /* the band stacks: each print at hand-held size, nudged off-centre in turn */
+  .photo-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(2.25rem, 5vw, 3rem);
+  }
+  .photo-row .print { flex: none; width: min(100%, 20rem); }
+  .photo-row .print-wide { width: min(100%, 28rem); }
+  .photo-row .print:nth-child(even) { align-self: flex-end; }
 }
 
 @media (max-width: 600px) {
