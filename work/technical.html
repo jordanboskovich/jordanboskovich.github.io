@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical Projects · Jordan Boskovich</title>
-<meta name="description" content="Technical projects: Robotic Football (mechanical redesigns, rewiring, automated plays, 2nd at nationals) and plasma physics research at Caltech.">
+<meta name="description" content="Technical projects: building and repairing football-playing robots (2nd at nationals), and a modified Langmuir probe for plasma research at Caltech.">
 <!-- link previews: this page's header scene, cropped to 1200x630 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jordan Boskovich">
 <meta property="og:title" content="Technical Projects · Jordan Boskovich">
-<meta property="og:description" content="Technical projects: Robotic Football (mechanical redesigns, rewiring, automated plays, 2nd at nationals) and plasma physics research at Caltech.">
+<meta property="og:description" content="Technical projects: building and repairing football-playing robots (2nd at nationals), and a modified Langmuir probe for plasma research at Caltech.">
 <meta property="og:url" content="https://jordanboskovich.github.io/work/technical.html">
 <meta property="og:image" content="https://jordanboskovich.github.io/images/og/technical.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Technical Projects · Jordan Boskovich">
-<meta name="twitter:description" content="Technical projects: Robotic Football (mechanical redesigns, rewiring, automated plays, 2nd at nationals) and plasma physics research at Caltech.">
+<meta name="twitter:description" content="Technical projects: building and repairing football-playing robots (2nd at nationals), and a modified Langmuir probe for plasma research at Caltech.">
 <meta name="twitter:image" content="https://jordanboskovich.github.io/images/og/technical.jpg">
 <meta name="twitter:image:alt" content="A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -58,13 +58,13 @@
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
     <header class="project-intro">
-      <h1>Technical Projects</h1>
-      <p class="project-summary">Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals. Caltech: plasma probes and the circuits behind them.</p>
+      <h1 data-text="technical.name">Technical Projects</h1>
+      <p class="project-summary" data-text="technical.summary">Hands-on hardware: four-wheeled robots that play football, and a probe for studying plasma at Caltech.</p>
       <!-- the outcome, above the fold, set like this page's object -->
       <p class="readout">
-        <span class="readout-label">Dwg TP-01 · Rev B</span>
-        <span class="readout-value">2nd at nationals · ## probes built</span>
-        <span class="readout-note">filler: the one result that matters</span>
+        <span class="readout-label" data-text="technical.readout_label">Dwg TP-01 · Rev B</span>
+        <span class="readout-value" data-text="technical.readout">2nd at nationals · 1 plasma probe</span>
+        <span class="readout-note" data-text="technical.readout_note">Robotic Football 2026 · Caltech 2024–25</span>
       </p>
     </header>
 
@@ -95,11 +95,10 @@
       <section class="spec-tag spec-tag-aside" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Builder · research intern (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2024 – now · summer 2025 (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: the robotics team and the Caltech lab</dd></div>
-          <div><dt>Tools</dt><dd>CAD · soldering · oscilloscopes (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Video posted soon</dd></div>
+          <div><dt>Role</dt><dd data-text="technical.details.Role">Head of PR, Manufacturing and Code teams (robotics) · Research intern (Caltech)</dd></div>
+          <div><dt>Dates</dt><dd data-text="technical.details.Dates">Robotics: Sep 2025 – now · Caltech: Jul 2024 – May 2025</dd></div>
+          <div><dt>Team</dt><dd data-text="technical.details.Team">Notre Dame’s Robotic Football Club · Caltech’s Bellan Plasma Physics Lab</dd></div>
+          <div><dt>Tools</dt><dd data-text="technical.details.Tools">SolidWorks · soldering · power tools · DAQ systems</dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 4 of 6</span>
@@ -121,98 +120,60 @@
          the full tag follows the article -->
     <div class="spec-slim">
       <dl>
-        <div><dt>Role</dt><dd>Builder · research intern (filler)</dd></div>
-        <div><dt>Dates</dt><dd>2024 – now · summer 2025 (filler)</dd></div>
+          <div><dt>Role</dt><dd data-text="technical.details.Role">Head of PR, Manufacturing and Code teams (robotics) · Research intern (Caltech)</dd></div>
+          <div><dt>Dates</dt><dd data-text="technical.details.Dates">Robotics: Sep 2025 – now · Caltech: Jul 2024 – May 2025</dd></div>
       </dl>
       <p class="slim-station">Station 4 of 6 · Technical Projects</p>
     </div>
 
     <div class="project-body">
       <section aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-          <p>Filler. Two or three sentences on what tied these projects together: hardware that had to work under pressure, on a field or in a vacuum chamber.</p>
-          <p>Filler. One sentence on why you went looking for hands-on work outside class.</p>
+        <h2 id="problem" data-text="technical.problem_title">The problem</h2>
+          <p data-text="technical.problem.0">Both of these had to survive the real thing. A football robot spends the game getting hit by other robots. A plasma probe has to sit in the plasma and still give you a reading.</p>
+          <p data-text="technical.problem.1">One is a club at Notre Dame. The other is a research lab I joined while I was still in high school.</p>
       </section>
 
       <section aria-labelledby="built">
-        <h2 id="built">What I built</h2>
-        <p>Filler. One sentence on building with your hands in two very different places.</p>
+        <h2 id="built" data-text="technical.built_title">What I built</h2>
+        <p data-text="technical.built_intro">Parts I’ve designed, soldered, rewired and repaired.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Robotic Football</h3>
-              <p>Filler. The mechanical redesign, the rewiring, and the automated play you are proudest of.</p>
+              <h3 data-text="technical.built.0.title">Robotic Football</h3>
+              <p data-text="technical.built.0.text">Our robots play 7v7. I’ve redesigned base plates that broke in tournaments, added bumpers and rewired circuits. Now I’m helping design a swerve-drive robot, updating the old code and Bluetooth pairing, and prototyping an algorithm so receivers can run plays on their own.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The robot on the bench before nationals (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="technical.built.0.caption">One of our robots</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Caltech plasma lab</h3>
-              <p>Filler. The probes you built, the circuits behind them, and what the measurements showed.</p>
+              <h3 data-text="technical.built.1.title">Caltech plasma lab</h3>
+              <p data-text="technical.built.1.text">I designed and built a modified Langmuir probe, a tool for measuring how plasma behaves. I also developed and soldered the custom circuits that connect it to voltage sources and data acquisition tools.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>A probe ready for the chamber (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="technical.built.1.caption">The probe and its circuits</figcaption>
             </figure>
           </div>
       </section>
 
         <section aria-labelledby="results">
-          <h2 id="results">Results</h2>
-          <p>Filler. Two or three concrete outcomes with numbers: 2nd at nationals, plays automated, probes built, data the lab still uses.</p>
+          <h2 id="results" data-text="technical.results_title">Results</h2>
+          <p data-text="technical.results">The club placed 2nd at a three-day national competition in 2026. I drove our quarterback robot until it broke mid-competition, then switched to driving a defender.</p>
         </section>
-
-      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
-           email with the document's name in the subject. Public: swap the
-           link for the file and the label for "Download". -->
-      <section class="documents" aria-labelledby="docs-title">
-        <h2 id="docs-title">Attached documents</h2>
-        <div class="folder">
-          <p class="folder-tab">Work order <span>TP-01</span></p>
-          <ul class="doc-list">
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Robotic Football: drivetrain redesign notes</span>
-                  <span class="doc-meta">PDF · 6 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Robotic%20Football%20drivetrain%20redesign%20notes"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Robotic Football drivetrain redesign notes (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Automated plays: code walkthrough</span>
-                  <span class="doc-meta">PDF · 9 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Automated%20plays%20code%20walkthrough"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Automated plays code walkthrough (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Caltech plasma probes: summer talk</span>
-                  <span class="doc-meta">PDF · 16 slides (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Caltech%20plasma%20probes%20summer%20talk"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Caltech plasma probes summer talk (opens an email)</span></a>
-              </li>
-          </ul>
-        </div>
-        <p class="folder-note">Each button opens an email to <a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a> with the document's name filled in.</p>
-      </section>
 
       <section class="spec-tag spec-tag-end" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Builder · research intern (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2024 – now · summer 2025 (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: the robotics team and the Caltech lab</dd></div>
-          <div><dt>Tools</dt><dd>CAD · soldering · oscilloscopes (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Video posted soon</dd></div>
+          <div><dt>Role</dt><dd data-text="technical.details.Role">Head of PR, Manufacturing and Code teams (robotics) · Research intern (Caltech)</dd></div>
+          <div><dt>Dates</dt><dd data-text="technical.details.Dates">Robotics: Sep 2025 – now · Caltech: Jul 2024 – May 2025</dd></div>
+          <div><dt>Team</dt><dd data-text="technical.details.Team">Notre Dame’s Robotic Football Club · Caltech’s Bellan Plasma Physics Lab</dd></div>
+          <div><dt>Tools</dt><dd data-text="technical.details.Tools">SolidWorks · soldering · power tools · DAQ systems</dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 4 of 6<span class="station-name"> · Technical Projects</span></span>
@@ -234,9 +195,9 @@
           <a class="next-card" href="odl.html" data-group="odl">
             <span class="next-thumb"><img src="../images/scenes/odl-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
             <span class="next-text">
-              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
-              <span class="next-title">Project Management @ ODL</span>
-              <span class="next-line">An impact tracker for 215+ projects, an Asana sync, and a capacity report.</span>
+              <span class="next-label"><span data-text="shared.next_label">Next on the line</span> <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title" data-text="odl.name">Project Management @ ODL</span>
+              <span class="next-line" data-text="odl.card">Oversee cross-team communication and build automation tools for Notre Dame's Office of Digital Learning.</span>
             </span>
             <span class="next-belt" aria-hidden="true"></span>
           </a>

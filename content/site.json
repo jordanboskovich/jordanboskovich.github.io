@@ -1,0 +1,417 @@
+{
+  "_how_to_edit": [
+    "This file holds all the words on the site. Easiest way to edit: run  python3 tools/edit_site.py  and click any text on the page.",
+    "To edit here instead: change the text between the quotes, save, then run  python3 tools/build_pages.py",
+    "Anything that starts with TODO is hidden on the published site until you fill it in.",
+    "For a link, write [the words](https://the-address)."
+  ],
+  "site": {
+    "name": "Jordan Boskovich",
+    "email": "jboskovi@nd.edu",
+    "linkedin": "https://www.linkedin.com/in/jordan-boskovich-9585b135b/",
+    "github": "https://github.com/jordanboskovich"
+  },
+  "home": {
+    "greeting": "Hi, I’m",
+    "first_name": "Jordan",
+    "tagline": "You can find me somewhere between software, hardware, and the planning that holds projects together!",
+    "search_description": "Jordan Boskovich: engineering student at Notre Dame working across hardware and software. RF sensors, a startup, and robots that play football.",
+    "machine_title": "Jordan’s Workshop",
+    "machine_subtitle": "Press a button to see something I’ve worked on",
+    "machine_start": "Choose a project below.",
+    "badge_major_from": "Computer Science",
+    "badge_major_to": "Electrical Engineering",
+    "badge_school": "Notre Dame · Class of 2029",
+    "work_title": "Work"
+  },
+  "research": {
+    "name": "Wireless Institute Research",
+    "card": "Built a Python module, key-fob detector, and ray-tracing dataset for RadioHound (a wireless distributed RF sensor network we're designing here at ND)",
+    "card_role": "Undergrad researcher",
+    "card_dates": "jan.2026–now",
+    "machine_button": "Wireless Research",
+    "machine": "RadioHound: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of where sensors should go.",
+    "machine_short": "RadioHound: RF sensor network research.",
+    "search_description": "RadioHound at Notre Dame’s Wireless Institute: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of sensor placement.",
+    "summary": "RadioHound is Notre Dame’s network of low-cost radio sensors. I write software that makes it easier to run experiments on them.",
+    "readout_label": "CH1 · RH-01",
+    "readout": "15.6M simulations → 2,048 runs",
+    "readout_note": "one physics shortcut in the ray-tracing study",
+    "details": {
+      "Role": "Undergraduate researcher",
+      "Dates": "Jan 2026 – now",
+      "Team": "The RadioHound team, alongside the FPGA, time-sync, LoRa and WiFi groups",
+      "Tools": "Python · MQTT · FastAPI · React · Sionna",
+      "Links": "[Ray-tracing code](https://github.com/jordanboskovich/radiohound-sionna)"
+    },
+    "problem_title": "The problem",
+    "problem": [
+      "RadioHound’s sensors listen to the radio spectrum in real time, but experimenting with them was hard. You could click through a web dashboard, which can’t be scripted. Or you could write your own code for MQTT, the messaging system the sensors use, where you send a command and the answer arrives separately, some time later.",
+      "I joined as the only computer science student in a lab of electrical engineers. My part is the layer in between: Python a researcher can use without first learning how the sensors talk."
+    ],
+    "built_title": "What I built",
+    "built_intro": "A library for running experiments, a demo that shows what the sensors can hear, and a simulation of where to put them.",
+    "built": [
+      {
+        "title": "Python client library",
+        "text": "You ask a sensor for a scan and get the data back, like calling any other Python function. The library handles the messages, the waiting and the errors. I also own the live API endpoint it calls, and I check in with the hardware teams so it fits what they’re building.",
+        "caption": "The library running a scan"
+      },
+      {
+        "title": "Key-fob dashboard",
+        "text": "Press a car key near a sensor and the signal spikes on the screen. I built it on top of the library as a demo for the Notre Dame Technology Showcase. A FastAPI server streams each capture to a React page as soon as it arrives.",
+        "caption": "The dashboard catching a key press"
+      },
+      {
+        "title": "Ray-tracing study",
+        "text": "Where should sensors go to detect a drone? I taught myself Sionna, NVIDIA’s ray-tracing library, and simulated how signals move around buildings. Testing every pair of positions would have taken about 15.6 million simulations. A radio path works the same in both directions, so I used that to cut it to 2,048.",
+        "caption": "A coverage map from the simulation"
+      }
+    ],
+    "results_title": "Results",
+    "results": "The simulations produced a sensor-placement dataset, the groundwork for a neural network that picks sensor locations for drone detection. The library runs against the live API. The icons and logos I designed for the lab are on its posters and demos, and I’m now its designated “demo master.”",
+    "documents_code": "RH-01",
+    "documents": [
+      {
+        "kind": "PDF",
+        "name": "RadioHound Python library: project proposal",
+        "note": "Design write-up"
+      },
+      {
+        "kind": "PDF",
+        "name": "Ray-tracing dataset: documentation",
+        "note": "How the simulations work"
+      },
+      {
+        "kind": "Slides",
+        "name": "TODO: name your key-fob dashboard slides, if you have them",
+        "note": "PDF"
+      }
+    ],
+    "image_description": "A painted scene through a workshop window: Jordan at a wooden lab bench typing a command on her laptop, and the small single-board sensor node beside it lights up green, with a monitor showing a spectrum trace behind her."
+  },
+  "kickstart": {
+    "name": "Kickstart Careers",
+    "card": "CTO and sole engineer of a platform that helps teens and young adults find their first jobs. Semi-finalists of America's Startup competition in Washington, D.C.",
+    "card_role": "CTO",
+    "card_dates": "Aug.2026–now",
+    "machine_button": "Kickstart Careers",
+    "machine": "I’m CTO and sole engineer of a startup that helps teens and young adults find their first jobs and internships.",
+    "machine_short": "CTO and sole engineer of a jobs startup.",
+    "search_description": "Kickstart Careers: Jordan is CTO and sole engineer of a startup that connects teens and young adults with local businesses for first jobs and internships.",
+    "summary": "I’m CTO and sole engineer at a four-person startup that connects teens and young adults with local businesses for first jobs and internships.",
+    "readout_label": "~/kickstart $",
+    "readout": "85 youth users · 17 businesses",
+    "readout_note": "# as of Dec 2026",
+    "details": {
+      "Role": "Chief Technology Officer",
+      "Dates": "Aug 2026 – now",
+      "Team": "Four of us: two business co-founders, one marketer, and me",
+      "Tools": "React · TypeScript · Supabase (Postgres, Auth)",
+      "Links": "[kickstart-careers.com](https://kickstart-careers.com/)"
+    },
+    "problem_title": "The problem",
+    "problem": [
+      "It’s hard to get a first job when every application asks for experience. Kickstart Careers is for people ages 14 to 21. It connects them with nearby businesses that are hiring, and helps them build a résumé and practice interviewing before they apply.",
+      "The platform already existed when I joined as CTO. I’m the only engineer, so I took over the code, made it more secure, and redesigned how it looks and works."
+    ],
+    "built_title": "What I built",
+    "built_intro": "I work on the whole product: the pages people see, the database behind them, and who is allowed to see what.",
+    "built": [
+      {
+        "title": "Platform",
+        "text": "I redesigned every page and popup, and took out the features and buttons that didn’t work. Users had told us it was cluttered and hard to navigate, so that’s where I started. I’ve also added team accounts for businesses, reusable job templates, and tools for banning and restoring accounts.",
+        "caption": "The redesigned platform"
+      },
+      {
+        "title": "Security hardening",
+        "text": "Many of our users are teenagers, so I treat access control as part of the product. I fixed an IDOR vulnerability and tightened the rules for who can see and change what across the app.",
+        "caption": "Reviewing who can see what"
+      },
+      {
+        "title": "Job-matching algorithm",
+        "text": "I designed an algorithm that matches students with internships and mentorships. Its weights are adjustable, so what matters most can change from one program to the next.",
+        "caption": "Working out the matching weights"
+      }
+    ],
+    "results_title": "Results",
+    "results": "The platform is live. As of December 2026 it had 85 youth users, 17 businesses, and its first few hires. We were also a top-30 national semifinalist in America’s Startup, part of America250, and flew to Washington, D.C. to pitch to investors.",
+    "documents_code": "KC-01",
+    "documents": [
+      {
+        "kind": "PDF",
+        "name": "TODO: name a Kickstart document people can ask for, like the matching algorithm design notes",
+        "note": "PDF"
+      }
+    ],
+    "image_description": "A painted scene through a workshop window: Jordan at her desk on a video call with two co-founders, her laptop open to code and a sticky-note flowchart on the wall behind her."
+  },
+  "sibc": {
+    "name": "Student International Business Council",
+    "card": "Student consulting and software for real companies, most recently an AWS app I led for Amazon. Now division lead.",
+    "card_role": "Tech division leader",
+    "card_dates": "Sep.2025–now",
+    "machine_button": "SIBC",
+    "machine": "Amazon Campus: a hub for student clubs, built on AWS by a team I co-led and presented at Amazon in Seattle.",
+    "machine_short": "Amazon Campus: a hub for student clubs.",
+    "search_description": "Student International Business Council: Jordan co-led the student team that built Amazon Campus on AWS and presented it at Amazon in Seattle.",
+    "summary": "SIBC runs student projects for real companies. I co-led the eight-person team that built Amazon Campus, a hub for student clubs, and presented it at Amazon in Seattle.",
+    "readout_label": "Slide 01 · Summary",
+    "readout": "Working MVP, presented at Amazon",
+    "readout_note": "Seattle, November 2026",
+    "details": {
+      "Role": "Project leader, Amazon Campus · Tech division co-leader",
+      "Dates": "Sep 2025 – now",
+      "Team": "Eight students: two project leaders (I was one) and six members",
+      "Tools": "AWS: Amplify, Cognito, AppSync, DynamoDB, S3, Lambda",
+      "Links": "TODO: a link, or \"Deck on request\" once Amazon’s deck is cleared to share"
+    },
+    "problem_title": "The problem",
+    "problem": [
+      "Amazon Campus puts a school’s clubs in one place, with separate tools for officers, members and administrators. We had one semester to take it from an idea to something we could show Amazon: a working app, and the case for launching it.",
+      "It was my fourth SIBC project. Before it, I worked on a travel health app for Amazon, a plan to ease Miami’s traffic with McKinsey, and a redesign of Bosch’s digital training for employees."
+    ],
+    "built_title": "What I built",
+    "built_intro": "On Amazon Campus I worked on both the code and the business case. Next, I’m helping lead the division it came from.",
+    "built": [
+      {
+        "title": "The Amazon project",
+        "text": "I built the first version of the front end so everyone could work in parallel, reviewed nearly every pull request, and fixed deployment and database problems along the way. I also helped scope the features, and assigned and reviewed the team’s work on the PR/FAQ, launch plan and financials.",
+        "caption": "Presenting at Amazon in Seattle"
+      },
+      {
+        "title": "Co-leading the Tech division",
+        "text": "Starting in spring 2027, I’m co-leading SIBC’s Tech division: eight corporate projects and about 75 students each semester.",
+        "caption": "The Tech division"
+      }
+    ],
+    "results_title": "Results",
+    "results": "We presented a working MVP at Amazon’s Seattle office in November 2026. A technical product manager there told us to roll it out in stages: start simple, ask customers what they think, and improve from there.",
+    "documents_code": "SI-01",
+    "documents": [
+      {
+        "kind": "PDF",
+        "name": "Amazon Campus: launch plan",
+        "note": "Fall 2026 project"
+      },
+      {
+        "kind": "PDF",
+        "name": "Amazon Campus: PR/FAQ",
+        "note": "Fall 2026 project"
+      }
+    ],
+    "image_description": "A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her."
+  },
+  "technical": {
+    "name": "Technical Projects",
+    "card": "Robots that play football, and a probe for studying plasma at Caltech.",
+    "machine_button": "Technical Projects",
+    "search_description": "Technical projects: building and repairing football-playing robots (2nd at nationals), and a modified Langmuir probe for plasma research at Caltech.",
+    "summary": "Hands-on hardware: four-wheeled robots that play football, and a probe for studying plasma at Caltech.",
+    "readout_label": "Dwg TP-01 · Rev B",
+    "readout": "2nd at nationals · 1 plasma probe",
+    "readout_note": "Robotic Football 2026 · Caltech 2024–25",
+    "items": {
+      "football": {
+        "name": "Robotic Football",
+        "card": "Designing, manufacturing, programming, and repairing robots to play 7v7 football. Placed 2nd at nationals",
+        "card_role": "Builder",
+        "card_dates": "Sep.2025–now",
+        "machine": "Robotic Football: I build, repair and help code four-wheeled robots. We placed 2nd at nationals.",
+        "machine_short": "Robotic Football: 2nd at nationals."
+      },
+      "plasma": {
+        "name": "Caltech Plasma Lab",
+        "card": "Designed a modified Langmuir probe to detect negatively charged ions in Argon plasma with Prof. Bellan Lab.",
+        "card_role": "Research intern",
+        "card_dates": "2024–2025",
+        "machine": "Caltech: I built a modified Langmuir probe for studying plasma, and the custom circuits that connect it.",
+        "machine_short": "Caltech: a custom plasma probe."
+      }
+    },
+    "details": {
+      "Role": "Head of PR, Manufacturing and Code teams (robotics) · Research intern (Caltech)",
+      "Dates": "Robotics: Sep 2025 – now · Caltech: Jul 2024 – May 2025",
+      "Team": "Notre Dame’s Robotic Football Club · Caltech’s Bellan Plasma Physics Lab",
+      "Tools": "SolidWorks · soldering · power tools · DAQ systems",
+      "Links": "TODO: a link, like a video from nationals"
+    },
+    "problem_title": "The problem",
+    "problem": [
+      "Both of these had to survive the real thing. A football robot spends the game getting hit by other robots. A plasma probe has to sit in the plasma and still give you a reading.",
+      "One is a club at Notre Dame. The other is a research lab I joined while I was still in high school."
+    ],
+    "built_title": "What I built",
+    "built_intro": "Parts I’ve designed, soldered, rewired and repaired.",
+    "built": [
+      {
+        "title": "Robotic Football",
+        "text": "Our robots play 7v7. I’ve redesigned base plates that broke in tournaments, added bumpers and rewired circuits. Now I’m helping design a swerve-drive robot, updating the old code and Bluetooth pairing, and prototyping an algorithm so receivers can run plays on their own.",
+        "caption": "One of our robots"
+      },
+      {
+        "title": "Caltech plasma lab",
+        "text": "I designed and built a modified Langmuir probe, a tool for measuring how plasma behaves. I also developed and soldered the custom circuits that connect it to voltage sources and data acquisition tools.",
+        "caption": "The probe and its circuits"
+      }
+    ],
+    "results_title": "Results",
+    "results": "The club placed 2nd at a three-day national competition in 2026. I drove our quarterback robot until it broke mid-competition, then switched to driving a defender.",
+    "documents_code": "TP-01",
+    "documents": [
+      {
+        "kind": "PDF",
+        "name": "TODO: name a robotics or Caltech document people can ask for",
+        "note": "PDF"
+      }
+    ],
+    "image_description": "A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window."
+  },
+  "odl": {
+    "name": "Project Management @ ODL",
+    "card": "Oversee cross-team communication and build automation tools for Notre Dame's Office of Digital Learning.",
+    "card_role": "PM Fellow",
+    "card_dates": "Sep.2025–now",
+    "machine_button": "ODL Proj. Mgmt",
+    "machine": "For Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.",
+    "machine_short": "An impact tracker for 215+ projects.",
+    "search_description": "Project management at Notre Dame’s Office of Digital Learning: an impact tracker for 215+ projects, a daily Asana sync, and a weekly capacity report.",
+    "summary": "ODL is Notre Dame’s Office of Digital Learning. I built the tracker it uses to manage its projects, and the Python scripts that keep it up to date.",
+    "readout_label": "Done · PM-01",
+    "readout": "215+ projects in one tracker",
+    "readout_note": "the office’s primary project system for a year",
+    "task_name": "Ship capacity report",
+    "details": {
+      "Role": "Project Management Fellow",
+      "Dates": "Sep 2025 – now",
+      "Team": "An office of about 10 people",
+      "Tools": "Asana · Python · GitHub Actions · Google Sheets · Gemini",
+      "Links": "TODO: a link, or \"Templates on request\" if you’d share them"
+    },
+    "problem_title": "The problem",
+    "problem": [
+      "The office was tracking more than 215 projects in a spreadsheet about eight pages long. It had so many linked parts that it was hard for most people to follow.",
+      "I built a central impact tracker to replace it, then automated the updates so nobody has to do them by hand."
+    ],
+    "built_title": "What I built",
+    "built_intro": "The tracker came first. These two scripts keep it current and show who has time for what.",
+    "built": [
+      {
+        "title": "Asana sync",
+        "text": "The team already works in Asana, so the tracker reads from there. Every day, a Python script on GitHub Actions copies the latest project data over and logs what changed.",
+        "caption": "The daily sync"
+      },
+      {
+        "title": "Capacity reporting",
+        "text": "Each week, a Python script pulls the workloads of about 10 people from Asana into Google Sheets, along with a summary written by Gemini. I worked out how to organize the data in a Palantir Foundry prototype, then replaced that with the script.",
+        "caption": "A week in the capacity report"
+      }
+    ],
+    "results_title": "Results",
+    "results": "The tracker has been the office’s primary project management system for a year. In spring 2026 I also led the move of an in-person training course to Canvas: I ran the meetings between designers and professors, tracked the action items, and kept it on schedule.",
+    "documents_code": "PM-01",
+    "documents": [
+      {
+        "kind": "PDF",
+        "name": "TODO: name an ODL document people can ask for, if the office is okay with sharing one",
+        "note": "PDF"
+      }
+    ],
+    "image_description": "A painted scene on a rainy day: Jordan moving a sticky note across a large kanban whiteboard, with rain streaking the tall windows and a clipboard of notes on the table."
+  },
+  "personal": {
+    "name": "About",
+    "card": "My switch to electrical engineering, plus coffee, crochet and volleyball.",
+    "machine_label": "Personal",
+    "machine_button": "Personal",
+    "search_description": "About Jordan Boskovich: the move from computer science to electrical engineering, and iced coffee, crochet and volleyball off the clock.",
+    "summary": "Moving from computer science to electrical engineering, with a lot of iced coffee along the way.",
+    "readout_label": "Fun fact",
+    "readout": "I co-hosted a radio show called A Whole Latte Nothing",
+    "readout_note": "on WVFI, Notre Dame’s student station",
+    "items": {
+      "coffee": {
+        "name": "Iced Coffee",
+        "card": "The fuel behind every project on this page! I've probably tried every latte flavor in existence, email me for the list ;)",
+        "card_role": "Fuel",
+        "card_dates": "Daily",
+        "machine": "Iced coffee: the fuel behind most of these projects. I also co-hosted a radio show called A Whole Latte Nothing.",
+        "machine_short": "Iced coffee: the fuel behind it all."
+      },
+      "crochet": {
+        "name": "Crochet",
+        "card": "Owned a small crochet shop, but now craft stuffed animals, bags, and hats just for fun!",
+        "card_role": "Crochet",
+        "card_dates": "Off hours",
+        "machine": "Crochet: small stuffed animals, one row at a time.",
+        "machine_short": "Crochet: small stuffed animals."
+      },
+      "volleyball": {
+        "name": "Volleyball",
+        "card": "Played club volleyball for 8 years, but now represent Notre Dame's Cavanaugh Hall in intramural competitions!",
+        "card_role": "Volleyball",
+        "card_dates": "Off hours",
+        "machine": "Volleyball, for when the workshop closes.",
+        "machine_short": "For when the workshop closes."
+      }
+    },
+    "details": {
+      "Studying": "Electrical engineering, previously computer science",
+      "School": "Notre Dame, Class of 2029",
+      "Minors": "Business · Classical Civilizations",
+      "From": "Pasadena, California",
+      "Links": "[LinkedIn]({linkedin}) · [GitHub]({github})"
+    },
+    "problem_title": "The story",
+    "problem": [
+      "I came to Notre Dame to study computer science, but my projects kept involving hardware: radio sensors, football robots and, before college, a plasma probe at Caltech. In spring 2027 I’m officially switching to electrical engineering.",
+      "I’m not leaving software behind. My favorite projects need both, and someone to plan how the pieces fit together."
+    ],
+    "built_title": "Off the clock",
+    "built_intro": "What I do when the workshop closes.",
+    "built": [
+      {
+        "title": "Coffee",
+        "text": "Iced, please. A friend and I also co-hosted a campus radio show called A Whole Latte Nothing, where we interviewed students from different dorms about their traditions.",
+        "more": "TODO: your usual order and your favorite spot",
+        "caption": "The usual"
+      },
+      {
+        "title": "Crochet",
+        "text": "I make small stuffed animals, one row at a time.",
+        "more": "TODO: the first thing you crocheted, and whether the bear on this site is a real one",
+        "caption": "A bear in progress"
+      },
+      {
+        "title": "Volleyball",
+        "text": "For when the workshop closes and I’ve been sitting for too long.",
+        "more": "TODO: where you play, your position, or a favorite game",
+        "caption": "Game day"
+      }
+    ],
+    "courses_title": "Courses",
+    "courses_label": "So far",
+    "courses": "Systems Programming, Data Structures, Fundamentals of Computing, Discrete Math and Engineering Design. Electrical engineering classes start in spring 2027.",
+    "documents_code": "JB-01",
+    "documents": [
+      {
+        "kind": "PDF",
+        "name": "TODO: name a document people can ask for, like a course list or crochet pattern",
+        "note": "PDF"
+      }
+    ],
+    "contact_title": "That’s the whole line. Let’s talk.",
+    "contact": "I’m looking for a summer 2027 internship working on hardware, software, or both. If your team could use someone like that, I’d love to hear from you.",
+    "image_description": "A painted scene at sunset: Jordan curled up on a window seat crocheting a small bear, with an iced coffee on the sill, a volleyball on the floor and crochet animals on the shelf behind."
+  },
+  "shared": {
+    "photo_placeholder": "Photo to come",
+    "documents_title": "Attached documents",
+    "documents_button": "Ask me for it",
+    "next_label": "Next on the line"
+  },
+  "not_found": {
+    "title": "That page isn’t here",
+    "text": "The link may be old, or the page isn’t up yet. Everything that is ready starts from the home page, and I’m happy to send anything directly."
+  }
+}

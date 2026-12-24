@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wireless Institute Research · Jordan Boskovich</title>
-<meta name="description" content="RadioHound at Notre Dame's Wireless Institute: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.">
+<meta name="description" content="RadioHound at Notre Dame’s Wireless Institute: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of sensor placement.">
 <!-- link previews: this page's header scene, cropped to 1200x630 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jordan Boskovich">
 <meta property="og:title" content="Wireless Institute Research · Jordan Boskovich">
-<meta property="og:description" content="RadioHound at Notre Dame's Wireless Institute: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.">
+<meta property="og:description" content="RadioHound at Notre Dame’s Wireless Institute: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of sensor placement.">
 <meta property="og:url" content="https://jordanboskovich.github.io/work/research.html">
 <meta property="og:image" content="https://jordanboskovich.github.io/images/og/research.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="A painted scene through a workshop window: Jordan at a wooden lab bench typing a command on her laptop, and the small single-board sensor node beside it lights up green, with a monitor showing a spectrum trace behind her.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wireless Institute Research · Jordan Boskovich">
-<meta name="twitter:description" content="RadioHound at Notre Dame's Wireless Institute: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.">
+<meta name="twitter:description" content="RadioHound at Notre Dame’s Wireless Institute: a Python library for RF sensors, a live key-fob dashboard, and a ray-tracing study of sensor placement.">
 <meta name="twitter:image" content="https://jordanboskovich.github.io/images/og/research.jpg">
 <meta name="twitter:image:alt" content="A painted scene through a workshop window: Jordan at a wooden lab bench typing a command on her laptop, and the small single-board sensor node beside it lights up green, with a monitor showing a spectrum trace behind her.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -58,13 +58,13 @@
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
     <header class="project-intro">
-      <h1>Wireless Institute Research</h1>
-      <p class="project-summary">RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.</p>
+      <h1 data-text="research.name">Wireless Institute Research</h1>
+      <p class="project-summary" data-text="research.summary">RadioHound is Notre Dame’s network of low-cost radio sensors. I write software that makes it easier to run experiments on them.</p>
       <!-- the outcome, above the fold, set like this page's object -->
       <p class="readout">
-        <span class="readout-label">CH1 · RH-01</span>
-        <span class="readout-value">## sensors · #,### h logged</span>
-        <span class="readout-note">filler: the one result that matters</span>
+        <span class="readout-label" data-text="research.readout_label">CH1 · RH-01</span>
+        <span class="readout-value" data-text="research.readout">15.6M simulations → 2,048 runs</span>
+        <span class="readout-note" data-text="research.readout_note">one physics shortcut in the ray-tracing study</span>
       </p>
     </header>
 
@@ -98,11 +98,11 @@
       <section class="spec-tag spec-tag-aside" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
-          <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Code posted soon</dd></div>
+          <div><dt>Role</dt><dd data-text="research.details.Role">Undergraduate researcher</dd></div>
+          <div><dt>Dates</dt><dd data-text="research.details.Dates">Jan 2026 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="research.details.Team">The RadioHound team, alongside the FPGA, time-sync, LoRa and WiFi groups</dd></div>
+          <div><dt>Tools</dt><dd data-text="research.details.Tools">Python · MQTT · FastAPI · React · Sionna</dd></div>
+          <div><dt>Links</dt><dd data-text="research.details.Links"><a href="https://github.com/jordanboskovich/radiohound-sionna" target="_blank" rel="noopener" aria-label="Ray-tracing code (opens in a new tab)">Ray-tracing code</a></dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 1 of 6</span>
@@ -124,96 +124,88 @@
          the full tag follows the article -->
     <div class="spec-slim">
       <dl>
-        <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
-        <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
+          <div><dt>Role</dt><dd data-text="research.details.Role">Undergraduate researcher</dd></div>
+          <div><dt>Dates</dt><dd data-text="research.details.Dates">Jan 2026 – now</dd></div>
       </dl>
       <p class="slim-station">Station 1 of 6 · Wireless Institute Research</p>
     </div>
 
     <div class="project-body">
       <section aria-labelledby="problem">
-        <h2 id="problem">The problem</h2>
-          <p>Filler. Two or three sentences on the question RadioHound set out to answer: what goes unmeasured in the radio spectrum, who needs that data, and why the existing tools fell short.</p>
-          <p>Filler. One sentence on where you came in, and what you were trusted to own from the start.</p>
+        <h2 id="problem" data-text="research.problem_title">The problem</h2>
+          <p data-text="research.problem.0">RadioHound’s sensors listen to the radio spectrum in real time, but experimenting with them was hard. You could click through a web dashboard, which can’t be scripted. Or you could write your own code for MQTT, the messaging system the sensors use, where you send a command and the answer arrives separately, some time later.</p>
+          <p data-text="research.problem.1">I joined as the only computer science student in a lab of electrical engineers. My part is the layer in between: Python a researcher can use without first learning how the sensors talk.</p>
       </section>
 
       <section aria-labelledby="built">
-        <h2 id="built">What I built</h2>
-        <p>Filler. One sentence tying the three pieces together.</p>
+        <h2 id="built" data-text="research.built_title">What I built</h2>
+        <p data-text="research.built_intro">A library for running experiments, a demo that shows what the sensors can hear, and a simulation of where to put them.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Python client library</h3>
-              <p>Filler. What it wraps, who calls it, and one design decision you would defend in an interview.</p>
+              <h3 data-text="research.built.0.title">Python client library</h3>
+              <p data-text="research.built.0.text">You ask a sensor for a scan and get the data back, like calling any other Python function. The library handles the messages, the waiting and the errors. I also own the live API endpoint it calls, and I check in with the hardware teams so it fits what they’re building.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The bench setup (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="research.built.0.caption">The library running a scan</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Key-fob dashboard</h3>
-              <p>Filler. What someone sees at a glance, and the hardest part of getting live sensor data onto it.</p>
+              <h3 data-text="research.built.1.title">Key-fob dashboard</h3>
+              <p data-text="research.built.1.text">Press a car key near a sensor and the signal spikes on the screen. I built it on top of the library as a demo for the Notre Dame Technology Showcase. A FastAPI server streams each capture to a React page as soon as it arrives.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The dashboard on a key fob (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="research.built.1.caption">The dashboard catching a key press</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Ray-tracing study</h3>
-              <p>Filler. The question, the setup, and how it fed back into where the sensors go.</p>
+              <h3 data-text="research.built.2.title">Ray-tracing study</h3>
+              <p data-text="research.built.2.text">Where should sensors go to detect a drone? I taught myself Sionna, NVIDIA’s ray-tracing library, and simulated how signals move around buildings. Testing every pair of positions would have taken about 15.6 million simulations. A radio path works the same in both directions, so I used that to cut it to 2,048.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>A sensor node up close (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="research.built.2.caption">A coverage map from the simulation</figcaption>
             </figure>
           </div>
       </section>
 
         <section aria-labelledby="results">
-          <h2 id="results">Results</h2>
-          <p>Filler. Two or three concrete outcomes with numbers: sensors deployed, hours of data, a speed-up, a paper or poster, who uses the library now.</p>
+          <h2 id="results" data-text="research.results_title">Results</h2>
+          <p data-text="research.results">The simulations produced a sensor-placement dataset, the groundwork for a neural network that picks sensor locations for drone detection. The library runs against the live API. The icons and logos I designed for the lab are on its posters and demos, and I’m now its designated “demo master.”</p>
         </section>
 
       <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
            email with the document's name in the subject. Public: swap the
            link for the file and the label for "Download". -->
       <section class="documents" aria-labelledby="docs-title">
-        <h2 id="docs-title">Attached documents</h2>
+        <h2 id="docs-title" data-text="shared.documents_title">Attached documents</h2>
         <div class="folder">
-          <p class="folder-tab">Work order <span>RH-01</span></p>
+          <p class="folder-tab">Work order <span data-text="research.documents_code">RH-01</span></p>
           <ul class="doc-list">
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
                 <span class="doc-text">
-                  <span class="doc-name">RadioHound client library: design notes</span>
-                  <span class="doc-meta">PDF · 8 pages (filler)</span>
+                  <span class="doc-name" data-text="research.documents.0.name">RadioHound Python library: project proposal</span>
+                  <span class="doc-meta" data-text="research.documents.0.note">Design write-up</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20RadioHound%20client%20library%20design%20notes"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: RadioHound client library design notes (opens an email)</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20RadioHound%20Python%20library%20project%20proposal"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg><span data-text="shared.documents_button">Ask me for it</span><span class="visually-hidden">: RadioHound Python library project proposal (opens an email)</span></a>
               </li>
               <li class="doc">
                 <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
                 <span class="doc-text">
-                  <span class="doc-name">Ray-tracing study: research poster</span>
-                  <span class="doc-meta">PDF · 1 page (filler)</span>
+                  <span class="doc-name" data-text="research.documents.1.name">Ray-tracing dataset: documentation</span>
+                  <span class="doc-meta" data-text="research.documents.1.note">How the simulations work</span>
                 </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Ray-tracing%20study%20research%20poster"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Ray-tracing study research poster (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Key-fob dashboard: lab demo slides</span>
-                  <span class="doc-meta">PDF · 12 slides (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Key-fob%20dashboard%20lab%20demo%20slides"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Key-fob dashboard lab demo slides (opens an email)</span></a>
+                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Ray-tracing%20dataset%20documentation"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg><span data-text="shared.documents_button">Ask me for it</span><span class="visually-hidden">: Ray-tracing dataset documentation (opens an email)</span></a>
               </li>
           </ul>
         </div>
@@ -223,11 +215,11 @@
       <section class="spec-tag spec-tag-end" aria-label="Project details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Role</dt><dd>Undergraduate researcher (filler)</dd></div>
-          <div><dt>Dates</dt><dd>2025 – now (filler)</dd></div>
-          <div><dt>Team</dt><dd>Filler: lab size and who you worked with</dd></div>
-          <div><dt>Tools</dt><dd>Python · SDR hardware · ray tracing (filler)</dd></div>
-          <div><dt>Links</dt><dd class="spec-soon">Code posted soon</dd></div>
+          <div><dt>Role</dt><dd data-text="research.details.Role">Undergraduate researcher</dd></div>
+          <div><dt>Dates</dt><dd data-text="research.details.Dates">Jan 2026 – now</dd></div>
+          <div><dt>Team</dt><dd data-text="research.details.Team">The RadioHound team, alongside the FPGA, time-sync, LoRa and WiFi groups</dd></div>
+          <div><dt>Tools</dt><dd data-text="research.details.Tools">Python · MQTT · FastAPI · React · Sionna</dd></div>
+          <div><dt>Links</dt><dd data-text="research.details.Links"><a href="https://github.com/jordanboskovich/radiohound-sionna" target="_blank" rel="noopener" aria-label="Ray-tracing code (opens in a new tab)">Ray-tracing code</a></dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 1 of 6<span class="station-name"> · Wireless Institute Research</span></span>
@@ -248,9 +240,9 @@
           <a class="next-card" href="kickstart.html" data-group="kickstart">
             <span class="next-thumb"><img src="../images/scenes/kickstart-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async"></span>
             <span class="next-text">
-              <span class="next-label">Next on the line <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
-              <span class="next-title">Kickstart Careers</span>
-              <span class="next-line">CTO: platform work, security hardening, and a job-matching algorithm.</span>
+              <span class="next-label"><span data-text="shared.next_label">Next on the line</span> <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></span>
+              <span class="next-title" data-text="kickstart.name">Kickstart Careers</span>
+              <span class="next-line" data-text="kickstart.card">CTO and sole engineer of a platform that helps teens and young adults find their first jobs. Semi-finalists of America's Startup competition in Washington, D.C.</span>
             </span>
             <span class="next-belt" aria-hidden="true"></span>
           </a>

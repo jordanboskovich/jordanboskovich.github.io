@@ -42,7 +42,7 @@
   <a class="brand" href="./">Jordan Boskovich</a>
   <nav aria-label="Main">
     <ul class="menu">
-      <li><a href="#work">Work</a></li>
+      <li><a href="./#work">Work</a></li>
       <li><a href="about.html" aria-current="page">About</a></li>
       <li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in a new tab)">Résumé</a></li>
       <li><a href="mailto:jboskovi@nd.edu">Email</a></li>
@@ -58,13 +58,13 @@
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
   <div class="project-layout">
     <header class="project-intro">
-      <h1>About</h1>
-      <p class="project-summary">Iced coffee, crochet, and volleyball, for when the workshop closes.</p>
+      <h1 data-text="personal.name">About</h1>
+      <p class="project-summary" data-text="personal.summary">Moving from computer science to electrical engineering, with a lot of iced coffee along the way.</p>
       <!-- the outcome, above the fold, set like this page's object -->
       <p class="readout">
-        <span class="readout-label">Note to self</span>
-        <span class="readout-value"># bears crocheted · # coffees a day</span>
-        <span class="readout-note">filler: one true, slightly silly fact</span>
+        <span class="readout-label" data-text="personal.readout_label">Fun fact</span>
+        <span class="readout-value" data-text="personal.readout">I co-hosted a radio show called A Whole Latte Nothing</span>
+        <span class="readout-note" data-text="personal.readout_note">on WVFI, Notre Dame’s student station</span>
       </p>
     </header>
 
@@ -97,11 +97,11 @@
       <section class="spec-tag spec-tag-aside" aria-label="About details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Studying</dt><dd>Electrical engineering, Notre Dame (filler)</dd></div>
-          <div><dt>Class</dt><dd>20## (filler)</dd></div>
-          <div><dt>From</dt><dd>Filler: hometown</dd></div>
-          <div><dt>Off hours</dt><dd>Coffee · crochet · volleyball</dd></div>
-          <div><dt>Links</dt><dd><a href="https://www.linkedin.com/in/jordan-boskovich-9585b135b/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a> · <a href="https://github.com/jordanboskovich" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a></dd></div>
+          <div><dt>Studying</dt><dd data-text="personal.details.Studying">Electrical engineering, previously computer science</dd></div>
+          <div><dt>School</dt><dd data-text="personal.details.School">Notre Dame, Class of 2029</dd></div>
+          <div><dt>Minors</dt><dd data-text="personal.details.Minors">Business · Classical Civilizations</dd></div>
+          <div><dt>From</dt><dd data-text="personal.details.From">Pasadena, California</dd></div>
+          <div><dt>Links</dt><dd data-text="personal.details.Links"><a href="https://www.linkedin.com/in/jordan-boskovich-9585b135b/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a> · <a href="https://github.com/jordanboskovich" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a></dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 6 of 6</span>
@@ -123,114 +123,76 @@
          the full tag follows the article -->
     <div class="spec-slim">
       <dl>
-        <div><dt>Studying</dt><dd>Electrical engineering, Notre Dame (filler)</dd></div>
-        <div><dt>Class</dt><dd>20## (filler)</dd></div>
+          <div><dt>Studying</dt><dd data-text="personal.details.Studying">Electrical engineering, previously computer science</dd></div>
+          <div><dt>School</dt><dd data-text="personal.details.School">Notre Dame, Class of 2029</dd></div>
       </dl>
       <p class="slim-station">Station 6 of 6 · About</p>
     </div>
 
     <div class="project-body">
       <section aria-labelledby="story">
-        <h2 id="story">The story</h2>
-          <p>Filler. Two or three sentences on starting in computer science, what pulled you toward electrical engineering, and the moment you decided.</p>
-          <p>Filler. One sentence on what you want to build next, and the kind of team you want to build it with.</p>
+        <h2 id="story" data-text="personal.problem_title">The story</h2>
+          <p data-text="personal.problem.0">I came to Notre Dame to study computer science, but my projects kept involving hardware: radio sensors, football robots and, before college, a plasma probe at Caltech. In spring 2027 I’m officially switching to electrical engineering.</p>
+          <p data-text="personal.problem.1">I’m not leaving software behind. My favorite projects need both, and someone to plan how the pieces fit together.</p>
       </section>
 
       <section aria-labelledby="off-clock">
-        <h2 id="off-clock">Off the clock</h2>
-        <p>Filler. One sentence on what you do when the workshop closes.</p>
+        <h2 id="off-clock" data-text="personal.built_title">Off the clock</h2>
+        <p data-text="personal.built_intro">What I do when the workshop closes.</p>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Coffee</h3>
-              <p>Filler. Your order, your spot, and how many is too many.</p>
+              <h3 data-text="personal.built.0.title">Coffee</h3>
+              <p data-text="personal.built.0.text">Iced, please. A friend and I also co-hosted a campus radio show called A Whole Latte Nothing, where we interviewed students from different dorms about their traditions.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>The usual (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="personal.built.0.caption">The usual</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Crochet</h3>
-              <p>Filler. What you make, the first thing you made, and the bear.</p>
+              <h3 data-text="personal.built.1.title">Crochet</h3>
+              <p data-text="personal.built.1.text">I make small stuffed animals, one row at a time.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>A bear, half done (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="personal.built.1.caption">A bear in progress</figcaption>
             </figure>
           </div>
 
           <div class="deliverable">
             <div class="deliverable-text">
-              <h3>Volleyball</h3>
-              <p>Filler. Where you play, what position, and the best rally you remember.</p>
+              <h3 data-text="personal.built.2.title">Volleyball</h3>
+              <p data-text="personal.built.2.text">For when the workshop closes and I’ve been sitting for too long.</p>
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span>Photo to come</span></div>
-              <figcaption>Game day (filler)</figcaption>
+              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
+              <figcaption data-text="personal.built.2.caption">Game day</figcaption>
             </figure>
           </div>
       </section>
 
-        <!-- PLACEHOLDER: courses, to be designed later -->
         <section aria-labelledby="courses">
-          <h2 id="courses">Courses</h2>
+          <h2 id="courses" data-text="personal.courses_title">Courses</h2>
           <div class="placeholder-box">
-            <p class="placeholder-flag">Placeholder · design to come</p>
-            <p>Filler. The classes behind the switch from computer science to electrical engineering, and the ones you would recommend.</p>
+            <p class="placeholder-flag" data-text="personal.courses_label">So far</p>
+            <p data-text="personal.courses">Systems Programming, Data Structures, Fundamentals of Computing, Discrete Math and Engineering Design. Electrical engineering classes start in spring 2027.</p>
           </div>
         </section>
-
-      <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
-           email with the document's name in the subject. Public: swap the
-           link for the file and the label for "Download". -->
-      <section class="documents" aria-labelledby="docs-title">
-        <h2 id="docs-title">Attached documents</h2>
-        <div class="folder">
-          <p class="folder-tab">Work order <span>JB-01</span></p>
-          <ul class="doc-list">
-              <li class="doc">
-                <span class="doc-icon doc-icon-deck" aria-hidden="true"><span>Slides</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Course projects: highlights</span>
-                  <span class="doc-meta">PDF · 10 slides (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Course%20projects%20highlights"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Course projects highlights (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Course list</span>
-                  <span class="doc-meta">PDF · 2 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Course%20list"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Course list (opens an email)</span></a>
-              </li>
-              <li class="doc">
-                <span class="doc-icon" aria-hidden="true"><span>PDF</span></span>
-                <span class="doc-text">
-                  <span class="doc-name">Crochet pattern: the bear</span>
-                  <span class="doc-meta">PDF · 3 pages (filler)</span>
-                </span>
-                <a class="doc-ask" href="mailto:jboskovi@nd.edu?subject=Request%3A%20Crochet%20pattern%20the%20bear"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Ask me for it<span class="visually-hidden">: Crochet pattern the bear (opens an email)</span></a>
-              </li>
-          </ul>
-        </div>
-        <p class="folder-note">Each button opens an email to <a href="mailto:jboskovi@nd.edu">jboskovi@nd.edu</a> with the document's name filled in.</p>
-      </section>
 
       <section class="spec-tag spec-tag-end" aria-label="About details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">
-          <div><dt>Studying</dt><dd>Electrical engineering, Notre Dame (filler)</dd></div>
-          <div><dt>Class</dt><dd>20## (filler)</dd></div>
-          <div><dt>From</dt><dd>Filler: hometown</dd></div>
-          <div><dt>Off hours</dt><dd>Coffee · crochet · volleyball</dd></div>
-          <div><dt>Links</dt><dd><a href="https://www.linkedin.com/in/jordan-boskovich-9585b135b/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a> · <a href="https://github.com/jordanboskovich" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a></dd></div>
+          <div><dt>Studying</dt><dd data-text="personal.details.Studying">Electrical engineering, previously computer science</dd></div>
+          <div><dt>School</dt><dd data-text="personal.details.School">Notre Dame, Class of 2029</dd></div>
+          <div><dt>Minors</dt><dd data-text="personal.details.Minors">Business · Classical Civilizations</dd></div>
+          <div><dt>From</dt><dd data-text="personal.details.From">Pasadena, California</dd></div>
+          <div><dt>Links</dt><dd data-text="personal.details.Links"><a href="https://www.linkedin.com/in/jordan-boskovich-9585b135b/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a> · <a href="https://github.com/jordanboskovich" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a></dd></div>
         </dl>
         <div class="spec-foot">
           <span>Station 6 of 6<span class="station-name"> · About</span></span>
@@ -248,8 +210,8 @@
       </section>
 
         <section class="dock" aria-labelledby="dock-title">
-          <h2 id="dock-title">That's the whole line. Let's talk.</h2>
-          <p>Filler. One or two sentences on what you are looking for next: the kind of role, the team, and when you are free to start.</p>
+          <h2 id="dock-title" data-text="personal.contact_title">That’s the whole line. Let’s talk.</h2>
+          <p data-text="personal.contact">I’m looking for a summer 2027 internship working on hardware, software, or both. If your team could use someone like that, I’d love to hear from you.</p>
           <div class="dock-actions">
             <a class="dock-email" href="mailto:jboskovi@nd.edu"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>Email me</a>
             <a class="dock-resume" href="resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF) (opens in a new tab)">Résumé (PDF)</a>

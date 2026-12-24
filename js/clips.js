@@ -13,95 +13,100 @@
 // description: the item's sentence on the LCD (wide cabinets).
 // short: about one line, used instead whenever the cabinet is narrower
 //   than about 670px (phones, and laptop screens under about 870px tall).
+//
+// The words (label, engrave, description, short) come from content/site.json
+// by way of js/text.js. Edit them there, then run tools/build_pages.py.
+
+const siteText = window.SITE_TEXT;
 
 window.HERO_GROUPS = [
   {
     id: "research",
-    label: "Wireless Institute Research",
-    engrave: "Wireless Research",
+    label: siteText.research.label,
+    engrave: siteText.research.button,
     page: "work/research.html",
     items: [
       {
         name: "Single-board computer",
         src: "video/research.mp4",
         webm: "video/research.webm",
-        description: "RadioHound: RF sensor network research, a Python client library, a key-fob dashboard, and a ray-tracing study.",
-        short: "RadioHound: RF sensor network research.",
+        description: siteText.research.description,
+        short: siteText.research.short,
       },
     ],
   },
   {
     id: "odl",
-    label: "Project Management @ ODL",
-    engrave: "ODL Proj. Mgmt",
+    label: siteText.odl.label,
+    engrave: siteText.odl.button,
     page: "work/odl.html",
     items: [
       {
         name: "Clipboard with a sticky-note kanban",
         src: "video/odl.mp4", webm: "video/odl.webm",
-        description: "An impact tracker for 215+ projects, an Asana sync, and a team capacity report.",
-        short: "An impact tracker for 215+ projects.",
+        description: siteText.odl.description,
+        short: siteText.odl.short,
       },
     ],
   },
   {
     id: "sibc",
-    label: "Student International Business Council",
-    engrave: "SIBC",
+    label: siteText.sibc.label,
+    engrave: siteText.sibc.button,
     page: "work/sibc.html",
     items: [
       {
         name: "Slide stack",
         src: "video/sibc.mp4", webm: "video/sibc.webm",
-        description: "Project lead on an AWS app and launch plan for Amazon Campus, after earlier Amazon, McKinsey, and Bosch projects.",
-        short: "An AWS app and launch plan for Amazon.",
+        description: siteText.sibc.description,
+        short: siteText.sibc.short,
       },
     ],
   },
   {
     id: "kickstart",
-    label: "Kickstart Careers",
-    engrave: "Kickstart Careers",
+    label: siteText.kickstart.label,
+    engrave: siteText.kickstart.button,
     page: "work/kickstart.html",
     items: [
       {
         name: "Laptop",
         src: "video/kickstart.mp4", webm: "video/kickstart.webm",
-        description: "CTO of a startup: platform work, security hardening, and a job-matching algorithm in React and Supabase.",
-        short: "CTO: platform, security, job matching.",
+        description: siteText.kickstart.description,
+        short: siteText.kickstart.short,
       },
     ],
   },
   {
     id: "technical",
-    label: "Technical Projects",
-    engrave: "Technical Projects",
+    label: siteText.technical.label,
+    engrave: siteText.technical.button,
     page: "work/technical.html",
     items: [
       {
         name: "Four-wheeled robot",
         src: "video/technical-robot.mp4", webm: "video/technical-robot.webm",
-        description: "Robotic Football: mechanical redesigns, rewiring, and automated plays, finishing 2nd at nationals.",
-        short: "Robotic Football: 2nd at nationals.",
+        description: siteText.technical.football.description,
+        short: siteText.technical.football.short,
       },
       {
         name: "Glass plasma sphere",
         src: "video/technical-plasma.mp4", webm: "video/technical-plasma.webm",
-        description: "Caltech: plasma physics research intern, building probes and the circuits behind them.",
-        short: "Caltech: plasma probes and circuits.",
+        description: siteText.technical.plasma.description,
+        short: siteText.technical.plasma.short,
       },
     ],
   },
   {
     id: "personal",
-    label: "Personal",
-    engrave: "Personal",
+    label: siteText.personal.label,
+    engrave: siteText.personal.button,
     page: "about.html",
     linkText: "About me",
     items: [
-      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", description: "Iced coffee. Fuel, daily, not optional.", short: "Iced coffee. Fuel, daily." },
-      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", description: "A crochet bear. Handmade by me, not by a robot.", short: "A crochet bear, handmade by me." },
-      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", description: "A volleyball, for when the workshop closes.", short: "For when the workshop closes." },
+      { name: "Iced coffee", src: "video/personal-coffee.mp4", webm: "video/personal-coffee.webm", description: siteText.personal.coffee.description, short: siteText.personal.coffee.short },
+      { name: "Crochet bear", src: "video/personal-crochet.mp4", webm: "video/personal-crochet.webm", description: siteText.personal.crochet.description, short: siteText.personal.crochet.short },
+      { name: "Volleyball", src: "video/personal-volleyball.mp4", webm: "video/personal-volleyball.webm", description: siteText.personal.volleyball.description, short: siteText.personal.volleyball.short },
     ],
   },
 ];
