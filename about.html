@@ -56,7 +56,7 @@
        story on the left, the scene and the spec tag on the right, sticky.
        Below 900px one column: title, scene, a slim tag, the story, then the
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
-  <div class="project-layout">
+  <div class="project-layout has-side">
     <header class="project-intro">
       <h1 data-text="personal.name">About</h1>
       <p class="project-summary" data-text="personal.summary">Moving from computer science to electrical engineering, with a lot of iced coffee along the way.</p>
@@ -182,17 +182,17 @@
 
     </div>
 
-    <!-- photos across the page, under the sticky column -->
+    <!-- photos across the page, under the sticky column; courses beside them -->
     <div class="photo-band">
       <section class="band" aria-labelledby="band-0">
         <h2 id="band-0" data-text="personal.bands.0.title">Coffee shops I’ve tried</h2>
         <p data-text="personal.bands.0.intro">From Pasadena to Sorrento, Italy.</p>
-        <div class="photo-row" style="max-width: min(84rem, calc(97.57rem + 3 * var(--row-gap)))">
+        <div class="photo-row" style="max-width: min(84rem, calc(72.48rem + 3 * var(--row-gap)))">
             <figure class="print print-tall" style="--ar: 0.7500">
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-salted-butter-960.webp"
                    srcset="images/photos/about-salted-butter-480.webp 480w, images/photos/about-salted-butter-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(21vw, 17.6rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(12vw, 17.6rem)"
                    width="960" height="1280" alt="Two iced drinks in Salted Butter Company cups on a marble counter: a layered matcha with brown sugar at the bottom and matcha powder on top, and a caramel-colored latte." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.0.photos.0.caption">Brown sugar peach matcha and a brown butter maple latte, Salted Butter Company, Pasadena</figcaption>
             </figure>
@@ -200,7 +200,7 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-stockyard-1200.webp"
                    srcset="images/photos/about-stockyard-640.webp 640w, images/photos/about-stockyard-1200.webp 1200w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 28rem, min(37vw, 31.3rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 28rem, min(20vw, 31.3rem)"
                    width="1200" height="900" alt="A wooden flight board with four iced drinks topped with whipped cream, labeled in chalk: Café de Olla, Horchata, Coquito and Mexican Mocha, with dried rose petals and a potted pink kalanchoe beside it." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.0.photos.1.caption">A coffee flight at Stockyard Coffee in Chicago</figcaption>
             </figure>
@@ -208,7 +208,7 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-orbit-960.webp"
                    srcset="images/photos/about-orbit-480.webp 480w, images/photos/about-orbit-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(21vw, 17.6rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(12vw, 17.6rem)"
                    width="960" height="1280" alt="Two iced lattes with lids and round coral Orbit stickers, espresso swirling through milk, against a black pegboard." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.0.photos.2.caption">Hazelnut cloud lattes, Orbit Coffee, Sorrento, Italy</figcaption>
             </figure>
@@ -216,7 +216,7 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-better-buzz-960.webp"
                    srcset="images/photos/about-better-buzz-480.webp 480w, images/photos/about-better-buzz-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(21vw, 17.6rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(12vw, 17.6rem)"
                    width="960" height="1280" alt="Two iced lattes in clear Better Buzz cups printed “Life’s better buzzed” on a wooden table, one layered espresso over milk, one mixed." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.0.photos.3.caption">A horchata latte and a banana latte, Better Buzz Coffee, Irvine</figcaption>
             </figure>
@@ -226,12 +226,12 @@
       <section class="band" aria-labelledby="band-1">
         <h2 id="band-1" data-text="personal.bands.1.title">Things I’ve crocheted</h2>
         <p data-text="personal.bands.1.intro">Stuffed animals, then bags for me, my friends and a customer.</p>
-        <div class="photo-row" style="max-width: min(84rem, calc(41.20rem + 1 * var(--row-gap)))">
+        <div class="photo-row" style="max-width: min(84rem, calc(30.70rem + 1 * var(--row-gap)))">
             <figure class="print print-tall" style="--ar: 0.7500">
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-charmander-960.webp"
                    srcset="images/photos/about-charmander-480.webp 480w, images/photos/about-charmander-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(50vw, 42.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(28vw, 42.0rem)"
                    width="960" height="1280" alt="A crocheted orange Charmander with a cream belly and a red and yellow yarn flame on its tail, sitting beside a crocheted red and white Poké Ball on a fluffy white blanket." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.1.photos.0.caption">A Charmander and a Poké Ball</figcaption>
             </figure>
@@ -239,17 +239,17 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-hello-kitty-960.webp"
                    srcset="images/photos/about-hello-kitty-480.webp 480w, images/photos/about-hello-kitty-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(50vw, 42.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(28vw, 42.0rem)"
                    width="960" height="1280" alt="A round crocheted Hello Kitty head with pink cheeks and a yellow felt nose, wearing a yellow and blue hat with grey Minion goggles on top." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.1.photos.1.caption">Hello Kitty in a Minions hat</figcaption>
             </figure>
         </div>
-        <div class="photo-row" style="max-width: min(84rem, calc(61.80rem + 2 * var(--row-gap)))">
+        <div class="photo-row" style="max-width: min(84rem, calc(46.05rem + 2 * var(--row-gap)))">
             <figure class="print print-tall" style="--ar: 0.7500">
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-strawberry-bag-960.webp"
                    srcset="images/photos/about-strawberry-bag-480.webp 480w, images/photos/about-strawberry-bag-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(33vw, 28.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(18vw, 28.0rem)"
                    width="960" height="1280" alt="A crocheted shoulder bag of four granny squares, two sage green and two cream with red strawberries, with a red top band and a long cream strap coiled on the grass." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.1.photos.2.caption">A strawberry granny-square bag</figcaption>
             </figure>
@@ -257,7 +257,7 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-totes-960.webp"
                    srcset="images/photos/about-totes-480.webp 480w, images/photos/about-totes-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(33vw, 28.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(18vw, 28.0rem)"
                    width="960" height="1280" alt="Five crocheted granny-square tote bags laid out on a wooden floor: cream with rainbow squares, purple with hearts, green with sunflowers, pink and black, and green with pink flowers. Each has a small crocheted animal on its strap." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.1.photos.3.caption">Five totes I made for my friends</figcaption>
             </figure>
@@ -265,7 +265,7 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-swiss-bag-960.webp"
                    srcset="images/photos/about-swiss-bag-480.webp 480w, images/photos/about-swiss-bag-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(33vw, 28.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(18vw, 28.0rem)"
                    width="960" height="1280" alt="A hand holding up a dark green crocheted bag by its round wooden handle; on its front, six circles in rings of yellow, red, green and black." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.1.photos.4.caption">A custom bag for a customer from Switzerland</figcaption>
             </figure>
@@ -275,12 +275,12 @@
       <section class="band" aria-labelledby="band-2">
         <h2 id="band-2" data-text="personal.bands.2.title">On the court</h2>
         <p data-text="personal.bands.2.intro">Eight years of club volleyball, and the teammates I played with.</p>
-        <div class="photo-row" style="max-width: min(84rem, calc(36.87rem + 1 * var(--row-gap)))">
+        <div class="photo-row" style="max-width: min(84rem, calc(27.53rem + 1 * var(--row-gap)))">
             <figure class="print print-tall" style="--ar: 0.6667">
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-volleyball-high-five-960.webp"
                    srcset="images/photos/about-volleyball-high-five-480.webp 480w, images/photos/about-volleyball-high-five-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(50vw, 42.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(28vw, 42.0rem)"
                    width="960" height="1440" alt="Jordan and a teammate in dark long-sleeved jerseys high-fiving at the net, with a scoreboard reading 17 to 9 behind them." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.2.photos.0.caption">A high five with a teammate</figcaption>
             </figure>
@@ -288,7 +288,7 @@
               <span class="print-clip" aria-hidden="true"></span>
               <img src="images/photos/about-volleyball-team-960.webp"
                    srcset="images/photos/about-volleyball-team-480.webp 480w, images/photos/about-volleyball-team-960.webp 960w"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(50vw, 42.0rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(28vw, 42.0rem)"
                    width="960" height="1440" alt="Jordan, number 18, laughing with her teammates in white jerseys on a red court as they crowd around a teammate in a dark jersey." loading="lazy" decoding="async">
               <figcaption data-text="personal.bands.2.photos.1.caption">Celebrating with my team</figcaption>
             </figure>
@@ -296,15 +296,231 @@
       </section>
     </div>
 
-    <div class="project-body project-end">
-        <section aria-labelledby="courses">
+    <div class="project-side">
+        <section class="courses" aria-labelledby="courses">
           <h2 id="courses" data-text="personal.courses_title">Courses</h2>
-          <div class="placeholder-box">
-            <p class="placeholder-flag" data-text="personal.courses_label">So far</p>
-            <p data-text="personal.courses">Systems Programming, Data Structures, Fundamentals of Computing, Discrete Math and Engineering Design. Electrical engineering classes start in spring 2027.</p>
+          <p data-text="personal.courses_intro">Every class so far, listed like the parts that went into a build. The electrical engineering ones start in spring 2027.</p>
+          <div class="bom">
+            <div class="bom-block">
+              <p class="bom-sheet" data-text="personal.courses_sheet">Bill of materials</p>
+              <dl class="bom-meta">
+                <div><dt>Assembly</dt><dd><span data-text="personal.courses_assembly">J. Boskovich, EE ’29</span></dd></div>
+                <div><dt>Parts installed</dt><dd>23</dd></div>
+                <div><dt>Rev.</dt><dd><span data-text="personal.courses_rev">Spring 2027</span></dd></div>
+              </dl>
+            </div>
+            <table class="bom-table">
+              <caption class="visually-hidden">My courses by term, each with its course number</caption>
+              <thead>
+                <tr><th scope="col" class="bom-item">Item</th><th scope="col">Part no.</th><th scope="col">Description</th></tr>
+              </thead>
+            <tbody class="bom-term" data-state="done">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span><span class="bom-term-name" data-text="personal.courses_terms.0.term">Before day one</span><span class="bom-where" data-text="personal.courses_terms.0.where">AP and credit by exam</span></span><span class="bom-stamp" data-text="personal.courses_terms.0.status">Installed</span></div>
+                </th>
+              </tr>
+              <tr>
+                <td class="bom-item">01</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.0.courses.0.code">WR 13100</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.0.courses.0.title">Writing and Rhetoric</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">02</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="math" aria-hidden="true"></span><span data-text="personal.courses_terms.0.courses.1.code">MATH 10091</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.0.courses.1.title">Calculus I</span></td>
+              </tr>
+            </tbody>
+            <tbody class="bom-term" data-state="done">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span><span class="bom-term-name" data-text="personal.courses_terms.1.term">Fall 2025</span><span class="bom-where" data-text="personal.courses_terms.1.where">Notre Dame</span></span><span class="bom-stamp" data-text="personal.courses_terms.1.status">Installed</span></div>
+                </th>
+              </tr>
+              <tr>
+                <td class="bom-item">03</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.0.code">CSE 20311</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.0.title">Fundamentals of Computing</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">04</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="engineering" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.1.code">EG 10117</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.1.title">Engineering Design</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">05</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="math" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.2.code">MATH 10560</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.2.title">Calculus II</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">06</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="science" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.3.code">CHEM 10171</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.3.title">Introduction to Chemical Principles</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">07</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="science" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.4.code">CHEM 11171</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.4.title">Chemical Principles Laboratory</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">08</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.5.code">CLAS 13186</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.5.title">University Seminar: The Myth of Troy</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">09</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.1.courses.6.code">FYS 10101</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.1.courses.6.title">Moreau First-Year Seminar</span></td>
+              </tr>
+            </tbody>
+            <tbody class="bom-term" data-state="done">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span><span class="bom-term-name" data-text="personal.courses_terms.2.term">Spring 2026</span><span class="bom-where" data-text="personal.courses_terms.2.where">Notre Dame</span></span><span class="bom-stamp" data-text="personal.courses_terms.2.status">Installed</span></div>
+                </th>
+              </tr>
+              <tr>
+                <td class="bom-item">10</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_terms.2.courses.0.code">CSE 20289</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.2.courses.0.title">Systems Programming</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">11</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_terms.2.courses.1.code">CSE 20110</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.2.courses.1.title">Discrete Mathematics</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">12</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="electrical" aria-hidden="true"></span><span data-text="personal.courses_terms.2.courses.2.code">EE 28499</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.2.courses.2.title">Undergraduate Research</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">13</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="math" aria-hidden="true"></span><span data-text="personal.courses_terms.2.courses.3.code">MATH 20550</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.2.courses.3.title">Calculus III</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">14</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="science" aria-hidden="true"></span><span data-text="personal.courses_terms.2.courses.4.code">PHYS 10310</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.2.courses.4.title">Engineering Physics I: Mechanics</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">15</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.2.courses.5.code">PHIL 10111</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.2.courses.5.title">God and the Good Life</span></td>
+              </tr>
+            </tbody>
+            <tbody class="bom-term" data-state="done">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span><span class="bom-term-name" data-text="personal.courses_terms.3.term">Summer 2026</span><span class="bom-where" data-text="personal.courses_terms.3.where">Rome, Italy</span></span><span class="bom-stamp" data-text="personal.courses_terms.3.status">Installed</span></div>
+                </th>
+              </tr>
+              <tr>
+                <td class="bom-item">16</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="math" aria-hidden="true"></span><span data-text="personal.courses_terms.3.courses.0.code">EG 34440</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.3.courses.0.title">Probability and Statistics</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">17</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="science" aria-hidden="true"></span><span data-text="personal.courses_terms.3.courses.1.code">EG 34002</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.3.courses.1.title">Introduction to Weather and Climate</span></td>
+              </tr>
+            </tbody>
+            <tbody class="bom-change">
+              <tr><td colspan="3"><span class="bom-change-tag"><span data-text="personal.courses_terms.4.change_label">Change order</span></span> <span data-text="personal.courses_terms.4.change">Computer Science <span aria-hidden="true">→</span><span class="visually-hidden">to</span> Electrical Engineering</span></td></tr>
+            </tbody>
+            <tbody class="bom-term" data-state="done">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span><span class="bom-term-name" data-text="personal.courses_terms.4.term">Fall 2026</span><span class="bom-where" data-text="personal.courses_terms.4.where">Notre Dame</span></span><span class="bom-stamp" data-text="personal.courses_terms.4.status">Installed</span></div>
+                </th>
+              </tr>
+              <tr>
+                <td class="bom-item">18</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_terms.4.courses.0.code">CSE 20312</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.4.courses.0.title">Data Structures</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">19</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="electrical" aria-hidden="true"></span><span data-text="personal.courses_terms.4.courses.1.code">EE 28499</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.4.courses.1.title">Undergraduate Research</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">20</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="math" aria-hidden="true"></span><span data-text="personal.courses_terms.4.courses.2.code">MATH 20580</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.4.courses.2.title">Introduction to Linear Algebra and Differential Equations</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">21</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="science" aria-hidden="true"></span><span data-text="personal.courses_terms.4.courses.3.code">PHYS 10320</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.4.courses.3.title">Engineering Physics II: Electricity and Magnetism</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">22</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.4.courses.4.code">ECON 20010</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.4.courses.4.title">Principles of Microeconomics</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">23</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.4.courses.5.code">THEO 10002</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.4.courses.5.title">Foundations of Theology: Biblical and Historical</span></td>
+              </tr>
+            </tbody>
+            <tbody class="bom-term" data-state="next">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span><span class="bom-term-name" data-text="personal.courses_terms.5.term">Spring 2027</span><span class="bom-where" data-text="personal.courses_terms.5.where">Notre Dame</span></span><span class="bom-stamp" data-text="personal.courses_terms.5.status">On the line</span></div>
+                </th>
+              </tr>
+              <tr>
+                <td class="bom-item">24</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="electrical" aria-hidden="true"></span><span data-text="personal.courses_terms.5.courses.0.code">EE 20231</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.5.courses.0.title">Digital Design for Smart Interconnected Systems</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">25</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="electrical" aria-hidden="true"></span><span data-text="personal.courses_terms.5.courses.1.code">EE 30062</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.5.courses.1.title">Fundamentals of Semiconductors</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">26</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="electrical" aria-hidden="true"></span><span data-text="personal.courses_terms.5.courses.2.code">EE 28499</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.5.courses.2.title">Undergraduate Research</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">27</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_terms.5.courses.3.code">CSE 30124</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.5.courses.3.title">Introduction to Artificial Intelligence</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">28</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_terms.5.courses.4.code">CSE 30532</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.5.courses.4.title">Object-Oriented Software Engineering</span></td>
+              </tr>
+              <tr>
+                <td class="bom-item">29</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_terms.5.courses.5.code">CLAS 20350</span></td>
+                <td class="bom-desc"><span data-text="personal.courses_terms.5.courses.5.title">Ancient Heroes: from Achilles to the Avengers</span></td>
+              </tr>
+            </tbody>
+            </table>
+            <div class="bom-key">
+              <p class="bom-key-label">Wire colours</p>
+              <ul>
+            <li><span class="bom-wire" data-kind="computing" aria-hidden="true"></span><span data-text="personal.courses_kinds.computing">Computing</span></li>
+            <li><span class="bom-wire" data-kind="electrical" aria-hidden="true"></span><span data-text="personal.courses_kinds.electrical">Electrical</span></li>
+            <li><span class="bom-wire" data-kind="math" aria-hidden="true"></span><span data-text="personal.courses_kinds.math">Math</span></li>
+            <li><span class="bom-wire" data-kind="science" aria-hidden="true"></span><span data-text="personal.courses_kinds.science">Science</span></li>
+            <li><span class="bom-wire" data-kind="engineering" aria-hidden="true"></span><span data-text="personal.courses_kinds.engineering">Engineering</span></li>
+            <li><span class="bom-wire" data-kind="arts" aria-hidden="true"></span><span data-text="personal.courses_kinds.arts">Humanities</span></li>
+              </ul>
+            </div>
           </div>
         </section>
+    </div>
 
+    <div class="project-body project-end">
       <section class="spec-tag spec-tag-end" aria-label="About details">
         <span class="spec-hole" aria-hidden="true"></span>
         <dl class="spec-list">

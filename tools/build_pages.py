@@ -235,7 +235,10 @@ PAGES = {
   # bands: rows of photos across the full page width, after Results, in the
   # order of "bands" in content/site.json. A row's photos share one height,
   # so each takes width in proportion to its shape.
+  # documents: {n: file} makes document n a download from the repo instead
+  # of an "Ask me for it" email; the words stay in content/site.json.
   "technical": dict(frame="night-window",
+      documents={0: "files/langmuir-probe-poster.pdf"},
       built_photos={
           0: dict(file="technical-bot", widths=(640,), size=(640, 853)),
           1: dict(file="technical-probe", widths=(640,), size=(640, 853)),
@@ -255,7 +258,10 @@ PAGES = {
           0: dict(src="images/illustrations/odl-sync.svg", size=(640, 480)),
           1: dict(src="images/illustrations/odl-capacity.svg", size=(640, 480)),
       }),
+  # side: the photo bands take the left column only, their prints overlapping
+  # in a pile, and courses sit beside them in the right column.
   "personal": dict(frame="curtain-window", problem_id="story", built_id="off-clock", details_label="About details",
+      side=True,
       built_photos={
           0: dict(file="about-coffee-equator", widths=(640,), size=(640, 853)),
           1: dict(file="about-crochet-frogs", widths=(640,), size=(640, 853)),
@@ -263,20 +269,20 @@ PAGES = {
       },
       # bands in the order of the items above: coffee, crochet, volleyball
       bands=[
-          dict(row_h=26, rows=[
+          dict(row_h=19, rows=[
               [dict(file="about-salted-butter", widths=(480, 960), size=(960, 1280)),
                dict(file="about-stockyard", widths=(640, 1200), size=(1200, 900)),
                dict(file="about-orbit", widths=(480, 960), size=(960, 1280)),
                dict(file="about-better-buzz", widths=(480, 960), size=(960, 1280))],
           ]),
-          dict(row_h=26, rows=[
+          dict(row_h=19, rows=[
               [dict(file="about-charmander", widths=(480, 960), size=(960, 1280)),
                dict(file="about-hello-kitty", widths=(480, 960), size=(960, 1280))],
               [dict(file="about-strawberry-bag", widths=(480, 960), size=(960, 1280)),
                dict(file="about-totes", widths=(480, 960), size=(960, 1280)),
                dict(file="about-swiss-bag", widths=(480, 960), size=(960, 1280))],
           ]),
-          dict(row_h=26, rows=[
+          dict(row_h=19, rows=[
               [dict(file="about-volleyball-high-five", widths=(480, 960), size=(960, 1440)),
                dict(file="about-volleyball-team", widths=(480, 960), size=(960, 1440))],
           ]),
@@ -330,7 +336,7 @@ def build(slug):
             </div>{spot}
           </div>
 '''
-    docs = ""
+    docs, mailto = "", 0
     for n, doc in enumerate(c["documents"]):
         k = f"{K}documents.{n}."
         if not show(k + "name"):
@@ -338,6 +344,13 @@ def build(slug):
         plain = doc["name"].replace(": ", " ")
         subj = quote("Request: " + plain, safe="")
         deck = " doc-icon-deck" if doc["kind"] == "Slides" else ""
+        f = d.get("documents", {}).get(n)
+        if f:
+            mb = os.path.getsize(os.path.join(REPO, f)) / 1e6
+            button = f'''<a class="doc-ask doc-get" href="{P}{f}" download><svg class="get-glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5M4.2 6.6 8 10.3l3.8-3.7M2 14.5h12"/></svg>{el("span", "shared.documents_download")}<span class="visually-hidden">: {esc(plain)} ({esc(doc["kind"])}, {mb:.1f} MB)</span></a>'''
+        else:
+            mailto += 1
+            button = f'''<a class="doc-ask" href="mailto:{EMAIL}?subject={subj}"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>{el("span", "shared.documents_button")}<span class="visually-hidden">: {esc(plain)} (opens an email)</span></a>'''
         docs += f'''
               <li class="doc">
                 <span class="doc-icon{deck}" aria-hidden="true"><span>{esc(doc["kind"])}</span></span>
@@ -345,8 +358,10 @@ def build(slug):
                   {el("span", k + "name", "doc-name")}
                   {el("span", k + "note", "doc-meta")}
                 </span>
-                <a class="doc-ask" href="mailto:{EMAIL}?subject={subj}"><svg class="mail-glyph" viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2"/><path d="M2 2.5l8 6 8-6"/></svg>{el("span", "shared.documents_button")}<span class="visually-hidden">: {esc(plain)} (opens an email)</span></a>
+                {button}
               </li>'''
+    note = "" if not mailto else f'''
+        <p class="folder-note">{"Each" if mailto == docs.count('<li class="doc">') else "Each “Ask me for it”"} button opens an email to <a href="mailto:{EMAIL}">{EMAIL}</a> with the document's name filled in.</p>'''
     documents = "" if not docs else f'''
       <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
            email with the document's name in the subject. Public: swap the
@@ -357,8 +372,7 @@ def build(slug):
           <p class="folder-tab">Work order {el("span", K + "documents_code")}</p>
           <ul class="doc-list">{docs}
           </ul>
-        </div>
-        <p class="folder-note">Each button opens an email to <a href="mailto:{EMAIL}">{EMAIL}</a> with the document's name filled in.</p>
+        </div>{note}
       </section>
 '''
 
@@ -394,6 +408,8 @@ def build(slug):
     # bands: full-width rows of photos after Results, under the sticky column.
     # A band is one row (a list of photos), or dict(rows=[...], row_h=rem):
     # several rows, each no taller than row_h, so a short row stays in scale.
+    side = d.get("side", False)
+    band_vw = 55 if side else 100
     def band_row(kb, b, row, n0):
         total = sum(ph["size"][0] / ph["size"][1] for ph in row)
         figs = ""
@@ -409,7 +425,7 @@ def build(slug):
               <span class="print-clip" aria-hidden="true"></span>
               <img src="{src[-1]}"
                    srcset="{", ".join(f"{u} {w}w" for u, w in zip(src, ph["widths"]))}"
-                   sizes="(max-width: 599px) 92vw, (max-width: 899px) {"28rem" if ar > 1 else "20rem"}, min({share * 100:.0f}vw, {share * 84:.1f}rem)"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) {"28rem" if ar > 1 else "20rem"}, min({share * band_vw:.0f}vw, {share * 84:.1f}rem)"
                    width="{ph["size"][0]}" height="{ph["size"][1]}" alt="{esc(words["image_description"])}" loading="lazy" decoding="async">
               {el("figcaption", f"{kb}photos.{n}.caption")}
             </figure>'''
@@ -439,20 +455,80 @@ def build(slug):
         bands = f'''
     </div>
 
-    <!-- photos across the page, under the sticky column -->
+    <!-- photos across the page, under the sticky column{"; courses beside them" if side else ""} -->
     <div class="photo-band">{bands}    </div>
-
+{{side}}
     <div class="project-body project-end">'''
-    # courses: a plain box for now, to be designed later
-    courses = "" if "courses" not in c or not show(K + "courses") else f'''
-        <section aria-labelledby="courses">
+    # courses: a bill of materials, one group of rows per term, numbered
+    # straight through; a change order row marks the switch to EE
+    courses = ""
+    if "courses_terms" in c and show(K + "courses_title"):
+        rows, item, parts = "", 0, 0
+        for t, term in enumerate(c["courses_terms"]):
+            tk = f"{K}courses_terms.{t}."
+            if "change" in term and show(tk + "change"):
+                change = el("span", tk + "change").replace(" → ", ' <span aria-hidden="true">→</span><span class="visually-hidden">to</span> ')
+                rows += f'''
+            <tbody class="bom-change">
+              <tr><td colspan="3"><span class="bom-change-tag">{el("span", tk + "change_label")}</span> {change}</td></tr>
+            </tbody>'''
+            state = "next" if term.get("next") else "done"
+            lines = ""
+            for n, course in enumerate(term["courses"]):
+                item += 1
+                if state == "done": parts += 1
+                ck = f"{tk}courses.{n}."
+                lines += f'''
+              <tr>
+                <td class="bom-item">{item:02d}</td>
+                <td class="bom-part"><span class="bom-wire" data-kind="{esc(course["kind"])}" aria-hidden="true"></span>{el("span", ck + "code")}</td>
+                <td class="bom-desc">{el("span", ck + "title")}</td>
+              </tr>'''
+            rows += f'''
+            <tbody class="bom-term" data-state="{state}">
+              <tr class="bom-term-row">
+                <th scope="rowgroup" colspan="3">
+                  <div class="bom-term-head"><span>{el("span", tk + "term", "bom-term-name")}{el("span", tk + "where", "bom-where")}</span>{el("span", tk + "status", "bom-stamp")}</div>
+                </th>
+              </tr>{lines}
+            </tbody>'''
+        kinds = "".join(f'''
+            <li><span class="bom-wire" data-kind="{kind}" aria-hidden="true"></span>{el("span", f"{K}courses_kinds.{kind}")}</li>'''
+            for kind in c["courses_kinds"])
+        courses = f'''
+        <section class="courses" aria-labelledby="courses">
           {el("h2", K + "courses_title", attrs='id="courses"')}
-          <div class="placeholder-box">
-            {el("p", K + "courses_label", "placeholder-flag")}
-            {el("p", K + "courses")}
+          {el("p", K + "courses_intro")}
+          <div class="bom">
+            <div class="bom-block">
+              {el("p", K + "courses_sheet", "bom-sheet")}
+              <dl class="bom-meta">
+                <div><dt>Assembly</dt><dd>{el("span", K + "courses_assembly")}</dd></div>
+                <div><dt>Parts installed</dt><dd>{parts}</dd></div>
+                <div><dt>Rev.</dt><dd>{el("span", K + "courses_rev")}</dd></div>
+              </dl>
+            </div>
+            <table class="bom-table">
+              <caption class="visually-hidden">My courses by term, each with its course number</caption>
+              <thead>
+                <tr><th scope="col" class="bom-item">Item</th><th scope="col">Part no.</th><th scope="col">Description</th></tr>
+              </thead>{rows}
+            </table>
+            <div class="bom-key">
+              <p class="bom-key-label">Wire colours</p>
+              <ul>{kinds}
+              </ul>
+            </div>
           </div>
         </section>
 '''
+    if side and bands and courses:
+        bands_out = bands.replace("{side}", f'''
+    <div class="project-side">{courses}    </div>
+''')
+        courses_out = ""
+    else:
+        bands_out, courses_out = bands.replace("{side}", ""), courses
     prev_link = ""
     if prv >= 0:
         prev_link = f'''
@@ -587,7 +663,7 @@ def build(slug):
        story on the left, the scene and the spec tag on the right, sticky.
        Below 900px one column: title, scene, a slim tag, the story, then the
        full tag. Per page, only css/scenes/<page>.css and the frame change. -->
-  <div class="project-layout">
+  <div class="project-layout{" has-side" if side and bands else ""}">
     <header class="project-intro">
       {el("h1", K + "name")}
       {el("p", K + "summary", "project-summary")}
@@ -618,7 +694,7 @@ def build(slug):
         {el("h2", K + "built_title", attrs=f'id="{bid}"')}
         {el("p", K + "built_intro")}
 {prints}      </section>
-{results}{bands}{photos}{courses}{documents}
+{results}{bands_out}{photos}{courses_out}{documents}
       {spec_tag("end")}
 {line_end}
     </div>
@@ -713,7 +789,7 @@ def walk(node=None, prefix=""):
         key = f"{prefix}{k}"
         if isinstance(v, str):
             yield key, v
-        else:
+        elif isinstance(v, (list, dict)):
             yield from walk(v, key + ".")
 
 if __name__ == "__main__":

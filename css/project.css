@@ -365,12 +365,14 @@
 
 /* every section heading: a short trace-coloured tick, then Gambetta */
 .project-body h2,
-.photo-band h2 {
+.photo-band h2,
+.project-side h2 {
   margin-bottom: 0.85rem;
   font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem);
 }
 .project-body h2::before,
-.photo-band h2::before {
+.photo-band h2::before,
+.project-side h2::before {
   content: "";
   display: block;
   width: 2rem;
@@ -387,6 +389,7 @@
 }
 .project-body section > p,
 .photo-band section > p,
+.project-side section > p,
 .deliverable-text p {
   font-size: 1.0625rem;
   text-wrap: pretty;
@@ -501,22 +504,244 @@
 /* a Polaroid is its own card: only the strip the clip holds is added */
 .print-own { padding: 0.55rem 0 0; background: #cfcdc4; }
 
-/* ---------- Placeholder: a section that is still to be designed ---------- */
+/* ---------- Courses: a bill of materials ----------
+   An engineering drawing sheet: drawing border, title block, ruled parts
+   list. Each course is a part, its colour a wire colour (the six group
+   colours of the machine's buttons), each term a sub-assembly with an ink
+   stamp, and a change order row marks the switch to EE. */
 
-.placeholder-box {
-  padding: 1.1rem 1.25rem 1.2rem;
-  border: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 10px;
-  background: var(--accent-wash);
+.bom {
+  --bom-ink: #3b4a63;                    /* drafting blue-grey */
+  --bom-rule: rgba(59, 74, 99, 0.16);
+  position: relative;
+  margin-top: 1.4rem;
+  padding: clamp(0.9rem, 2.5vw, 1.4rem);
+  border-radius: 3px;
+  background:
+    linear-gradient(rgba(59, 74, 99, 0.045) 1px, transparent 1px) 0 0 / 100% 1.25rem,
+    linear-gradient(90deg, rgba(59, 74, 99, 0.045) 1px, transparent 1px) 0 0 / 1.25rem 100%,
+    #fffdf7;
+  box-shadow:
+    0 1px 2px rgba(92, 64, 34, 0.18),
+    0 14px 26px -16px rgba(92, 64, 34, 0.45);
+  transform: rotate(-0.3deg);
 }
-.placeholder-flag {
-  margin-bottom: 0.5rem;
-  font: 500 0.75rem/1.3 var(--mono);
+/* the drawing border, inset from the paper's edge */
+.bom::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border: 1.5px solid color-mix(in srgb, var(--bom-ink) 70%, transparent);
+  pointer-events: none;
+}
+
+/* title block: name of the sheet left, boxed fields right */
+.bom-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  padding: 0.2rem 0.35rem 0.9rem;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--bom-ink) 70%, transparent);
+}
+.bom-sheet {
+  align-self: center;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--bom-ink);
+}
+.bom-meta {
+  display: flex;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--bom-ink) 45%, transparent);
+}
+.bom-meta div {
+  padding: 0.3rem 0.65rem 0.35rem;
+  border-left: 1px solid color-mix(in srgb, var(--bom-ink) 45%, transparent);
+}
+.bom-meta div:first-child { border-left: 0; }
+.bom-meta dt {
+  font: 500 0.625rem/1.3 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--bom-ink) 80%, transparent);
 }
-.placeholder-box p:not(.placeholder-flag) { font-size: 1.0625rem; text-wrap: pretty; }
+.bom-meta dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* the parts list */
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+}
+.bom-table thead th {
+  padding: 0.75rem 0.5rem 0.4rem;
+  font: 500 0.6875rem/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: color-mix(in srgb, var(--bom-ink) 85%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--bom-ink) 45%, transparent);
+}
+.bom-table td {
+  padding: 0.42rem 0.5rem;
+  border-bottom: 1px solid var(--bom-rule);
+  vertical-align: baseline;
+}
+.bom-table .bom-item {
+  width: 2.6rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.bom-part {
+  width: 8.2rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.bom-desc { line-height: 1.4; text-wrap: pretty; }
+
+/* a sub-assembly heading: term, place, and an ink stamp */
+.bom-term-row th {
+  padding: 1.25rem 0.5rem 0.45rem;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--bom-ink) 45%, transparent);
+}
+.bom-term-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.bom-term-name {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+.bom-where {
+  margin-left: 0.6rem;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.bom-where::before { content: "· "; }
+.bom-stamp {
+  --stamp: #2c6e4c;
+  flex: none;
+  margin-right: 0.1rem;
+  white-space: nowrap;
+  padding: 0.1rem 0.45rem;
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  font: 500 0.6875rem/1.35 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stamp);
+  transform: rotate(-4deg);
+  /* worn rubber: the ink doesn't take everywhere */
+  mask: radial-gradient(circle at 30% 60%, #000 55%, rgba(0, 0, 0, 0.72) 90%);
+  opacity: 0.88;
+}
+.bom-term[data-state="next"] .bom-stamp { --stamp: #8a5a00; transform: rotate(3deg); border-style: dashed; }
+/* parts not in yet: pencilled in */
+.bom-term[data-state="next"] td { color: var(--ink-soft); }
+.bom-term[data-state="next"] .bom-wire { opacity: 0.55; }
+
+/* change order: a red-pen note across the sheet */
+.bom-change td {
+  padding: 1.1rem 0.5rem 0.2rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #a1332b;
+}
+.bom-change-tag {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  background: #a1332b;
+  font: 500 0.6875rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff8ec;
+  vertical-align: 0.1em;
+}
+
+/* a wire end in the course's colour, with a bare copper tip */
+.bom-wire {
+  --wire: #c9b48c;
+  --wire-edge: #6a5331;
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.5rem;
+  margin-right: 0.55rem;
+  border-radius: 0.25rem 2px 2px 0.25rem;
+  background:
+    linear-gradient(90deg, var(--wire) 72%, var(--wire-edge) 72% 76%, #d39a5c 76%) ;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wire-edge) 55%, transparent),
+              inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  vertical-align: 0.05em;
+}
+.bom-wire[data-kind="computing"]   { --wire: #56b6c2; --wire-edge: #1d6a73; }
+.bom-wire[data-kind="electrical"]  { --wire: #5fe3a0; --wire-edge: #2c6e4c; }
+.bom-wire[data-kind="math"]        { --wire: #5b86d6; --wire-edge: #23407a; }
+.bom-wire[data-kind="science"]     { --wire: #b17cf0; --wire-edge: #6a3ea1; }
+.bom-wire[data-kind="engineering"] { --wire: #f5c93f; --wire-edge: #7a5600; }
+.bom-wire[data-kind="arts"]        { --wire: #f28aa5; --wire-edge: #a3405e; }
+
+/* key, under the list */
+.bom-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin-top: 1rem;
+  padding: 0.7rem 0.35rem 0.1rem;
+  border-top: 1.5px solid color-mix(in srgb, var(--bom-ink) 70%, transparent);
+}
+.bom-key-label {
+  font: 500 0.6875rem/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--bom-ink) 85%, transparent);
+}
+.bom-key ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.bom-key .bom-wire { width: 1.2rem; margin-right: 0.4rem; }
+
+@media (max-width: 600px) {
+  .bom { transform: none; }
+  .bom-table .bom-item { display: none; }
+  .bom-part { width: 6.6rem; font-size: 0.8rem; }
+  .bom-table td { padding-left: 0.3rem; padding-right: 0.3rem; }
+  .bom-wire { width: 0.6rem; margin-right: 0.4rem; border-radius: 2px; background: var(--wire); }
+  .bom-where { display: block; margin: 0.1rem 0 0; }
+  .bom-where::before { content: none; }
+  .bom-meta { width: 100%; }
+  .bom-meta div { flex: 1 1 auto; padding: 0.3rem 0.5rem 0.35rem; }
+  .bom-meta dd { font-size: 0.85rem; white-space: normal; }
+  .bom-term-head { align-items: center; }
+}
 
 /* ---------- Attached documents: a work-order folder ---------- */
 
@@ -614,6 +839,20 @@
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 .doc-ask:hover { background: var(--ink); color: var(--cream); }
+/* public: the file itself, filled, so it reads as the one to take */
+.doc-get { background: var(--ink); color: var(--cream); box-shadow: none; }
+.doc-get:hover { background: var(--accent); color: #fff; }
+.get-glyph {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.45rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .doc-ask:focus-visible { border-radius: 999px; }
 /* the envelope says what the button does: it opens an email */
 .mail-glyph {
@@ -881,6 +1120,56 @@
 .photo-row .print:nth-child(2) { --tilt: -0.7deg; }
 .photo-row .print:nth-child(3) { --tilt: 0.5deg; }
 .photo-row .print:nth-child(4) { --tilt: -0.4deg; }
+/* About: the band keeps to the left column and courses sit beside it, so
+   the two scroll past together. The prints are pressed into a pile: each
+   one overlaps the one before (later prints on top), they tilt and step
+   up and down, and the one under the mouse or focus comes to the front. */
+.project-side {
+  grid-area: side;
+  min-width: 0;
+  margin-top: clamp(3rem, 5.5vw, 4.25rem);
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .project-layout.has-side {
+    grid-template-rows: auto 1fr auto auto auto;
+    grid-template-areas:
+      "intro aside"
+      "body  aside"
+      "band  band"
+      "side  ."
+      "end   .";
+  }
+  .project-side { max-width: var(--read); }
+}
+/* from 1200px: below that the left column is too narrow for the pile, so
+   the band stays full width with courses after it, as on other pages */
+@media (min-width: 1200px) {
+  .project-layout.has-side {
+    grid-template-areas:
+      "intro aside"
+      "body  aside"
+      "band  side"
+      "end   .";
+  }
+  .has-side .photo-row {
+    --row-gap: -1.6rem;                  /* negative: the overlap */
+    gap: 0;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .has-side .photo-row + .photo-row { margin-top: 1.25rem; }
+  .has-side .photo-row .print + .print { margin-left: var(--row-gap); }
+  /* the covered right edge of a caption keeps its words clear */
+  .has-side .photo-row .print:not(:last-child) figcaption { padding-right: 2.1rem; }
+  .has-side .photo-row .print { --tilt: -1.8deg; }
+  .has-side .photo-row .print:nth-child(2) { --tilt: 1.6deg; translate: 0 1.1rem; }
+  .has-side .photo-row .print:nth-child(3) { --tilt: -1deg; translate: 0 -0.3rem; }
+  .has-side .photo-row .print:nth-child(4) { --tilt: 2deg; translate: 0 0.8rem; }
+  .has-side .photo-row .print:hover,
+  .has-side .photo-row .print:focus-within { z-index: 2; }
+  .has-side .photo-band .band + .band { margin-top: clamp(3rem, 5vw, 4rem); }
+  .project-side .bom { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+}
+
 /* after the band: the line nav keeps its own space; a section gets the band's */
 .project-body.project-end { margin-top: 0; }
 .project-end > section:first-child { margin-top: clamp(3.5rem, 6vw, 4.75rem); }

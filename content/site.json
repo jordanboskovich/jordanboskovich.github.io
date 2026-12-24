@@ -308,8 +308,8 @@
     "documents": [
       {
         "kind": "PDF",
-        "name": "TODO: name a robotics or Caltech document people can ask for",
-        "note": "PDF"
+        "name": "Caltech research poster: Modified Langmuir Probe with Applied Magnetic Field",
+        "note": "One-page poster, May 2025. With André Nicolov and Prof. Paul Bellan."
       }
     ],
     "image_description": "A painted scene at night: Jordan at a lamp-lit workbench soldering a small four-wheeled robot, a football beside it and a glowing purple plasma globe on the shelf by the window.",
@@ -480,8 +480,210 @@
       }
     ],
     "courses_title": "Courses",
-    "courses_label": "So far",
-    "courses": "Systems Programming, Data Structures, Fundamentals of Computing, Discrete Math and Engineering Design. Electrical engineering classes start in spring 2027.",
+    "courses_intro": "Every class so far, listed like the parts that went into a build. The electrical engineering ones start in spring 2027.",
+    "courses_sheet": "Bill of materials",
+    "courses_assembly": "J. Boskovich, EE ’29",
+    "courses_rev": "Spring 2027",
+    "courses_kinds": {
+      "computing": "Computing",
+      "electrical": "Electrical",
+      "math": "Math",
+      "science": "Science",
+      "engineering": "Engineering",
+      "arts": "Humanities"
+    },
+    "courses_terms": [
+      {
+        "term": "Before day one",
+        "where": "AP and credit by exam",
+        "status": "Installed",
+        "courses": [
+          {
+            "code": "WR 13100",
+            "title": "Writing and Rhetoric",
+            "kind": "arts"
+          },
+          {
+            "code": "MATH 10091",
+            "title": "Calculus I",
+            "kind": "math"
+          }
+        ]
+      },
+      {
+        "term": "Fall 2025",
+        "where": "Notre Dame",
+        "status": "Installed",
+        "courses": [
+          {
+            "code": "CSE 20311",
+            "title": "Fundamentals of Computing",
+            "kind": "computing"
+          },
+          {
+            "code": "EG 10117",
+            "title": "Engineering Design",
+            "kind": "engineering"
+          },
+          {
+            "code": "MATH 10560",
+            "title": "Calculus II",
+            "kind": "math"
+          },
+          {
+            "code": "CHEM 10171",
+            "title": "Introduction to Chemical Principles",
+            "kind": "science"
+          },
+          {
+            "code": "CHEM 11171",
+            "title": "Chemical Principles Laboratory",
+            "kind": "science"
+          },
+          {
+            "code": "CLAS 13186",
+            "title": "University Seminar: The Myth of Troy",
+            "kind": "arts"
+          },
+          {
+            "code": "FYS 10101",
+            "title": "Moreau First-Year Seminar",
+            "kind": "arts"
+          }
+        ]
+      },
+      {
+        "term": "Spring 2026",
+        "where": "Notre Dame",
+        "status": "Installed",
+        "courses": [
+          {
+            "code": "CSE 20289",
+            "title": "Systems Programming",
+            "kind": "computing"
+          },
+          {
+            "code": "CSE 20110",
+            "title": "Discrete Mathematics",
+            "kind": "computing"
+          },
+          {
+            "code": "EE 28499",
+            "title": "Undergraduate Research",
+            "kind": "electrical"
+          },
+          {
+            "code": "MATH 20550",
+            "title": "Calculus III",
+            "kind": "math"
+          },
+          {
+            "code": "PHYS 10310",
+            "title": "Engineering Physics I: Mechanics",
+            "kind": "science"
+          },
+          {
+            "code": "PHIL 10111",
+            "title": "God and the Good Life",
+            "kind": "arts"
+          }
+        ]
+      },
+      {
+        "term": "Summer 2026",
+        "where": "Rome, Italy",
+        "status": "Installed",
+        "courses": [
+          {
+            "code": "EG 34440",
+            "title": "Probability and Statistics",
+            "kind": "math"
+          },
+          {
+            "code": "EG 34002",
+            "title": "Introduction to Weather and Climate",
+            "kind": "science"
+          }
+        ]
+      },
+      {
+        "term": "Fall 2026",
+        "where": "Notre Dame",
+        "status": "Installed",
+        "change_label": "Change order",
+        "change": "Computer Science → Electrical Engineering",
+        "courses": [
+          {
+            "code": "CSE 20312",
+            "title": "Data Structures",
+            "kind": "computing"
+          },
+          {
+            "code": "EE 28499",
+            "title": "Undergraduate Research",
+            "kind": "electrical"
+          },
+          {
+            "code": "MATH 20580",
+            "title": "Introduction to Linear Algebra and Differential Equations",
+            "kind": "math"
+          },
+          {
+            "code": "PHYS 10320",
+            "title": "Engineering Physics II: Electricity and Magnetism",
+            "kind": "science"
+          },
+          {
+            "code": "ECON 20010",
+            "title": "Principles of Microeconomics",
+            "kind": "arts"
+          },
+          {
+            "code": "THEO 10002",
+            "title": "Foundations of Theology: Biblical and Historical",
+            "kind": "arts"
+          }
+        ]
+      },
+      {
+        "term": "Spring 2027",
+        "where": "Notre Dame",
+        "status": "On the line",
+        "next": true,
+        "courses": [
+          {
+            "code": "EE 20231",
+            "title": "Digital Design for Smart Interconnected Systems",
+            "kind": "electrical"
+          },
+          {
+            "code": "EE 30062",
+            "title": "Fundamentals of Semiconductors",
+            "kind": "electrical"
+          },
+          {
+            "code": "EE 28499",
+            "title": "Undergraduate Research",
+            "kind": "electrical"
+          },
+          {
+            "code": "CSE 30124",
+            "title": "Introduction to Artificial Intelligence",
+            "kind": "computing"
+          },
+          {
+            "code": "CSE 30532",
+            "title": "Object-Oriented Software Engineering",
+            "kind": "computing"
+          },
+          {
+            "code": "CLAS 20350",
+            "title": "Ancient Heroes: from Achilles to the Avengers",
+            "kind": "arts"
+          }
+        ]
+      }
+    ],
     "documents_code": "JB-01",
     "documents": [
       {
@@ -562,7 +764,8 @@
     "photo_placeholder": "Photo to come",
     "documents_title": "Attached documents",
     "documents_button": "Ask me for it",
-    "next_label": "Next on the line"
+    "next_label": "Next on the line",
+    "documents_download": "Download"
   },
   "not_found": {
     "title": "That page isn’t here",
