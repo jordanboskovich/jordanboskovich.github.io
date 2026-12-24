@@ -120,22 +120,34 @@
     "built": [
       {
         "title": "Platform",
-        "text": "I redesigned every page and popup, and took out the features and buttons that didn’t work. Users had told us it was cluttered and hard to navigate, so that’s where I started. I’ve also added team accounts for businesses, reusable job templates, and tools for banning and restoring accounts.",
-        "caption": "The redesigned platform"
+        "text": "I redesigned every page and popup, and took out the features and buttons that didn’t work. Users had told us it was cluttered and hard to navigate, so that’s where I started. I’ve also added team accounts for businesses, reusable job templates, and tools for banning and restoring accounts."
       },
       {
         "title": "Security hardening",
-        "text": "Many of our users are teenagers, so I treat access control as part of the product. I fixed an IDOR vulnerability and tightened the rules for who can see and change what across the app.",
-        "caption": "Reviewing who can see what"
+        "text": "Many of our users are teenagers, so I treat access control as part of the product. I fixed an IDOR vulnerability and tightened the rules for who can see and change what across the app."
       },
       {
         "title": "Job-matching algorithm",
-        "text": "I designed an algorithm that matches students with internships and mentorships. Its weights are adjustable, so what matters most can change from one program to the next.",
-        "caption": "Working out the matching weights"
+        "text": "I designed an algorithm that matches students with internships and mentorships. Its weights are adjustable, so what matters most can change from one program to the next."
       }
     ],
     "results_title": "Results",
-    "results": "The platform is live. As of December 2026 it had 85 youth users, 17 businesses, and its first few hires. We were also a top-30 national semifinalist in America’s Startup, part of America250, and flew to Washington, D.C. to pitch to investors.",
+    "results": "The platform is live. As of December 2026 it had 85 youth users, 17 businesses, and its first few hires.",
+    "photos_title": "At America’s Startup",
+    "photos_intro": "We were a top-30 national semifinalist in America’s Startup, part of America250, and flew to Washington, D.C. to pitch to investors.",
+    "photos": [
+      {
+        "caption": "The Kickstart team in Washington, D.C.",
+        "image_description": "Three Kickstart teammates in suits and America250 lanyards, smiling in front of a navy America250 backdrop."
+      },
+      {
+        "image_description": "A Polaroid of three Kickstart teammates flexing in front of the America250 backdrop, with “Kickstart Careers” handwritten underneath."
+      },
+      {
+        "caption": "Welcome to America’s Startup",
+        "image_description": "A tall blue screen in a glass atrium reading “America 250, America’s Startup” above a white skyline with the Capitol dome."
+      }
+    ],
     "documents_code": "KC-01",
     "documents": [
       {
