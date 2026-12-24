@@ -384,12 +384,14 @@
       {
         "title": "Asana sync",
         "text": "The team already works in Asana, so the tracker reads from there. Every day, a Python script on GitHub Actions copies the latest project data over and logs what changed.",
-        "caption": "The daily sync"
+        "caption": "The daily sync",
+        "image_description": "An illustration: a task list on the left, its cards flying along a dotted arrow past a clock on a gear to a tracker table on the right, where an updated row is outlined. Below, a change log slip and a week of days, six checked off and today’s still running."
       },
       {
         "title": "Capacity reporting",
         "text": "Each week, a Python script pulls the workloads of about 10 people from Asana into Google Sheets, along with a summary written by Gemini. I worked out how to organize the data in a Palantir Foundry prototype, then replaced that with the script.",
-        "caption": "A week in the capacity report"
+        "caption": "A week in the capacity report",
+        "image_description": "An illustration: a spreadsheet with ten people, each with a workload bar. Most bars are green, a few yellow, and one red bar runs past the dashed full-capacity line with a warning mark. Beside it, a yellow sticky note with sparkles holds the written summary, and a small calendar circles this week."
       }
     ],
     "results_title": "Results",

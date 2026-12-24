@@ -248,7 +248,13 @@ PAGES = {
            dict(file="technical-probe-red", widths=(480, 960), size=(960, 1280)),
            dict(file="technical-poster", widths=(480, 960), size=(960, 1224))],
       ]),
-  "odl": dict(frame="kanban"),
+  # src: a file to use as is (no widths), like the drawn SVG illustrations ODL
+  # has in place of photos.
+  "odl": dict(frame="kanban",
+      built_photos={
+          0: dict(src="images/illustrations/odl-sync.svg", size=(640, 480)),
+          1: dict(src="images/illustrations/odl-capacity.svg", size=(640, 480)),
+      }),
   "personal": dict(frame="curtain-window", problem_id="story", built_id="off-clock", details_label="About details",
       built_photos={
           0: dict(file="about-coffee-equator", widths=(640,), size=(640, 853)),
@@ -309,7 +315,7 @@ def build(slug):
         # an item with a caption has a photo spot beside it; without one it is just text
         bp = d.get("built_photos", {}).get(n)
         picture = f'''<div class="print-photo" aria-hidden="true">{el("span", "shared.photo_placeholder")}</div>''' if not bp else \
-            f'''<img src="{P}images/photos/{bp['file']}-{bp['widths'][-1]}.webp" width="{bp["size"][0]}" height="{bp["size"][1]}" alt="{esc(item["image_description"])}" loading="lazy" decoding="async">'''
+            f'''<img src="{P}{bp['src'] if 'src' in bp else f"images/photos/{bp['file']}-{bp['widths'][-1]}.webp"}" width="{bp["size"][0]}" height="{bp["size"][1]}" alt="{esc(item["image_description"])}" loading="lazy" decoding="async">'''
         spot = "" if "caption" not in item else f'''
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
