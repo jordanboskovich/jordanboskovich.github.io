@@ -54,18 +54,19 @@
     "built": [
       {
         "title": "Python client library",
-        "text": "You ask a sensor for a scan and get the data back, like calling any other Python function. The library handles the messages, the waiting and the errors. I also own the live API endpoint it calls, and I check in with the hardware teams so it fits what they’re building.",
-        "caption": "The library running a scan"
+        "text": "You ask a sensor for a scan and get the data back, like calling any other Python function. The library handles the messages, the waiting and the errors. I also own the live API endpoint it calls, and I check in with the hardware teams so it fits what they’re building."
       },
       {
         "title": "Key-fob dashboard",
         "text": "Press a car key near a sensor and the signal spikes on the screen. I built it on top of the library as a demo for the Notre Dame Technology Showcase. A FastAPI server streams each capture to a React page as soon as it arrives.",
-        "caption": "The dashboard catching a key press"
+        "caption": "My key-fob dashboard at the Notre Dame Tech Showcase",
+        "image_description": "Jordan smiling beside the RadioHound booth: a Wireless Institute poster, and a monitor showing her RF Key-Fob Frequency Detector with three live panels for 315 MHz and 433 MHz key fobs and a Bluetooth device."
       },
       {
         "title": "Ray-tracing study",
         "text": "Where should sensors go to detect a drone? I taught myself Sionna, NVIDIA’s ray-tracing library, and simulated how signals move around buildings. Testing every pair of positions would have taken about 15.6 million simulations. A radio path works the same in both directions, so I used that to cut it to 2,048.",
-        "caption": "A coverage map from the simulation"
+        "caption": "Visualizing the ray-tracing coverage dataset I made",
+        "image_description": "Presentation slides on a laptop screen: maps of a Notre Dame quad from Google Maps and OpenStreetMap, the same quad rebuilt as a 3D scene in Sionna, and coverage maps generated from it at 1 m and 3 m resolution."
       }
     ],
     "results_title": "Results",
@@ -88,7 +89,23 @@
         "note": "PDF"
       }
     ],
-    "image_description": "A painted scene through a workshop window: Jordan at a wooden lab bench typing a command on her laptop, and the small single-board sensor node beside it lights up green, with a monitor showing a spectrum trace behind her."
+    "image_description": "A painted scene through a workshop window: Jordan at a wooden lab bench typing a command on her laptop, and the small single-board sensor node beside it lights up green, with a monitor showing a spectrum trace behind her.",
+    "bands": [
+      {
+        "title": "Behind the research",
+        "intro": "Out in the stadium with the sensors, and at the whiteboard with the math.",
+        "photos": [
+          {
+            "caption": "Deploying RadioHounds in Notre Dame Stadium with Randy, the Wireless Institute’s software engineer",
+            "image_description": "Jordan, seen from behind, holding a cable with Randy and two others at open equipment cabinets along the stadium wall, with rows of empty seats above."
+          },
+          {
+            "caption": "Where Chris, my graduate student, taught me probability to form my problem statement",
+            "image_description": "A whiteboard covered in a derivation in blue, green and red marker, using the law of total probability, ending with the note that the error is minimized by maximizing sensor coverage."
+          }
+        ]
+      }
+    ]
   },
   "kickstart": {
     "name": "Kickstart Careers",
@@ -189,12 +206,12 @@
       {
         "title": "The Amazon project",
         "text": "I built the first version of the front end so everyone could work in parallel, reviewed nearly every pull request, and fixed deployment and database problems along the way. I also helped scope the features, and assigned and reviewed the team’s work on the PR/FAQ, launch plan and financials.",
-        "caption": "Presenting at Amazon in Seattle"
+        "caption": "The Amazon team I co-led, in the Spheres in Seattle",
+        "image_description": "Jordan and seven teammates in suits wearing visitor badges, standing in front of a wall of tropical plants under the sign for The Spheres."
       },
       {
         "title": "Co-leading the Tech division",
-        "text": "Starting in spring 2027, I’m co-leading SIBC’s Tech division: eight corporate projects and about 75 students each semester.",
-        "caption": "The Tech division"
+        "text": "Starting in spring 2027, I’m co-leading SIBC’s Tech division: eight corporate projects and about 75 students each semester."
       }
     ],
     "results_title": "Results",
@@ -212,7 +229,23 @@
         "note": "Fall 2026 project"
       }
     ],
-    "image_description": "A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her."
+    "image_description": "A painted scene: Jordan in a navy suit presenting a rising bar chart on a large screen to a small audience, with printed reports on the table beside her.",
+    "bands": [
+      {
+        "title": "Earlier projects",
+        "intro": "Before co-leading, I worked on SIBC teams for Amazon and McKinsey.",
+        "photos": [
+          {
+            "caption": "The Amazon team I was a member of, at the Boston office",
+            "image_description": "Jordan and eight teammates in suits standing in a row in front of the glass entrance to Amazon’s Boston office."
+          },
+          {
+            "caption": "My McKinsey team, presenting at the Miami office",
+            "image_description": "Jordan and seven teammates in suits standing in front of the McKinsey & Company sign in the Miami office lobby."
+          }
+        ]
+      }
+    ]
   },
   "technical": {
     "name": "Technical Projects",

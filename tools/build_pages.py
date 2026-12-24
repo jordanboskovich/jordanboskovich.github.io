@@ -201,7 +201,17 @@ FRAMES = {"curtain-window": frame_curtain_window, "monitor": frame_monitor, "lap
 # ---------- per-page settings that are not words ----------
 
 PAGES = {
-  "research": dict(frame="monitor"),
+  "research": dict(frame="monitor",
+      built_photos={
+          1: dict(file="research-keyfob", widths=(640,), size=(640, 480)),
+          2: dict(file="research-raytracing", widths=(640,), size=(640, 496)),
+      },
+      bands=[
+          dict(row_h=24, rows=[
+              [dict(file="research-stadium", widths=(640, 1200), size=(1200, 675)),
+               dict(file="research-whiteboard", widths=(480, 960), size=(960, 1179))],
+          ]),
+      ]),
   # photos: files in images/photos, in the order of "photos" in content/site.json.
   # The first is shown large, the rest in pairs. own_border: the picture already
   # shows its own white card, like a Polaroid, so it gets no second one.
@@ -210,7 +220,16 @@ PAGES = {
       dict(file="kickstart-polaroid", widths=(640,), size=(640, 766), own_border=True),
       dict(file="kickstart-sign", widths=(640,), size=(640, 853)),
   ]),
-  "sibc": dict(frame="projector"),
+  "sibc": dict(frame="projector",
+      built_photos={
+          0: dict(file="sibc-amazon", widths=(640,), size=(640, 779)),
+      },
+      bands=[
+          dict(row_h=24, rows=[
+              [dict(file="sibc-amazon-boston", widths=(640, 1200), size=(1200, 900)),
+               dict(file="sibc-mckinsey", widths=(640, 1200), size=(1200, 900))],
+          ]),
+      ]),
   # built_photos: a real photo in the spot beside "What I built" item n (it must
   # show that item); the words are that item's caption and image_description.
   # bands: rows of photos across the full page width, after Results, in the

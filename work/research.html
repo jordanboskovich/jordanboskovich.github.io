@@ -143,16 +143,11 @@
         <h2 id="built" data-text="research.built_title">What I built</h2>
         <p data-text="research.built_intro">A library for running experiments, a demo that shows what the sensors can hear, and a simulation of where to put them.</p>
 
-          <div class="deliverable">
+          <div class="deliverable deliverable-plain">
             <div class="deliverable-text">
               <h3 data-text="research.built.0.title">Python client library</h3>
               <p data-text="research.built.0.text">You ask a sensor for a scan and get the data back, like calling any other Python function. The library handles the messages, the waiting and the errors. I also own the live API endpoint it calls, and I check in with the hardware teams so it fits what they’re building.</p>
             </div>
-            <figure class="print">
-              <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
-              <figcaption data-text="research.built.0.caption">The library running a scan</figcaption>
-            </figure>
           </div>
 
           <div class="deliverable">
@@ -162,8 +157,8 @@
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
-              <figcaption data-text="research.built.1.caption">The dashboard catching a key press</figcaption>
+              <img src="../images/photos/research-keyfob-640.webp" width="640" height="480" alt="Jordan smiling beside the RadioHound booth: a Wireless Institute poster, and a monitor showing her RF Key-Fob Frequency Detector with three live panels for 315 MHz and 433 MHz key fobs and a Bluetooth device." loading="lazy" decoding="async">
+              <figcaption data-text="research.built.1.caption">My key-fob dashboard at the Notre Dame Tech Showcase</figcaption>
             </figure>
           </div>
 
@@ -174,8 +169,8 @@
             </div>
             <figure class="print">
               <span class="print-clip" aria-hidden="true"></span>
-              <div class="print-photo" aria-hidden="true"><span data-text="shared.photo_placeholder">Photo to come</span></div>
-              <figcaption data-text="research.built.2.caption">A coverage map from the simulation</figcaption>
+              <img src="../images/photos/research-raytracing-640.webp" width="640" height="496" alt="Presentation slides on a laptop screen: maps of a Notre Dame quad from Google Maps and OpenStreetMap, the same quad rebuilt as a 3D scene in Sionna, and coverage maps generated from it at 1 m and 3 m resolution." loading="lazy" decoding="async">
+              <figcaption data-text="research.built.2.caption">Visualizing the ray-tracing coverage dataset I made</figcaption>
             </figure>
           </div>
       </section>
@@ -185,6 +180,35 @@
           <p data-text="research.results">The simulations produced a sensor-placement dataset, the groundwork for a neural network that picks sensor locations for drone detection. The library runs against the live API. The icons and logos I designed for the lab are on its posters and demos, and I’m now its designated “demo master.”</p>
         </section>
 
+    </div>
+
+    <!-- photos across the page, under the sticky column -->
+    <div class="photo-band">
+      <section class="band" aria-labelledby="band-0">
+        <h2 id="band-0" data-text="research.bands.0.title">Behind the research</h2>
+        <p data-text="research.bands.0.intro">Out in the stadium with the sensors, and at the whiteboard with the math.</p>
+        <div class="photo-row" style="max-width: min(84rem, calc(64.41rem + 1 * var(--row-gap)))">
+            <figure class="print print-wide" style="--ar: 1.7778">
+              <span class="print-clip" aria-hidden="true"></span>
+              <img src="../images/photos/research-stadium-1200.webp"
+                   srcset="../images/photos/research-stadium-640.webp 640w, ../images/photos/research-stadium-1200.webp 1200w"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 28rem, min(69vw, 57.6rem)"
+                   width="1200" height="675" alt="Jordan, seen from behind, holding a cable with Randy and two others at open equipment cabinets along the stadium wall, with rows of empty seats above." loading="lazy" decoding="async">
+              <figcaption data-text="research.bands.0.photos.0.caption">Deploying RadioHounds in Notre Dame Stadium with Randy, the Wireless Institute’s software engineer</figcaption>
+            </figure>
+            <figure class="print print-tall" style="--ar: 0.8142">
+              <span class="print-clip" aria-hidden="true"></span>
+              <img src="../images/photos/research-whiteboard-960.webp"
+                   srcset="../images/photos/research-whiteboard-480.webp 480w, ../images/photos/research-whiteboard-960.webp 960w"
+                   sizes="(max-width: 599px) 92vw, (max-width: 899px) 20rem, min(31vw, 26.4rem)"
+                   width="960" height="1179" alt="A whiteboard covered in a derivation in blue, green and red marker, using the law of total probability, ending with the note that the error is minimized by maximizing sensor coverage." loading="lazy" decoding="async">
+              <figcaption data-text="research.bands.0.photos.1.caption">Where Chris, my graduate student, taught me probability to form my problem statement</figcaption>
+            </figure>
+        </div>
+      </section>
+    </div>
+
+    <div class="project-body project-end">
       <!-- every artifact lives here. Not public yet: "Ask me for it" opens an
            email with the document's name in the subject. Public: swap the
            link for the file and the label for "Download". -->
